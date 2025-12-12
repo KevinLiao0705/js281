@@ -1,0 +1,95 @@
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+        JS281-01B1,2,3,4 (PUSGEN CONTROL BOX)
+        BOX SHELL TIRED TO GROUND
+
+POWER
+  B1JP7-1 B4JP1-2   B3E2       ----- ZJP2-A   +5V
+  B1P7-2  B4JP1-4   B3E1       ----- ZJP2-B   +15
+  B1P7-3  B4JP1-3              ----- ZJP2-D   -15V
+  B1P7-4  B4JP1-1   B3E5       ----- ZJP2-E   GND
+
+    B1BNC1                   ----- BNC-J3
+    B1BNC2                   ----- BNC-J4
+    B1BNC3                   ----- BNC-CONTROL PANNEL,SCOP A CATH/BODY
+    B1BNC4                   ----- BNC-J5
+    B1BNC5                   ----- BNC-J6
+    B1BNC6                   ----- BNC-CONTROL PANNEL,SCOP B A6/A10
+    B1BNC7                   -----
+    B3E9                     ----- BNCJ8
+    B3E10                    ----- BNCJ9
+    B4P2                     ----- BNCJ10 PULSE OUTPUT
+    B4P1                     ----- BNCJ11 REMOTE PULSE INPUT
+
+
+REMOTE FUNTION CODE INPUT
+    B4JP4-3  D6+             ------ZJP1-3   D6+
+    B4JP4-4  D6-             ------ZJP1-4   D6-
+    B4JP4-5  D5+             ------ZJP1-5   D5+
+    B4JP4-6  D5-             ------ZJP1-6   D5-
+    B4JP4-7  D4+             ------ZJP1-7   D4+
+    B4JP4-8  D4-             ------ZJP1-8   D4-
+    B4JP4-9  D3+             ------ZJP1-9   D3+
+    B4JP4-10 D3-             ------ZJP1-10  D3-
+    B4JP4-11 D2+             ------ZJP1-11  D2+
+    B4JP4-12 D2-             ------ZJP1-12  D2-
+    B4JP4-13 D1+             ------ZJP1-13  D1+
+    B4JP4-14 D1-             ------ZJP1-14  D1-
+    B4JP4-15 D0+             ------ZJP1-15  D0+
+    B4JP4-16 D0-             ------ZJP1-16  D0-
+
+FUNTION CODE OUT
+    B4JP2-13 D6+             ------ZJP1-17  D6+
+    B4JP2-14 D6-             ------ZJP1-18  D6-
+    B4JP2-11 D5+             ------ZJP1-19  D5+
+    B4JP2-12 D5-             ------ZJP1-20  D5-
+    B4JP2-9  D4+             ------ZJP1-21  D4+
+    B4JP2-10 D4-             ------ZJP1-22  D4-
+    B4JP2-7  D3+             ------ZJP1-23  D3+
+    B4JP2-8  D3-             ------ZJP1-24  D3-
+    B4JP2-5  D2+             ------ZJP1-25  D2+
+    B4JP2-6  D2-             ------ZJP1-26  D2-
+    B4JP2-3  D1+             ------ZJP1-27  D1+
+    B4JP2-4  D1-             ------ZJP1-28  D1-
+    B4JP2-1  D0+             ------ZJP1-29  D0+
+    B4JP2-2  D0-             ------ZJP1-30  D0-
+
+
+LOCAL/REMOT SELECT BIT
+    B4JP2-1                  ------ZJP1-1  ;DIGIT OUTPUT SEL1  00 REMOT
+    B4JP2-2                  ------ZJP1-2  ;DIGIT OUTPUT SEL2  OTHER LOCAL
+
+3.3GHZ AD
+    B1JP1-1 GND              ----- ZJP1-34  GND
+    B1JP1-2 ADS7             ----- ZJP1-35
+    B1JP1-3 ADS6             ----- ZJP1-36
+    B1JP1-4 ADS5             ----- ZJP1-37
+    B1JP1-5 ADS4             ----- ZJP1-38
+    B1JP1-6 ADS3             ----- ZJP1-39
+    B1JP1-7 ADS2             ----- ZJP1-40
+    B1JP1-8 ADS1             ----- ZJP1-41
+    B1JP1-9 ADS0             ----- ZJP1-42
+
+  POWERDN U14-1(RADIATION ON)----- ZJP1-45
+
+
+
+LOCAL FUNTION CODE  INPUT
+    B1JP2-1  D0+             ------ B3JP3-15 D0+
+    B1JP2-2  D0-             ------ B3JP3-16 D1-
+    B1JP2-3  D1+             ------ B3JP3-13 D1+
+    B1JP2-4  D1-             ------ B3JP3-14 D1-
+    B1JP2-5  D2+             ------ B3JP3-11 D2+
+    B1JP2-6  D2-             ------ B3JP3-12 D2-
+    B1JP2-7  D3+             ------ B3JP3-9  D3+
+    B1JP2-8  D3-             ------ B3JP3-10 D3-
+    B1JP2-9  D4+             ------ B3JP3-7  D4+
+    B1JP2-10 D4-             ------ B3JP3-8  D4-
+    B1JP2-11 D5+             ------ B3JP3-5  D5+
+    B1JP2-12 D5-             ------ B3JP3-6  D5-
+    B1JP2-13 D6+             ------ B3JP3-3  D6+
+    B1JP2-14 D6-             ------ B3JP3-4  D6-
+
+
+
+
+

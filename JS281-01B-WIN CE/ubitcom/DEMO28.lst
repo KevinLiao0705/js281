@@ -1,0 +1,308 @@
+     1                  ;       FILE:   DEMO28.ASM
+     2                  ;       DATE:   2-14-2000
+     3                  
+     4                  ;       DEVICE  OLDREV  ; for old revision
+     5  07FE  0FFF              DEVICE  SX28AC, BANKS8,
+     6  07FE  0FFF              DEVICE  OSCHS3, TURBO, WATCHDOG
+     7                          ID      'Demo28'
+     8  07FF  0B23              RESET   INI
+     9                  
+    10                  ; Define Symbols
+    11  =00000008       FLAG    EQU     8
+    12  =00000009       DATAH   EQU     9
+    13  =0000000A       DATAL   EQU     0AH     ;
+    14  =0000000B       XPCH    EQU     0BH     ;
+    15  =0000000C       WWW     EQU     0CH     ;
+    16  =0000000D       XCNT    EQU     0DH     ;
+    17  =0000000E       YCNT    EQU     0EH     ;
+    18  =0000000F       ZCNT    EQU     0FH
+    19  =00000010       XR0     EQU     10H     ;
+    20  =00000011       XR1     EQU     11H     ;
+    21  =00000012       VCNT    EQU     12H     ;
+    22  =00000013       DATAB   EQU     13H     ;
+    23  =00000014       DATAC   EQU     14H     ;
+    24  =00000015       RDLY0   EQU     15H     ;
+    25  =00000016       RDLY1   EQU     16H     ;
+    26  =00000017       DATAX   EQU     17H     ;
+    27  =00000018       BUFH    EQU     18H     ;
+    28  =00000019       BUFL    EQU     19H     ;
+    29                  
+    30                  
+    31                  ;====================================================================
+    32                  ; Program Begin
+    33                  ;====================================================================
+    34                  
+    35  =00000001               ORG     1
+    36                  
+    37                  ; Subroutine
+    38                  
+    39  0001  0075      WT100MS CLR     RDLY0
+    40  0002  0004      WT100MX CLR     !WDT
+    41  0003  02F6              DECSZ   RDLY1
+    42  0004  0A02              JMP     WT100MX
+    43  0005  02F5              DECSZ   RDLY0
+    44  0006  0A02              JMP     WT100MX
+    45  0007  0800              RETW    0
+    46                  
+    47                  ; Subroutine
+    48                  
+    49  0008  0CC7      WT16MS  MOV     W,#0C7H
+    50  0009  0A0B              JMP     SETOPT
+    51  000A  0CC3      WT1MS   MOV     W,#0C3H
+    52  000B  0002      SETOPT  MOV     !OPTION,W
+    53  000C  0061              CLR     RTCC
+    54  000D  0004      WT1MSX  CLR     !WDT
+    55  000E  0CFA              MOV     W,#250D
+    56  000F  0081              MOV     W,RTCC-W
+    57  0010  0703              SC
+    58  0011  0A0D              JMP     WT1MSX
+    59  0012  0800              RETW    0
+    60                  
+    61                  ; Subroutine
+    62                  
+    63  0013  0061      DLYXR1  CLR     RTCC
+    64  0014  0004      WTXR1   CLR     !WDT
+    65  0015  0211              MOV     W,XR1
+    66  0016  0081              MOV     W,RTCC-W
+    67  0017  0703              SC
+    68  0018  0A14              JMP     WTXR1
+    69  0019  0800              RETW    0
+    70                  
+    71                  ; Subroutine
+    72                  
+    73  001A  0C00      DLY104  MOV     W,#0
+    74  001B  0002              MOV     !OPTION,W
+    75  001C  0061              CLR     RTCC            ;wait 104us for turbo mode 4 Mhz internal RC
+    76  001D  0004      US100   CLR     !WDT
+    77  001E  0CD2              MOV     W,#210          
+    78  001F  0081              MOV     W,RTCC-W
+    79  0020  0703              SC
+    80  0021  0A1D              JMP     US100
+    81  0022  0800              RETW    0
+    82                  
+    83                  ; Subroutine
+    84                  
+    85  0023  006D      GENXCNT CLR     XCNT
+    86  0024  0390              MOV     W,<>XR0
+    87  0025  0E03              AND     W,#03H
+    88  0026  0F01              XOR     W,#01
+    89  0027  0CB7              MOV     W,#0B7H
+    90  0028  0643              SNB     STATUS.2
+    91  0029  002D              MOV     XCNT,W
+    92  002A  0390              MOV     W,<>XR0
+    93  002B  0E03              AND     W,#03H
+    94  002C  0C5F              MOV     W,#05FH
+    95  002D  0643              SNB     STATUS.2
+    96  002E  002D              MOV     XCNT,W
+    97  002F  05E6      SOUND   SETB    RB.7
+    98  0030  0913              CALL    DLYXR1
+    99  0031  04E6              CLRB    RB.7
+   100  0032  0913              CALL    DLYXR1
+   101  0033  02ED              DECSZ   XCNT
+   102  0034  0A2F              JMP     SOUND
+   103  0035  0800              RETW    0
+   104                  
+   105                  ; Subroutine
+   106                  
+   107  0036  0E07      KEYTBL  AND     W,#07H
+   108  0037  01E2              ADD     PC,W
+   109  0038  089B              RETW    09BH    ;0
+   110  0039  089B              RETW    09BH    ;1
+   111  003A  088A              RETW    08AH    ;2
+   112  003B  0882              RETW    082H    ;3
+   113  003C  0874              RETW    074H    ;4
+   114  003D  0867              RETW    067H    ;5
+   115  003E  0862              RETW    062H    ;6
+   116  003F  0857              RETW    057H    ;7
+   117                  
+   118                  ; Subroutine
+   119                  
+   120  0040  0E03      OCTBL   AND     W,#03H
+   121  0041  01E2              ADD     PC,W
+   122  0042  08C5              RETW    0C5H    ;0
+   123  0043  08C4              RETW    0C4H    ;1
+   124  0044  08C3              RETW    0C3H    ;2
+   125  0045  08C2              RETW    0C2H    ;3
+   126                  
+   127                  
+   128                  ;====================================================================
+   129                  ; Main Program
+   130                  ;====================================================================
+   131                  
+   132  =00000123               ORG     123H
+   133  0123  0064      INI     CLR     FSR
+   134  0124  0068              CLR     FLAG
+   135  0125  0C1F              MOV     W,#1FH
+   136  0126  0043              MOV     M,W
+   137  0127  0C07              MOV     W,#07
+   138  0128  0005              MOV     !RA,W
+   139  0129  0C00              MOV     W,#0
+   140  012A  0026              MOV     RB,W
+   141  012B  0C00              MOV     W,#0H
+   142  012C  0006              MOV     !RB,W
+   143  012D  0C00              MOV     W,#0
+   144  012E  0007              MOV     !RC,W
+   145  012F  0CC4              MOV     W,#0C4H
+   146  0130  0002              MOV     !OPTION,W
+   147                  
+   148  0131  006F              CLR     ZCNT
+   149  0132  0503      T0      SETB    STATUS.0
+   150  0133  0366              RL      RB
+   151  0134  0901              CALL    WT100MS
+   152  0135  02AF              INC     ZCNT
+   153  0136  076F              SB      ZCNT.3
+   154  0137  0B32              JMP     T0
+   155                  
+   156  0138  0403      T0A     CLRB    STATUS.0
+   157  0139  0326              RR      RB
+   158  013A  0901              CALL    WT100MS
+   159  013B  02AF              INC     ZCNT
+   160  013C  066F              SNB     ZCNT.3
+   161  013D  0B38              JMP     T0A
+   162  013E  07CF              SB      ZCNT.6
+   163  013F  0B32              JMP     T0
+   164                  
+   165  0140  0011              PAGE    PAGE1
+   166  0141  0A34              JMP     PAGE1
+   167  0142  0CBF      TSTPNT  MOV     W,#0BFH
+   168  0143  0026              MOV     RB,W
+   169  0144  0024              MOV     FSR,W
+   170  0145  0C4F              MOV     W,#4FH
+   171  0146  0026              MOV     RB,W
+   172  0147  0064              CLR     FSR
+   173  0148  0C1F              MOV     W,#1FH
+   174  0149  0043              MOV     M,W
+   175  014A  0C0F              MOV     W,#0FH
+   176  014B  0006              MOV     !RB,W           ;set PORTB.0,1,2,3 as inputs
+   177                  
+   178  014C  0C09      TTT     MOV     W,#09H
+   179  014D  0030              MOV     XR0,W
+   180  014E  0936              CALL    KEYTBL
+   181  014F  0031              MOV     XR1,W
+   182  0150  0923              CALL    GENXCNT
+   183  0151  0004      T1      CLR     !WDT
+   184  0152  0706              SB      RB.0
+   185  0153  0B7A              JMP     SS0
+   186  0154  0726              SB      RB.1
+   187  0155  0B74              JMP     SS1
+   188  0156  0746              SB      RB.2
+   189  0157  0B6D              JMP     SS2
+   190  0158  0666              SNB     RB.3
+   191  0159  0B51              JMP     T1
+   192  015A  0CFE      SS3     MOV     W,#0FEH
+   193  015B  0031              MOV     XR1,W
+   194  015C  0251      SS3A    MOV     W,/XR1
+   195  015D  002D              MOV     XCNT,W
+   196  015E  092F              CALL    SOUND
+   197  015F  0706              SB      RB.0
+   198  0160  0B6A              JMP     STOPSS3
+   199  0161  02F1              DECSZ   XR1
+   200  0162  0B5C              JMP     SS3A
+   201  0163  0251      SS3B    MOV     W,/XR1
+   202  0164  002D              MOV     XCNT,W
+   203  0165  092F              CALL    SOUND
+   204  0166  0706              SB      RB.0
+   205  0167  0B6A              JMP     STOPSS3
+   206  0168  03F1              INCSZ   XR1
+   207  0169  0B63              JMP     SS3B
+   208                  
+   209                  ; Test Watchdog Timer WDT function
+   210                  
+   211  016A  0706      STOPSS3 SB      RB.0            ;test WDT enable function
+   212  016B  0B6A              JMP     STOPSS3         ;will goto RESET if WDT is enabled
+   213  016C  0B51              JMP     T1
+   214                  
+   215  016D  0570      SS2     SETB    XR0.3
+   216  016E  02B0              INC     XR0
+   217  016F  0210              MOV     W,XR0
+   218  0170  0E07              AND     W,#07H
+   219  0171  0643              SNB     STATUS.2
+   220  0172  02B0              INC     XR0
+   221  0173  0B7A              JMP     SS0
+   222                  
+   223  0174  0470      SS1     CLRB    XR0.3
+   224  0175  00F0              DEC     XR0
+   225  0176  0210              MOV     W,XR0
+   226  0177  0E07              AND     W,#07
+   227  0178  0643              SNB     STATUS.2
+   228  0179  00F0              DEC     XR0
+   229  017A  0390      SS0     MOV     W,<>XR0
+   230  017B  0940              CALL    OCTBL
+   231  017C  0002              MOV     !OPTION,W
+   232  017D  0210              MOV     W,XR0
+   233  017E  0936              CALL    KEYTBL
+   234  017F  0031              MOV     XR1,W
+   235  0180  0923              CALL    GENXCNT
+   236  0181  0B51              JMP     T1
+   237                  
+   238  =00000234               ORG     234H
+   239  0234  0000      PAGE1   NOP
+   240  0235  0010              PAGE    0               ;point program memory to PAGE0
+   241  0236  0901              CALL    WT100MS
+   242  0237  0011              PAGE    PAGE1A          ;restore program memory to PAGE1
+   243  0238  0B36              JMP     PAGE1A
+   244                  
+   245  =00000336               ORG     336H
+   246  0336  0000      PAGE1A  NOP
+   247  0337  0010              PAGE    0               
+   248  0338  0B42              JMP     TSTPNT
+   249                          
+   250                          END                     ; End of program
+
+Cross Reference
+53 symbols
+
+Symbol                  Type   Value      Line
+BUFH                    DATA   00000018   0027
+BUFL                    DATA   00000019   0028
+DATAB                   DATA   00000013   0022
+DATAC                   DATA   00000014   0023
+DATAH                   DATA   00000009   0012
+DATAL                   DATA   0000000A   0013
+DATAX                   DATA   00000017   0026
+DLY104                  ADDR   0000001A   0073
+DLYXR1                  ADDR   00000013   0063
+FLAG                    DATA   00000008   0011
+FSR                     RESV   00000004   0133
+GENXCNT                 ADDR   00000023   0085
+INI                     ADDR   00000123   0133
+KEYTBL                  ADDR   00000036   0107
+OCTBL                   ADDR   00000040   0120
+PAGE1                   ADDR   00000234   0239
+PAGE1A                  ADDR   00000336   0246
+PC                      RESV   00000002   0108
+RB                      RESV   00000006   0097
+RDLY0                   DATA   00000015   0024
+RDLY1                   DATA   00000016   0025
+RTCC                    RESV   00000001   0053
+SETOPT                  ADDR   0000000B   0052
+SOUND                   ADDR   0000002F   0097
+SS0                     ADDR   0000017A   0229
+SS1                     ADDR   00000174   0223
+SS2                     ADDR   0000016D   0215
+SS3                     ADDR   0000015A   0192
+SS3A                    ADDR   0000015C   0194
+SS3B                    ADDR   00000163   0201
+STATUS                  RESV   00000003   0090
+STOPSS3                 ADDR   0000016A   0211
+T0                      ADDR   00000132   0149
+T0A                     ADDR   00000138   0156
+T1                      ADDR   00000151   0183
+TSTPNT                  ADDR   00000142   0167
+TTT                     ADDR   0000014C   0178
+US100                   ADDR   0000001D   0076
+VCNT                    DATA   00000012   0021
+W                       RESV   00000000   0056
+WT100MS                 ADDR   00000001   0039
+WT100MX                 ADDR   00000002   0040
+WT16MS                  ADDR   00000008   0049
+WT1MS                   ADDR   0000000A   0051
+WT1MSX                  ADDR   0000000D   0054
+WTXR1                   ADDR   00000014   0064
+WWW                     DATA   0000000C   0015
+XCNT                    DATA   0000000D   0016
+XPCH                    DATA   0000000B   0014
+XR0                     DATA   00000010   0019
+XR1                     DATA   00000011   0020
+YCNT                    DATA   0000000E   0017
+ZCNT                    DATA   0000000F   0018

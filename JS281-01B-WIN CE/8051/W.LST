@@ -1,0 +1,1977 @@
+  Fri Mar  9 2007 10:47                                                                                                  Page    1
+
+
+
+
+
+
+
+               2500 A.D. 8051 Macro Assembler  -  Version 4.03a
+               ------------------------------------------------
+
+                       Input  Filename : w.asm
+                       Output Filename : w.obj
+
+
+    1                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+    2                          	;EADR ALSO MAIN SRAMADR
+    3                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+    4          5812            	PRG_00A_ADDR    EQU     5812H           ;<- 18 FOR RANDOMPUS
+    5          5813            	PRG_00B_ADDR    EQU     5813H
+    6          5814            	PRG_01A_ADDR    EQU     5814H
+    7          5815            	PRG_01B_ADDR    EQU     5815H
+    8          5816            	PRG_02A_ADDR    EQU     5816H
+    9          5817            	PRG_02B_ADDR    EQU     5817H
+   10          5818            	PRG_03A_ADDR    EQU     5818H
+   11          5819            	PRG_03B_ADDR    EQU     5819H
+   12          581A            	PRG_04A_ADDR    EQU     581AH
+   13          581B            	PRG_04B_ADDR    EQU     581BH
+   14          581C            	PRG_05A_ADDR    EQU     581CH
+   15          581D            	PRG_05B_ADDR    EQU     581DH
+   16                          	
+   17          581E            	PRG_06A_ADDR    EQU     581EH
+   18          581F            	PRG_06B_ADDR    EQU     581FH
+   19          5820            	PRG_07A_ADDR    EQU     5820H
+   20          5821            	PRG_07B_ADDR    EQU     5821H
+   21          5822            	PRG_08A_ADDR    EQU     5822H
+   22          5823            	PRG_08B_ADDR    EQU     5823H
+   23          5824            	PRG_09A_ADDR    EQU     5824H
+   24          5825            	PRG_09B_ADDR    EQU     5825H
+   25          5826            	PRG_10A_ADDR    EQU     5826H
+   26          5827            	PRG_10B_ADDR    EQU     5827H
+   27          5828            	PRG_11A_ADDR    EQU     5828H
+   28          5829            	PRG_11B_ADDR    EQU     5829H
+   29                          	
+   30          582A            	PRG_12A_ADDR    EQU     582AH
+   31          582B            	PRG_12B_ADDR    EQU     582BH
+   32          582C            	PRG_13A_ADDR    EQU     582CH
+   33          582D            	PRG_13B_ADDR    EQU     582DH
+   34          582E            	PRG_14A_ADDR    EQU     582EH
+   35          582F            	PRG_14B_ADDR    EQU     582FH
+   36          5830            	PRG_15A_ADDR    EQU     5830H
+   37          5831            	PRG_15B_ADDR    EQU     5831H
+   38          5832            	PRG_16A_ADDR    EQU     5832H
+   39          5833            	PRG_16B_ADDR    EQU     5833H
+   40          5834            	PRG_17A_ADDR    EQU     5834H
+   41          5835            	PRG_17B_ADDR    EQU     5835H
+   42                          	
+   43          5836            	VALU_BASE_ADDR  EQU     5836H       ;<-6 FOR GENNERLPUS
+   44                          	
+   45          5836            	SOL_W1_ADDR     EQU     5836H
+   46          5838            	SOL_C1_ADDR     EQU     5838H
+   47          583A            	SOL_V1_ADDR     EQU     583AH
+  Fri Mar  9 2007 10:47                                                                                                  Page    2
+
+
+
+
+   48                          	
+   49          583C            	SOL_W2_ADDR     EQU     583CH
+   50          583E            	SOL_C2_ADDR     EQU     583EH
+   51          5840            	SOL_V2_ADDR     EQU     5840H
+   52                          	
+   53          5842            	SOL_W3_ADDR     EQU     5842H
+   54          5844            	SOL_C3_ADDR     EQU     5844H
+   55          5846            	SOL_V3_ADDR     EQU     5846H
+   56                          	
+   57          5848            	SOL_W4_ADDR     EQU     5848H
+   58          584A            	SOL_C4_ADDR     EQU     584AH
+   59          584C            	SOL_V4_ADDR     EQU     584CH
+   60                          	
+   61          584E            	SOL_W5_ADDR     EQU     584EH
+   62          5850            	SOL_C5_ADDR     EQU     5850H
+   63          5852            	SOL_V5_ADDR     EQU     5852H
+   64                          	
+   65          5854            	SOL_W6_ADDR     EQU     5854H
+   66          5856            	SOL_C6_ADDR     EQU     5856H
+   67          5858            	SOL_V6_ADDR     EQU     5858H
+   68                          	
+   69          585A            	TUN_WDNLIM_ADDR EQU     585AH
+   70          585C            	TUN_WUPLIM_ADDR EQU     585CH
+   71                          	
+   72          585E            	TUN_CDNLIM_ADDR EQU     585EH
+   73          5860            	TUN_CUPLIM_ADDR EQU     5860H
+   74                          	
+   75          5862            	TUN_VDNLIM_ADDR EQU     5862H
+   76          5864            	TUN_VUPLIM_ADDR EQU     5864H
+   77                          	
+   78          5866            	TUN_W_ADDR      EQU     5866H
+   79          5868            	TUN_C_ADDR      EQU     5868H
+   80          586A            	TUN_V_ADDR      EQU     586AH
+   81                          	
+   82          586C            	PARA00_ADDR     EQU     586CH
+   83          586E            	PARA01_ADDR     EQU     586EH
+   84          5870            	PARA02_ADDR     EQU     5870H
+   85          5872            	PARA03_ADDR     EQU     5872H
+   86                          	
+   87          5900            	AD1ZERO_ADDR    EQU     5900H           ;SET WATT CONFIG
+   88          5902            	AD1GAIN_ADDR    EQU     5902H
+   89          5904            	AD2ZERO_ADDR    EQU     5904H
+   90          5906            	AD2GAIN_ADDR    EQU     5906H
+   91          5908            	AD3ZERO_ADDR    EQU     5908H
+   92          590A            	AD3GAIN_ADDR    EQU     590AH
+   93          590C            	AD4ZERO_ADDR    EQU     590CH
+   94          590E            	AD4GAIN_ADDR    EQU     590EH
+   95          5910            	AD5ZERO_ADDR    EQU     5910H
+   96          5912            	AD5GAIN_ADDR    EQU     5912H
+   97          5914            	AD6ZERO_ADDR    EQU     5914H
+   98          5916            	AD6GAIN_ADDR    EQU     5916H
+   99                          	
+  100          0100            	SET_EADR        EQU     0100H
+  101                          	
+  102          5920            	RXBUF_ADDR      EQU     5920H
+  103                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  104          BEFB            	U16CS2_ADDR     EQU     BEFBH   ;10111110 11111011      PRESS KEY
+  Fri Mar  9 2007 10:47                                                                                                  Page    3
+
+
+
+
+  105          BFFD            	U16CS5_ADDR     EQU     BFFDH   ;10111111 11111101      CONTROL RELAY
+  106          6FFF            	PUSCPU_ADDR     EQU     6FFFH   ;01101111 11111111      8051 COMM TO RX
+  107          77FF            	PUSV_ADDR       EQU     77FFH   ;01110111 11111111      PUS VOLTAGE
+  108                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  109                          	;8051-P1
+  110          0090            	LED             REG     P1.0
+  111          0091            	EWP             REG     P1.1
+  112          0092            	SCL             REG     P1.2
+  113          0093            	SDA             REG     P1.3
+  114          0094            	ADS0            REG     P1.4
+  115          0095            	ADS1            REG     P1.5
+  116          0096            	ADS2            REG     P1.6
+  117          0097            	BUZZER          REG     P1.7
+  118                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  119                          	;8051-P3
+  120          00B2            	JA0             REG     P3.2    ;PIN12  ;INT0
+  121          00B3            	ADRC            REG     P3.3
+  122          00B4            	JA2             REG     P3.4    ;PIN14  ;T0
+  123          00B5            	JA1             REG     P3.5    ;PIN15  ;T1
+  124                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  125          0010            	ADBUF0          EQU     10H
+  126          0011            	ADBUF1          EQU     11H
+  127          0012            	ADBUF2          EQU     12H
+  128          0013            	ADBUF3          EQU     13H
+  129          0014            	ADBUF4          EQU     14H
+  130          0015            	ADBUF5          EQU     15H
+  131          0016            	ADBUF6          EQU     16H
+  132          0017            	ADBUF7          EQU     17H
+  133                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  134                          	;20H
+  135          0000            	TXOUT_F         REG     20H.0
+  136          0001            	PUSH_F          REG     20H.1
+  137          0002            	PULSEON_F       REG     20H.2
+  138                          	
+  139                          	;21H
+  140          000B            	VSWROUT_F       REG     21H.3
+  141          000C            	RYA             REG     21H.4
+  142          000D            	RYB             REG     21H.5
+  143          000E            	RADIOUT_F       REG     21H.6
+  144                          	
+  145                          	;22H
+  146          0010            	S01_W           REG     22H.0
+  147          0011            	S02_W           REG     22H.1
+  148          0012            	S03_W           REG     22H.2
+  149          0013            	S04_W           REG     22H.3
+  150          0014            	S05_W           REG     22H.4
+  151          0015            	S06_W           REG     22H.5
+  152          0016            	SON_W           REG     22H.6
+  153          0017            	SOFF_W          REG     22H.7
+  154                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  155          0020            	FLAGA           EQU     20H
+  156          0021            	U19OUT          EQU     21H
+  157          0022            	KEY             EQU     22H
+  158          0023            	PULSE_ONOFF     EQU     23H
+  159                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  160          0030            	EEADR0          EQU     30H
+  161          0031            	EEADR1          EQU     31H
+  Fri Mar  9 2007 10:47                                                                                                  Page    4
+
+
+
+
+  162          0032            	TXTIME0         EQU     32H
+  163          0033            	TXTIME1         EQU     33H
+  164          0034            	CHKSUM0         EQU     34H
+  165          0035            	CHKSUM1         EQU     35H
+  166          0036            	AD_CNT          EQU     36H
+  167          0037            	LED_CNT         EQU     37H
+  168          0038            	PULSE_MOD       EQU     38H
+  169          0039            	PULSE_CNT       EQU     39H
+  170          003A            	VOLT_L          EQU     3AH
+  171          003B            	VOLT_H          EQU     3BH
+  172          003C            	TX232_MOD       EQU     3CH
+  173          003D            	TX232_CNT       EQU     3DH
+  174          003E            	TXCHKSUM0       EQU     3EH
+  175          003F            	TXCHKSUM1       EQU     3FH
+  176                          	
+  177          0040            	TXR1            EQU     40H
+  178          0041            	TXR2            EQU     41H
+  179                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  180          0060            	AD1VALU0        EQU     60H
+  181          0061            	AD1VALU1        EQU     61H
+  182          0062            	AD2VALU0        EQU     62H
+  183          0063            	AD2VALU1        EQU     63H
+  184          0064            	AD3VALU0        EQU     64H
+  185          0065            	AD3VALU1        EQU     65H
+  186          0066            	AD4VALU0        EQU     66H
+  187          0067            	AD4VALU1        EQU     67H
+  188          0068            	AD5VALU0        EQU     68H
+  189          0069            	AD5VALU1        EQU     69H
+  190          006A            	AD6VALU0        EQU     6AH
+  191          006B            	AD6VALU1        EQU     6BH
+  192                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  193          0070            	PUSH_STACK_K    EQU     70H
+  194                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  195                          	        SYMBOLS ON              ;;
+  196   0000                   	        ORG     00H             ;;
+  197   0000   02 00 03        	        JMP     START           ;;
+  198                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  199                          	
+  200                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  201                          	START:                                  ;;
+  202   0003   75 81 70        	        MOV     SP,#PUSH_STACK_K        ;;
+  203   0006   12 09 B4        	        CALL    CLRRAM                  ;;
+  204                          	                                        ;;
+  205   0009   12 09 C0        	        CALL    INIT_RS232              ;;
+  206   000C   12 07 3E        	        CALL    LOADDATA                ;;
+  207                          	                                        ;;
+  208                          	;       CALL    LOADEE_TEST             ;;
+  209   000F   90 58 00        	        MOV     DPTR,#5800H             ;;
+  210   0012   74 00           	        MOV     A,#0                    ;;
+  211   0014   F5 20           	        MOV     FLAGA,A                 ;;
+  212   0016   F5 21           	        MOV     U19OUT,A                ;;
+  213   0018   F5 22           	        MOV     KEY,A                   ;;
+  214   001A   F5 23           	        MOV     PULSE_ONOFF,A           ;;
+  215                          	                                        ;;
+  216   001C   F5 36           	        MOV     AD_CNT,A                ;;
+  217   001E   F5 37           	        MOV     LED_CNT,A               ;;
+  218   0020   F5 38           	        MOV     PULSE_MOD,A             ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page    5
+
+
+
+
+  219   0022   F5 39           	        MOV     PULSE_CNT,A             ;;
+  220   0024   F5 3C           	        MOV     TX232_MOD,A             ;;
+  221   0026   F5 3D           	        MOV     TX232_CNT,A             ;;
+  222                          	                                        ;;
+  223   0028   75 21 00        	        MOV     U19OUT,#0               ;;
+  224   002B   D2 0C           	        SETB    RYA                     ;;
+  225   002D   D2 0D           	        SETB    RYB                     ;;
+  226   002F   90 BF FD        	        MOV     DPTR,#U16CS5_ADDR       ;;
+  227   0032   E5 21           	        MOV     A,U19OUT                ;;
+  228   0034   F0              	        MOVX    @DPTR,A                 ;;
+  229                          	                                        ;;
+  230   0035   C2 B3           	        CLR     ADRC                    ;;
+  231   0037   D2 02           	        SETB    PULSEON_F               ;;
+  232   0039   74 00           	        MOV     A,#0                    ;;
+  233   003B   12 02 FA        	        CALL    SET_PUSV                ;;
+  234   003E   12 01 0F        	        CALL    LETPUSON                ;;
+  235   0041   12 09 76        	        CALL    BEEP                    ;;
+  236   0044   02 00 47        	        JMP     MAIN                    ;;
+  237                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  238                          	
+  239                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  240                          	MAIN:                                   ;;
+  241   0047   05 37           	        INC     LED_CNT                 ;;
+  242   0049   E5 37           	        MOV     A,LED_CNT               ;;
+  243   004B   64 40           	        XRL     A,#01000000B            ;;
+  244   004D   70 06           	        JNZ     MAIN1                   ;;
+  245   004F   B2 90           	        CPL     LED                     ;;
+  246   0051   74 00           	        MOV     A,#0                    ;;
+  247   0053   F5 37           	        MOV     LED_CNT,A               ;;
+  248                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  249                          	MAIN1:                                  ;;
+  250   0055   12 01 36        	        CALL    TX232_PRG               ;;
+  251   0058   12 07 AE        	        CALL    ADFILT                  ;;
+  252   005B   12 02 C9        	        CALL    KEYBO                   ;;
+  253                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  254   005E   E5 38           	        MOV     A,PULSE_MOD             ;;
+  255   0060   B4 00 32        	        CJNE    A,#0,MAIN2              ;;
+  256   0063   30 10 03        	        JNB     S01_W,$+6               ;;
+  257   0066   02 00 D7        	        LJMP    S01_PRG                 ;;
+  258   0069   30 11 03        	        JNB     S02_W,$+6               ;;
+  259   006C   02 00 DD        	        LJMP    S02_PRG                 ;;
+  260   006F   30 12 03        	        JNB     S03_W,$+6               ;;
+  261   0072   02 00 E3        	        LJMP    S03_PRG                 ;;
+  262   0075   30 13 03        	        JNB     S04_W,$+6               ;;
+  263   0078   02 00 E9        	        LJMP    S04_PRG                 ;;
+  264   007B   30 14 03        	        JNB     S05_W,$+6               ;;
+  265   007E   02 00 EF        	        LJMP    S05_PRG                 ;;
+  266   0081   30 15 03        	        JNB     S06_W,$+6               ;;
+  267   0084   02 00 F5        	        LJMP    S06_PRG                 ;;
+  268   0087   30 16 03        	        JNB     SON_W,$+6               ;;
+  269   008A   02 00 FB        	        LJMP    SON_PRG                 ;;
+  270   008D   30 17 03        	        JNB     SOFF_W,$+6              ;;
+  271   0090   02 01 00        	        LJMP    SOFF_PRG                ;;
+  272   0093   01 47           	        JMP     MAIN                    ;;
+  273                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  274                          	MAIN2:                                  ;;
+  275   0095   B4 01 21        	        CJNE    A,#1,MAIN3              ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page    6
+
+
+
+
+  276   0098   90 58 6A        	        MOV     DPTR,#TUN_V_ADDR        ;;
+  277   009B   12 02 F2        	        CALL    GET_SOL                 ;;
+  278   009E   E5 3A           	        MOV     A,VOLT_L                ;;
+  279   00A0   12 02 FA        	        CALL    SET_PUSV                ;;
+  280   00A3   12 03 AB        	        CALL    COMM                    ;;
+  281   00A6   90 6F FF        	        MOV     DPTR,#PUSCPU_ADDR       ;;
+  282   00A9   20 02 05        	        JB      PULSEON_F,MAIN2_1       ;;
+  283   00AC   74 00           	        MOV     A,#0                    ;;
+  284   00AE   02 00 B3        	        JMP     MAIN2_2                 ;;
+  285                          	MAIN2_1:                                ;;
+  286   00B1   74 49           	        MOV     A,#49H                  ;;
+  287                          	MAIN2_2:                                ;;
+  288   00B3   F0              	        MOVX    @DPTR,A                 ;;
+  289   00B4   75 38 00        	        MOV     PULSE_MOD,#0            ;;
+  290   00B7   01 47           	        JMP     MAIN                    ;;
+  291                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  292                          	MAIN3:                                  ;;
+  293   00B9   12 02 F2        	        CALL    GET_SOL                 ;;
+  294   00BC   E5 3A           	        MOV     A,VOLT_L                ;;
+  295   00BE   12 02 FA        	        CALL    SET_PUSV                ;;
+  296   00C1   12 03 AB        	        CALL    COMM                    ;;
+  297   00C4   90 6F FF        	        MOV     DPTR,#PUSCPU_ADDR       ;;
+  298   00C7   20 02 05        	        JB      PULSEON_F,MAIN3_1       ;;
+  299   00CA   74 00           	        MOV     A,#0                    ;;
+  300   00CC   02 00 D1        	        JMP     MAIN3_2                 ;;
+  301                          	MAIN3_1:                                ;;
+  302   00CF   74 49           	        MOV     A,#49H                  ;;
+  303                          	MAIN3_2:                                ;;
+  304   00D1   F0              	        MOVX    @DPTR,A                 ;;
+  305   00D2   75 38 00        	        MOV     PULSE_MOD,#0            ;;
+  306   00D5   01 47           	        JMP     MAIN                    ;;
+  307                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  308                          	
+  309                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  310                          	S01_PRG:                                ;;
+  311   00D7   75 39 00        	        MOV     PULSE_CNT,#0            ;;
+  312   00DA   02 01 05        	        JMP     MAIN_LOOPB              ;;
+  313                          	S02_PRG:                                ;;
+  314   00DD   75 39 01        	        MOV     PULSE_CNT,#1            ;;
+  315   00E0   02 01 05        	        JMP     MAIN_LOOPB              ;;
+  316                          	S03_PRG:                                ;;
+  317   00E3   75 39 02        	        MOV     PULSE_CNT,#2            ;;
+  318   00E6   02 01 05        	        JMP     MAIN_LOOPB              ;;
+  319                          	S04_PRG:                                ;;
+  320   00E9   75 39 03        	        MOV     PULSE_CNT,#3            ;;
+  321   00EC   02 01 05        	        JMP     MAIN_LOOPB              ;;
+  322                          	S05_PRG:                                ;;
+  323   00EF   75 39 04        	        MOV     PULSE_CNT,#4            ;;
+  324   00F2   02 01 05        	        JMP     MAIN_LOOPB              ;;
+  325                          	S06_PRG:                                ;;
+  326   00F5   75 39 05        	        MOV     PULSE_CNT,#5            ;;
+  327   00F8   02 01 05        	        JMP     MAIN_LOOPB              ;;
+  328                          	SON_PRG:                                ;;
+  329   00FB   D2 02           	        SETB    PULSEON_F               ;;
+  330   00FD   02 01 05        	        JMP     MAIN_LOOPB              ;;
+  331                          	SOFF_PRG:                               ;;
+  332   0100   C2 02           	        CLR     PULSEON_F               ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page    7
+
+
+
+
+  333   0102   02 01 05        	        JMP     MAIN_LOOPB              ;;
+  334                          	MAIN_LOOPB:                             ;;
+  335   0105   74 00           	        MOV     A,#0                    ;;
+  336   0107   12 02 FA        	        CALL    SET_PUSV                ;;
+  337   010A   12 01 0F        	        CALL    LETPUSON                ;;
+  338   010D   01 47           	        JMP     MAIN                    ;;
+  339                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  340                          	
+  341                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  342                          	LETPUSON:                               ;;
+  343   010F   90 58 3A        	        MOV     DPTR,#SOL_V1_ADDR       ;;
+  344   0112   E5 39           	        MOV     A,PULSE_CNT             ;;
+  345   0114   75 F0 06        	        MOV     B,#6                    ;;
+  346   0117   A4              	        MUL     AB                      ;;
+  347   0118   C3              	        CLR     C                       ;;
+  348   0119   12 06 A8        	        CALL    ADDDPTR                 ;;
+  349   011C   12 02 F2        	        CALL    GET_SOL                 ;;
+  350   011F   E5 3A           	        MOV     A,VOLT_L                ;;
+  351   0121   12 02 FA        	        CALL    SET_PUSV                ;;
+  352   0124   12 03 AB        	        CALL    COMM                    ;;
+  353   0127   90 6F FF        	        MOV     DPTR,#PUSCPU_ADDR       ;;
+  354   012A   20 02 05        	        JB      PULSEON_F,LETPUSON1     ;;
+  355   012D   74 00           	        MOV     A,#0                    ;;
+  356   012F   02 01 34        	        JMP     LETPUSON2               ;;
+  357                          	LETPUSON1:                              ;;
+  358   0132   74 49           	        MOV     A,#49H                  ;;
+  359                          	LETPUSON2:                              ;;
+  360   0134   F0              	        MOVX    @DPTR,A                 ;;
+  361   0135   22              	        RET                             ;;
+  362                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  363                          	
+  364                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  365                          	TX232_PRG:                              ;;
+  366   0136   30 99 01        	        JNB     TI,$+4                  ;;
+  367   0139   22              	        RET                             ;;
+  368   013A   E5 3C           	        MOV     A,TX232_MOD             ;;
+  369   013C   B4 00 03        	        CJNE    A,#0,$+6                ;;
+  370   013F   02 01 55        	        LJMP    TX232A                  ;;
+  371   0142   B4 01 03        	        CJNE    A,#1,$+6                ;;
+  372   0145   02 01 A2        	        LJMP    TX232B                  ;;
+  373   0148   B4 02 03        	        CJNE    A,#2,$+6                ;;
+  374   014B   02 01 ED        	        LJMP    TX232C                  ;;
+  375   014E   B4 03 03        	        CJNE    A,#3,$+6                ;;
+  376   0151   02 02 3A        	        LJMP    TX232D                  ;;
+  377   0154   22              	        RET                             ;;
+  378                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  379                          	TX232A:                                 ;;
+  380   0155   E5 3D           	        MOV     A,TX232_CNT             ;;
+  381   0157   B4 00 0F        	        CJNE    A,#0,TX232A1            ;;
+  382   015A   75 3E 00        	        MOV     TXCHKSUM0,#0            ;;
+  383   015D   75 3F 00        	        MOV     TXCHKSUM1,#0            ;;
+  384   0160   75 F0 01        	        MOV     B,#1                    ;;
+  385   0163   12 02 91        	        CALL    TX232_OUT               ;;
+  386   0166   02 01 91        	        JMP     TX232A4                 ;;
+  387                          	TX232A1:                                ;;
+  388   0169   B4 19 08        	        CJNE    A,#25,TX232A2           ;;
+  389   016C   E5 3E           	        MOV     A,TXCHKSUM0             ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page    8
+
+
+
+
+  390   016E   12 02 AB        	        CALL    TX232_SEND              ;;
+  391   0171   02 01 91        	        JMP     TX232A4                 ;;
+  392                          	TX232A2:                                ;;
+  393   0174   B4 1A 08        	        CJNE    A,#26,TX232A3           ;;
+  394   0177   E5 3F           	        MOV     A,TXCHKSUM1             ;;
+  395   0179   12 02 AB        	        CALL    TX232_SEND              ;;
+  396   017C   02 01 91        	        JMP     TX232A4                 ;;
+  397                          	TX232A3:                                ;;
+  398   017F   90 59 00        	        MOV     DPTR,#AD1ZERO_ADDR      ;;
+  399   0182   E5 3D           	        MOV     A,TX232_CNT             ;;
+  400   0184   14              	        DEC     A                       ;;
+  401   0185   C3              	        CLR     C                       ;;
+  402   0186   12 06 A8        	        CALL    ADDDPTR                 ;;
+  403   0189   E0              	        MOVX    A,@DPTR                 ;;
+  404   018A   12 02 AB        	        CALL    TX232_SEND              ;;
+  405   018D   C3              	        CLR     C                       ;;
+  406   018E   12 07 66        	        CALL    TXADD_CHKSUM            ;;
+  407                          	TX232A4:                                ;;
+  408   0191   05 3D           	        INC     TX232_CNT               ;;
+  409   0193   E5 3D           	        MOV     A,TX232_CNT             ;;
+  410   0195   64 1B           	        XRL     A,#27                   ;;
+  411   0197   70 05           	        JNZ     TX232A5                 ;;
+  412   0199   75 3D 00        	        MOV     TX232_CNT,#0            ;;
+  413   019C   05 3C           	        INC     TX232_MOD               ;;
+  414                          	TX232A5:                                ;;
+  415   019E   90 58 00        	        MOV     DPTR,#5800H             ;;
+  416   01A1   22              	        RET                             ;;
+  417                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  418                          	TX232B:                                 ;;
+  419   01A2   E5 3D           	        MOV     A,TX232_CNT             ;;
+  420   01A4   B4 00 0F        	        CJNE    A,#0,TX232B1            ;;
+  421   01A7   75 3E 00        	        MOV     TXCHKSUM0,#0            ;;
+  422   01AA   75 3F 00        	        MOV     TXCHKSUM1,#0            ;;
+  423   01AD   75 F0 03        	        MOV     B,#3                    ;;
+  424   01B0   12 02 91        	        CALL    TX232_OUT               ;;
+  425   01B3   02 01 DC        	        JMP     TX232B4                 ;;
+  426                          	TX232B1:                                ;;
+  427   01B6   B4 0D 08        	        CJNE    A,#13,TX232B2           ;;
+  428   01B9   E5 3E           	        MOV     A,TXCHKSUM0             ;;
+  429   01BB   12 02 AB        	        CALL    TX232_SEND              ;;
+  430   01BE   02 01 DC        	        JMP     TX232B4                 ;;
+  431                          	TX232B2:                                ;;
+  432   01C1   B4 0E 08        	        CJNE    A,#14,TX232B3           ;;
+  433   01C4   E5 3F           	        MOV     A,TXCHKSUM1             ;;
+  434   01C6   12 02 AB        	        CALL    TX232_SEND              ;;
+  435   01C9   02 01 DC        	        JMP     TX232B4                 ;;
+  436                          	TX232B3:                                ;;
+  437   01CC   74 60           	        MOV     A,#AD1VALU0             ;;
+  438   01CE   F8              	        MOV     R0,A                    ;;
+  439   01CF   E5 3D           	        MOV     A,TX232_CNT             ;;
+  440   01D1   14              	        DEC     A                       ;;
+  441   01D2   28              	        ADD     A,R0                    ;;
+  442   01D3   F8              	        MOV     R0,A                    ;;
+  443   01D4   E6              	        MOV     A,@R0                   ;;
+  444   01D5   12 02 AB        	        CALL    TX232_SEND              ;;
+  445   01D8   C3              	        CLR     C                       ;;
+  446   01D9   12 07 66        	        CALL    TXADD_CHKSUM            ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page    9
+
+
+
+
+  447                          	TX232B4:                                ;;
+  448   01DC   05 3D           	        INC     TX232_CNT               ;;
+  449   01DE   E5 3D           	        MOV     A,TX232_CNT             ;;
+  450   01E0   64 0F           	        XRL     A,#15                   ;;
+  451   01E2   70 05           	        JNZ     TX232B5                 ;;
+  452   01E4   75 3D 00        	        MOV     TX232_CNT,#0            ;;
+  453   01E7   05 3C           	        INC     TX232_MOD               ;;
+  454                          	TX232B5:                                ;;
+  455   01E9   90 58 00        	        MOV     DPTR,#5800H             ;;
+  456   01EC   22              	        RET                             ;;
+  457                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  458                          	TX232C:                                 ;;
+  459   01ED   E5 3D           	        MOV     A,TX232_CNT             ;;
+  460   01EF   B4 00 0F        	        CJNE    A,#0,TX232C1            ;;
+  461   01F2   75 3E 00        	        MOV     TXCHKSUM0,#0            ;;
+  462   01F5   75 3F 00        	        MOV     TXCHKSUM1,#0            ;;
+  463   01F8   75 F0 05        	        MOV     B,#5                    ;;
+  464   01FB   12 02 91        	        CALL    TX232_OUT               ;;
+  465   01FE   02 02 29        	        JMP     TX232C4                 ;;
+  466                          	TX232C1:                                ;;
+  467   0201   B4 63 08        	        CJNE    A,#99,TX232C2           ;;
+  468   0204   E5 3E           	        MOV     A,TXCHKSUM0             ;;
+  469   0206   12 02 AB        	        CALL    TX232_SEND              ;;
+  470   0209   02 02 29        	        JMP     TX232C4                 ;;
+  471                          	TX232C2:                                ;;
+  472   020C   B4 64 08        	        CJNE    A,#100,TX232C3          ;;
+  473   020F   E5 3F           	        MOV     A,TXCHKSUM1             ;;
+  474   0211   12 02 AB        	        CALL    TX232_SEND              ;;
+  475   0214   02 02 29        	        JMP     TX232C4                 ;;
+  476                          	TX232C3:                                ;;
+  477   0217   90 58 12        	        MOV     DPTR,#PRG_00A_ADDR      ;;
+  478   021A   E5 3D           	        MOV     A,TX232_CNT             ;;
+  479   021C   14              	        DEC     A                       ;;
+  480   021D   C3              	        CLR     C                       ;;
+  481   021E   12 06 A8        	        CALL    ADDDPTR                 ;;
+  482   0221   E0              	        MOVX    A,@DPTR                 ;;
+  483   0222   12 02 AB        	        CALL    TX232_SEND              ;;
+  484   0225   C3              	        CLR     C                       ;;
+  485   0226   12 07 66        	        CALL    TXADD_CHKSUM            ;;
+  486                          	TX232C4:                                ;;
+  487   0229   05 3D           	        INC     TX232_CNT               ;;
+  488   022B   E5 3D           	        MOV     A,TX232_CNT             ;;
+  489   022D   64 65           	        XRL     A,#101                  ;;
+  490   022F   70 05           	        JNZ     TX232C5                 ;;
+  491   0231   75 3D 00        	        MOV     TX232_CNT,#0            ;;
+  492   0234   05 3C           	        INC     TX232_MOD               ;;
+  493                          	TX232C5:                                ;;
+  494   0236   90 58 00        	        MOV     DPTR,#5800H             ;;
+  495   0239   22              	        RET                             ;;
+  496                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  497                          	TX232D:                                 ;;
+  498   023A   E5 3D           	        MOV     A,TX232_CNT             ;;
+  499   023C   B4 00 0F        	        CJNE    A,#0,TX232D1            ;;
+  500   023F   75 3E 00        	        MOV     TXCHKSUM0,#0            ;;
+  501   0242   75 3F 00        	        MOV     TXCHKSUM1,#0            ;;
+  502   0245   75 F0 07        	        MOV     B,#7                    ;;
+  503   0248   12 02 91        	        CALL    TX232_OUT               ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   10
+
+
+
+
+  504   024B   02 02 7F        	        JMP     TX232D5                 ;;
+  505                          	TX232D1:                                ;;
+  506   024E   B4 03 08        	        CJNE    A,#3,TX232D2            ;;
+  507   0251   E5 3E           	        MOV     A,TXCHKSUM0             ;;
+  508   0253   12 02 AB        	        CALL    TX232_SEND              ;;
+  509   0256   02 02 7F        	        JMP     TX232D5                 ;;
+  510                          	TX232D2:                                ;;
+  511   0259   B4 04 08        	        CJNE    A,#4,TX232D3            ;;
+  512   025C   E5 3F           	        MOV     A,TXCHKSUM1             ;;
+  513   025E   12 02 AB        	        CALL    TX232_SEND              ;;
+  514   0261   02 02 7F        	        JMP     TX232D5                 ;;
+  515                          	TX232D3:                                ;;
+  516   0264   B4 01 0C        	        CJNE    A,#1,TX232D4            ;;
+  517   0267   E5 39           	        MOV     A,PULSE_CNT             ;;
+  518   0269   12 02 AB        	        CALL    TX232_SEND              ;;
+  519   026C   C3              	        CLR     C                       ;;
+  520   026D   12 07 66        	        CALL    TXADD_CHKSUM            ;;
+  521   0270   02 02 7F        	        JMP     TX232D5                 ;;
+  522                          	TX232D4:                                ;;
+  523   0273   B4 02 09        	        CJNE    A,#2,TX232D5            ;;
+  524   0276   E5 38           	        MOV     A,PULSE_MOD             ;;
+  525   0278   12 02 AB        	        CALL    TX232_SEND              ;;
+  526   027B   C3              	        CLR     C                       ;;
+  527   027C   12 07 66        	        CALL    TXADD_CHKSUM            ;;
+  528                          	TX232D5:                                ;;
+  529   027F   05 3D           	        INC     TX232_CNT               ;;
+  530   0281   E5 3D           	        MOV     A,TX232_CNT             ;;
+  531   0283   64 05           	        XRL     A,#5                    ;;
+  532   0285   70 06           	        JNZ     TX232D6                 ;;
+  533   0287   75 3D 00        	        MOV     TX232_CNT,#0            ;;
+  534   028A   75 3C 00        	        MOV     TX232_MOD,#0            ;;
+  535                          	TX232D6:                                ;;
+  536   028D   90 58 00        	        MOV     DPTR,#5800H             ;;
+  537   0290   22              	        RET                             ;;
+  538                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  539                          	
+  540                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  541                          	TX232_OUT:                      ;;
+  542   0291   C2 99           	        CLR     TI              ;;
+  543   0293   E5 F0           	        MOV     A,B             ;;
+  544   0295   A2 D0           	        MOV     C,P             ;;
+  545   0297   B3              	        CPL     C               ;;
+  546   0298   92 9B           	        MOV     TB8,C           ;;
+  547   029A   F5 99           	        MOV     SBUF,A          ;;
+  548   029C   C3              	        CLR     C               ;;
+  549   029D   12 06 FA        	        CALL    TXDATA          ;;
+  550   02A0   40 01           	        JC      $+3             ;;
+  551   02A2   22              	        RET                     ;;
+  552   02A3   00              	        NOP                     ;;
+  553   02A4   00              	        NOP                     ;;
+  554   02A5   12 04 83        	        CALL    RX232_PRG       ;;
+  555   02A8   00              	        NOP                     ;;
+  556   02A9   00              	        NOP                     ;;
+  557   02AA   22              	        RET                     ;;
+  558                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  559                          	
+  560                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   11
+
+
+
+
+  561                          	TX232_SEND:                     ;;
+  562   02AB   F5 F0           	        MOV     B,A             ;;
+  563   02AD   54 0F           	        ANL     A,#0FH          ;;
+  564   02AF   64 30           	        XRL     A,#30H          ;;
+  565   02B1   F5 40           	        MOV     TXR1,A          ;;
+  566   02B3   E5 F0           	        MOV     A,B             ;;
+  567   02B5   C4              	        SWAP    A               ;;
+  568   02B6   54 0F           	        ANL     A,#0FH          ;;
+  569   02B8   64 30           	        XRL     A,#30H          ;;
+  570   02BA   F5 41           	        MOV     TXR2,A          ;;
+  571   02BC   E5 40           	        MOV     A,TXR1          ;;
+  572   02BE   F5 F0           	        MOV     B,A             ;;
+  573   02C0   51 91           	        CALL    TX232_OUT       ;;
+  574   02C2   E5 41           	        MOV     A,TXR2          ;;
+  575   02C4   F5 F0           	        MOV     B,A             ;;
+  576   02C6   51 91           	        CALL    TX232_OUT       ;;
+  577   02C8   22              	        RET                     ;;
+  578                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  579                          	
+  580                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  581                          	KEYBO:                                  ;;
+  582   02C9   75 22 00        	        MOV     KEY,#0                  ;;
+  583   02CC   90 BE FB        	        MOV     DPTR,#U16CS2_ADDR       ;;
+  584   02CF   E0              	        MOVX    A,@DPTR                 ;;
+  585   02D0   64 FF           	        XRL     A,#255                  ;;
+  586   02D2   FC              	        MOV     R4,A                    ;;
+  587   02D3   EC              	        MOV     A,R4                    ;;
+  588   02D4   70 03           	        JNZ     KEYBO1                  ;;
+  589   02D6   02 02 DD        	        JMP     KEYBO_END               ;;
+  590                          	KEYBO1:                                 ;;
+  591   02D9   EC              	        MOV     A,R4                    ;;
+  592   02DA   F5 22           	        MOV     KEY,A                   ;;
+  593   02DC   22              	        RET                             ;;
+  594                          	KEYBO_END:                              ;;
+  595   02DD   12 04 83        	        CALL    RX232_PRG               ;;
+  596   02E0   22              	        RET                             ;;
+  597                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  598                          	
+  599                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  600                          	LOADEE_TEST:                            ;;
+  601   02E1   90 58 36        	        MOV     DPTR,#SOL_W1_ADDR       ;;
+  602   02E4   78 24           	        MOV     R0,#24H                 ;;
+  603                          	LOADEE_TEST1:                           ;;
+  604   02E6   E0              	        MOVX    A,@DPTR                 ;;
+  605   02E7   F6              	        MOV     @R0,A                   ;;
+  606   02E8   A3              	        INC     DPTR                    ;;
+  607   02E9   08              	        INC     R0                      ;;
+  608   02EA   E8              	        MOV     A,R0                    ;;
+  609   02EB   64 2F           	        XRL     A,#2FH                  ;;
+  610   02ED   60 02           	        JZ      LOADEE_TEST2            ;;
+  611   02EF   41 E6           	        JMP     LOADEE_TEST1            ;;
+  612                          	LOADEE_TEST2:                           ;;
+  613   02F1   22              	        RET                             ;;
+  614                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  615                          	
+  616                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  617                          	GET_SOL:                                ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   12
+
+
+
+
+  618   02F2   E0              	        MOVX    A,@DPTR                 ;;
+  619   02F3   F5 3A           	        MOV     VOLT_L,A                ;;
+  620   02F5   A3              	        INC     DPTR                    ;;
+  621   02F6   E0              	        MOVX    A,@DPTR                 ;;
+  622   02F7   F5 3B           	        MOV     VOLT_H,A                ;;
+  623   02F9   22              	        RET                             ;;
+  624                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  625                          	
+  626                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  627                          	SET_PUSV:                               ;;
+  628   02FA   C0 00           	        PUSH    0                       ;;
+  629   02FC   C0 01           	        PUSH    1                       ;;
+  630   02FE   C0 02           	        PUSH    2                       ;;
+  631   0300   C0 03           	        PUSH    3                       ;;
+  632   0302   79 00           	        MOV     R1,#0                   ;;
+  633   0304   60 1D           	        JZ      SET_PUSV0               ;;
+  634   0306   C0 E0           	        PUSH    A                       ;;
+  635   0308   90 58 6E        	        MOV     DPTR,#PARA01_ADDR       ;;
+  636   030B   E0              	        MOVX    A,@DPTR                 ;;
+  637   030C   D0 F0           	        POP     B                       ;;
+  638   030E   A4              	        MUL     AB                      ;;
+  639   030F   F9              	        MOV     R1,A                    ;;
+  640   0310   AA F0           	        MOV     R2,B                    ;;
+  641   0312   7B 80           	        MOV     R3,#128                 ;;
+  642   0314   12 09 89        	        CALL    D2D_1D                  ;;
+  643   0317   E9              	        MOV     A,R1                    ;;
+  644   0318   C0 E0           	        PUSH    A                       ;;
+  645   031A   90 58 6C        	        MOV     DPTR,#PARA00_ADDR       ;;
+  646   031D   E0              	        MOVX    A,@DPTR                 ;;
+  647   031E   F8              	        MOV     R0,A                    ;;
+  648   031F   D0 E0           	        POP     A                       ;;
+  649   0321   28              	        ADD     A,R0                    ;;
+  650   0322   F9              	        MOV     R1,A                    ;;
+  651                          	SET_PUSV0:                              ;;
+  652   0323   7B 08           	        MOV     R3,#8                   ;;
+  653                          	SET_PUSV1:                              ;;
+  654   0325   E9              	        MOV     A,R1                    ;;
+  655   0326   13              	        RRC     A                       ;;
+  656   0327   F9              	        MOV     R1,A                    ;;
+  657   0328   EA              	        MOV     A,R2                    ;;
+  658   0329   33              	        RLC     A                       ;;
+  659   032A   FA              	        MOV     R2,A                    ;;
+  660   032B   DB F8           	        DJNZ    R3,SET_PUSV1            ;;
+  661   032D   EA              	        MOV     A,R2                    ;;
+  662   032E   90 77 FF        	        MOV     DPTR,#PUSV_ADDR         ;;
+  663   0331   F0              	        MOVX    @DPTR,A                 ;;
+  664   0332   C2 B4           	        CLR     JA2                     ;;
+  665   0334   D2 B4           	        SETB    JA2                     ;;
+  666   0336   C2 B4           	        CLR     JA2                     ;;
+  667   0338   D2 B4           	        SETB    JA2                     ;;
+  668   033A   C2 B4           	        CLR     JA2                     ;;
+  669   033C   D2 B4           	        SETB    JA2                     ;;
+  670   033E   12 04 83        	        CALL    RX232_PRG               ;;
+  671   0341   D0 03           	        POP     3                       ;;
+  672   0343   D0 02           	        POP     2                       ;;
+  673   0345   D0 01           	        POP     1                       ;;
+  674   0347   D0 00           	        POP     0                       ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   13
+
+
+
+
+  675   0349   22              	        RET                             ;;
+  676                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  677                          	
+  678                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  679                          	COMMSEG:                                ;;
+  680   034A   12 08 FD        	        CALL    RBT64                   ;;
+  681   034D   C0 E0           	        PUSH    A                       ;;
+  682   034F   12 08 FD        	        CALL    RBT64                   ;;
+  683   0352   FA              	        MOV     R2,A                    ;;
+  684   0353   D0 E0           	        POP     A                       ;;
+  685   0355   F9              	        MOV     R1,A                    ;;
+  686   0356   7B 64           	        MOV     R3,#100                 ;;
+  687   0358   12 09 89        	        CALL    D2D_1D                  ;;
+  688                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  689   035B   EC              	        MOV     A,R4                    ;;
+  690   035C   70 03           	        JNZ     COMMSEG1                ;;
+  691   035E   7C 64           	        MOV     R4,#100                 ;;
+  692   0360   19              	        DEC     R1                      ;;
+  693                          	COMMSEG1:                               ;;
+  694   0361   EC              	        MOV     A,R4                    ;;
+  695   0362   12 04 65        	        CALL    OUTDATA                 ;;
+  696   0365   12 08 7B        	        CALL    DLYMS                   ;;
+  697   0368   E9              	        MOV     A,R1                    ;;
+  698   0369   12 04 65        	        CALL    OUTDATA                 ;;
+  699                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  700   036C   12 08 FD        	        CALL    RBT64                   ;;
+  701   036F   FC              	        MOV     R4,A                    ;;
+  702   0370   12 08 FD        	        CALL    RBT64                   ;;
+  703   0373   FD              	        MOV     R5,A                    ;;
+  704   0374   EC              	        MOV     A,R4                    ;;
+  705   0375   C3              	        CLR     C                       ;;
+  706   0376   94 19           	        SUBB    A,#25                   ;;
+  707   0378   FC              	        MOV     R4,A                    ;;
+  708   0379   ED              	        MOV     A,R5                    ;;
+  709   037A   94 00           	        SUBB    A,#0                    ;;
+  710   037C   FD              	        MOV     R5,A                    ;;
+  711                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  712   037D   EC              	        MOV     A,R4                    ;;
+  713   037E   F9              	        MOV     R1,A                    ;;
+  714   037F   ED              	        MOV     A,R5                    ;;
+  715   0380   FA              	        MOV     R2,A                    ;;
+  716   0381   7B 64           	        MOV     R3,#100                 ;;
+  717   0383   12 09 89        	        CALL    D2D_1D                  ;;
+  718                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  719   0386   E9              	        MOV     A,R1                    ;;
+  720   0387   FD              	        MOV     R5,A                    ;;
+  721   0388   EA              	        MOV     A,R2                    ;;
+  722   0389   FE              	        MOV     R6,A                    ;;
+  723   038A   EC              	        MOV     A,R4                    ;;
+  724   038B   70 0B           	        JNZ     COMMSEG2                ;;
+  725   038D   7C 64           	        MOV     R4,#100                 ;;
+  726   038F   E9              	        MOV     A,R1                    ;;
+  727   0390   C3              	        CLR     C                       ;;
+  728   0391   94 01           	        SUBB    A,#1                    ;;
+  729   0393   FD              	        MOV     R5,A                    ;;
+  730   0394   EA              	        MOV     A,R2                    ;;
+  731   0395   94 00           	        SUBB    A,#0                    ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   14
+
+
+
+
+  732   0397   FE              	        MOV     R6,A                    ;;
+  733                          	COMMSEG2:                               ;;
+  734   0398   EC              	        MOV     A,R4                    ;;
+  735   0399   12 04 65        	        CALL    OUTDATA                 ;;
+  736                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  737   039C   12 08 7B        	        CALL    DLYMS                   ;;
+  738   039F   ED              	        MOV     A,R5                    ;;
+  739   03A0   12 04 65        	        CALL    OUTDATA                 ;;
+  740                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  741   03A3   12 08 FD        	        CALL    RBT64                   ;;
+  742   03A6   EE              	        MOV     A,R6                    ;;
+  743   03A7   12 04 65        	        CALL    OUTDATA                 ;;
+  744   03AA   22              	        RET                             ;;
+  745                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  746                          	
+  747                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  748                          	COMM:                                   ;;
+  749   03AB   C0 00           	        PUSH    0                       ;;
+  750   03AD   C0 01           	        PUSH    1                       ;;
+  751   03AF   C0 02           	        PUSH    2                       ;;
+  752   03B1   C0 03           	        PUSH    3                       ;;
+  753   03B3   C0 04           	        PUSH    4                       ;;
+  754   03B5   C0 05           	        PUSH    5                       ;;
+  755   03B7   C0 06           	        PUSH    6                       ;;
+  756   03B9   C0 07           	        PUSH    7                       ;;
+  757                          	COMM_PRG:                               ;;
+  758   03BB   90 6F FF        	        MOV     DPTR,#PUSCPU_ADDR       ;;
+  759   03BE   74 00           	        MOV     A,#0                    ;;
+  760   03C0   F0              	        MOVX    @DPTR,A                 ;;
+  761   03C1   12 08 7B        	        CALL    DLYMS                   ;;
+  762                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  763   03C4   C2 B5           	        CLR     JA1                     ;;
+  764   03C6   75 34 00        	        MOV     CHKSUM0,#0              ;;
+  765   03C9   75 35 00        	        MOV     CHKSUM1,#0              ;;
+  766                          	COMM0:                                  ;;
+  767   03CC   12 08 7B        	        CALL    DLYMS                   ;;
+  768   03CF   20 B4 FA        	        JB      JA2,COMM0               ;;
+  769   03D2   12 08 7B        	        CALL    DLYMS                   ;;
+  770                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  771   03D5   85 39 F0        	        MOV     B,PULSE_CNT             ;;
+  772   03D8   E5 38           	        MOV     A,PULSE_MOD             ;;
+  773   03DA   B4 01 03        	        CJNE    A,#1,$+6                ;;
+  774   03DD   75 F0 06        	        MOV     B,#6                    ;;
+  775   03E0   B4 02 03        	        CJNE    A,#2,$+6                ;;
+  776   03E3   75 F0 07        	        MOV     B,#7                    ;;
+  777   03E6   E5 F0           	        MOV     A,B                     ;;
+  778   03E8   12 04 65        	        CALL    OUTDATA                 ;;
+  779   03EB   12 08 7B        	        CALL    DLYMS                   ;;
+  780                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  781   03EE   75 30 3C        	        MOV     EEADR0,#<SET_EADR+60    ;;
+  782   03F1   75 31 01        	        MOV     EEADR1,#>SET_EADR+60    ;;
+  783   03F4   7F 06           	        MOV     R7,#6                   ;;
+  784                          	COMM1:                                  ;;
+  785   03F6   71 4A           	        CALL    COMMSEG                 ;;
+  786   03F8   12 08 FD        	        CALL    RBT64                   ;;
+  787   03FB   DF F9           	        DJNZ    R7,COMM1                ;;
+  788                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   15
+
+
+
+
+  789   03FD   12 04 65        	        CALL    OUTDATA                 ;;NO USE
+  790                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  791   0400   75 30 6C        	        MOV     EEADR0,#<SET_EADR+108   ;;
+  792   0403   75 31 01        	        MOV     EEADR1,#>SET_EADR+108   ;;
+  793   0406   71 4A           	        CALL    COMMSEG                 ;;
+  794                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  795   0408   12 08 7B        	        CALL    DLYMS                   ;;NO USE
+  796   040B   12 08 FD        	        CALL    RBT64                   ;;
+  797   040E   12 04 65        	        CALL    OUTDATA                 ;;
+  798                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  799   0411   75 30 18        	        MOV     EEADR0,#<SET_EADR+24    ;;
+  800   0414   75 31 01        	        MOV     EEADR1,#>SET_EADR+24    ;;
+  801   0417   7F 24           	        MOV     R7,#36                  ;;
+  802                          	COMM2:                                  ;;
+  803   0419   12 08 FD        	        CALL    RBT64                   ;;
+  804   041C   12 04 65        	        CALL    OUTDATA                 ;;
+  805   041F   DF F8           	        DJNZ    R7,COMM2                ;;
+  806   0421   12 08 7B        	        CALL    DLYMS                   ;;
+  807   0424   E5 34           	        MOV     A,CHKSUM0               ;;
+  808   0426   12 04 73        	        CALL    OUTDATA1                ;;
+  809   0429   12 08 7B        	        CALL    DLYMS                   ;;
+  810   042C   E5 35           	        MOV     A,CHKSUM1               ;;
+  811   042E   12 04 73        	        CALL    OUTDATA1                ;;
+  812   0431   7C 00           	        MOV     R4,#0                   ;;
+  813                          	COMM3:                                  ;;
+  814   0433   12 08 7B        	        CALL    DLYMS                   ;;
+  815   0436   20 B4 0D        	        JB      JA2,COMM4               ;;
+  816   0439   90 6F FF        	        MOV     DPTR,#PUSCPU_ADDR       ;;
+  817   043C   74 00           	        MOV     A,#0                    ;;
+  818   043E   F0              	        MOVX    @DPTR,A                 ;;
+  819   043F   D2 B5           	        SETB    JA1                     ;;
+  820   0441   12 08 8F        	        CALL    DLY01S                  ;;
+  821   0444   61 BB           	        JMP     COMM_PRG                ;;
+  822                          	COMM4:                                  ;;
+  823   0446   90 6F FF        	        MOV     DPTR,#PUSCPU_ADDR       ;;
+  824   0449   74 00           	        MOV     A,#0                    ;;
+  825   044B   F0              	        MOVX    @DPTR,A                 ;;
+  826   044C   12 08 7B        	        CALL    DLYMS                   ;;
+  827   044F   D2 B5           	        SETB    JA1                     ;;
+  828   0451   12 08 7B        	        CALL    DLYMS                   ;;
+  829   0454   D0 07           	        POP     7                       ;;
+  830   0456   D0 06           	        POP     6                       ;;
+  831   0458   D0 05           	        POP     5                       ;;
+  832   045A   D0 04           	        POP     4                       ;;
+  833   045C   D0 03           	        POP     3                       ;;
+  834   045E   D0 02           	        POP     2                       ;;
+  835   0460   D0 01           	        POP     1                       ;;
+  836   0462   D0 00           	        POP     0                       ;;
+  837   0464   22              	        RET                             ;;
+  838                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  839                          	
+  840                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  841                          	OUTDATA:                                ;;
+  842   0465   C0 E0           	        PUSH    A                       ;;
+  843   0467   25 34           	        ADD     A,CHKSUM0               ;;
+  844   0469   F5 34           	        MOV     CHKSUM0,A               ;;
+  845   046B   74 00           	        MOV     A,#0                    ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   16
+
+
+
+
+  846   046D   35 35           	        ADDC    A,CHKSUM1               ;;
+  847   046F   F5 35           	        MOV     CHKSUM1,A               ;;
+  848   0471   D0 E0           	        POP     A                       ;;
+  849                          	OUTDATA1:                               ;;
+  850   0473   90 6F FF        	        MOV     DPTR,#PUSCPU_ADDR       ;;
+  851   0476   F0              	        MOVX    @DPTR,A                 ;;
+  852   0477   00              	        NOP                             ;;
+  853   0478   00              	        NOP                             ;;
+  854   0479   C2 B2           	        CLR     JA0                     ;;
+  855   047B   12 08 7B        	        CALL    DLYMS                   ;;
+  856   047E   D2 B2           	        SETB    JA0                     ;;
+  857   0480   22              	        RET                             ;;
+  858                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  859                          	
+  860                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  861                          	RX232_ERR:                              ;;
+  862   0481   C3              	        CLR     C                       ;;
+  863   0482   22              	        RET                             ;;
+  864                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  865                          	
+  866                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  867                          	RX232_PRG:                              ;;
+  868   0483   20 98 01        	        JB      RI,$+4                  ;;
+  869   0486   22              	        RET                             ;;
+  870   0487   12 07 1C        	        CALL    RXDATA                  ;;
+  871   048A   40 01           	        JC      $+3                     ;;
+  872   048C   22              	        RET                             ;;
+  873   048D   75 34 00        	        MOV     CHKSUM0,#0              ;;
+  874   0490   75 35 00        	        MOV     CHKSUM1,#0              ;;
+  875   0493   75 3D 00        	        MOV     TX232_CNT,#0            ;;
+  876   0496   E5 99           	        MOV     A,SBUF                  ;;
+  877                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  878   0498   B4 01 7A        	        CJNE    A,#1,RX232_20           ;;
+  879   049B   90 59 20        	        MOV     DPTR,#RXBUF_ADDR        ;;
+  880   049E   7F 00           	        MOV     R7,#0                   ;;
+  881                          	RX232_10:                               ;;
+  882   04A0   12 07 1C        	        CALL    RXDATA                  ;;
+  883   04A3   40 01           	        JC      $+3                     ;;
+  884   04A5   22              	        RET                             ;;
+  885   04A6   C3              	        CLR     C                       ;;
+  886   04A7   E5 99           	        MOV     A,SBUF                  ;;
+  887   04A9   F0              	        MOVX    @DPTR,A                 ;;
+  888   04AA   C3              	        CLR     C                       ;;
+  889   04AB   12 07 7C        	        CALL    ADD_CHKSUM              ;;
+  890   04AE   A3              	        INC     DPTR                    ;;
+  891   04AF   0F              	        INC     R7                      ;;
+  892   04B0   EF              	        MOV     A,R7                    ;;
+  893   04B1   64 1A           	        XRL     A,#26                   ;;
+  894   04B3   70 EB           	        JNZ     RX232_10                ;;
+  895                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  896   04B5   12 07 1C        	        CALL    RXDATA                  ;;
+  897   04B8   40 01           	        JC      $+3                     ;;
+  898   04BA   22              	        RET                             ;;
+  899   04BB   E5 99           	        MOV     A,SBUF                  ;;
+  900   04BD   FA              	        MOV     R2,A                    ;;
+  901   04BE   12 07 1C        	        CALL    RXDATA                  ;;
+  902   04C1   40 01           	        JC      $+3                     ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   17
+
+
+
+
+  903   04C3   22              	        RET                             ;;
+  904   04C4   E5 99           	        MOV     A,SBUF                  ;;
+  905   04C6   FB              	        MOV     R3,A                    ;;
+  906   04C7   EA              	        MOV     A,R2                    ;;
+  907   04C8   65 34           	        XRL     A,CHKSUM0               ;;
+  908   04CA   70 B5           	        JNZ     RX232_ERR               ;;
+  909   04CC   EB              	        MOV     A,R3                    ;;
+  910   04CD   65 35           	        XRL     A,CHKSUM1               ;;
+  911   04CF   70 B0           	        JNZ     RX232_ERR               ;;
+  912                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  913   04D1   7F 00           	        MOV     R7,#0                   ;;
+  914                          	RX232_11:                               ;;
+  915   04D3   90 59 20        	        MOV     DPTR,#RXBUF_ADDR        ;;
+  916   04D6   EF              	        MOV     A,R7                    ;;
+  917   04D7   C3              	        CLR     C                       ;;
+  918   04D8   12 06 A8        	        CALL    ADDDPTR                 ;;
+  919   04DB   E0              	        MOVX    A,@DPTR                 ;;
+  920   04DC   F5 F0           	        MOV     B,A                     ;;
+  921   04DE   90 59 00        	        MOV     DPTR,#AD1ZERO_ADDR      ;;
+  922   04E1   EF              	        MOV     A,R7                    ;;
+  923   04E2   C3              	        CLR     C                       ;;
+  924   04E3   12 06 A8        	        CALL    ADDDPTR                 ;;
+  925   04E6   E5 F0           	        MOV     A,B                     ;;
+  926   04E8   F0              	        MOVX    @DPTR,A                 ;;
+  927   04E9   0F              	        INC     R7                      ;;
+  928   04EA   EF              	        MOV     A,R7                    ;;
+  929   04EB   64 18           	        XRL     A,#24                   ;;
+  930   04ED   70 E4           	        JNZ     RX232_11                ;;
+  931                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  932   04EF   12 06 BC        	        CALL    RADIVSWROUT             ;;
+  933                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  934   04F2   75 30 00        	        MOV     EEADR0,#<SET_EADR       ;;
+  935   04F5   75 31 01        	        MOV     EEADR1,#>SET_EADR       ;;
+  936   04F8   90 59 00        	        MOV     DPTR,#AD1ZERO_ADDR      ;;
+  937   04FB   7F 18           	        MOV     R7,#24                  ;;
+  938   04FD   12 06 85        	        CALL    SAVE_SET                ;;
+  939   0500   75 30 00        	        MOV     EEADR0,#<SET_EADR       ;;
+  940   0503   75 31 01        	        MOV     EEADR1,#>SET_EADR       ;;
+  941   0506   90 59 00        	        MOV     DPTR,#AD1ZERO_ADDR      ;;
+  942   0509   7F 18           	        MOV     R7,#24                  ;;
+  943   050B   12 06 7D        	        CALL    LOAD_SET                ;;
+  944   050E   75 3C 03        	        MOV     TX232_MOD,#3
+  945   0511   75 3D 00        	        MOV     TX232_CNT,#0
+  946   0514   22              	        RET                             ;;
+  947                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  948                          	RX232_20:                               ;;
+  949   0515   B4 02 79        	        CJNE    A,#2,RX232_30           ;;
+  950   0518   90 59 20        	        MOV     DPTR,#RXBUF_ADDR        ;;
+  951   051B   7F 00           	        MOV     R7,#0                   ;;
+  952                          	RX232_21:                               ;;
+  953   051D   12 07 1C        	        CALL    RXDATA                  ;;
+  954   0520   40 01           	        JC      $+3                     ;;
+  955   0522   22              	        RET                             ;;
+  956   0523   C3              	        CLR     C                       ;;
+  957   0524   E5 99           	        MOV     A,SBUF                  ;;
+  958   0526   F0              	        MOVX    @DPTR,A                 ;;
+  959   0527   C3              	        CLR     C                       ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   18
+
+
+
+
+  960   0528   12 07 7C        	        CALL    ADD_CHKSUM              ;;
+  961   052B   A3              	        INC     DPTR                    ;;
+  962   052C   0F              	        INC     R7                      ;;
+  963   052D   EF              	        MOV     A,R7                    ;;
+  964   052E   64 24           	        XRL     A,#36                   ;;
+  965   0530   70 EB           	        JNZ     RX232_21                ;;
+  966                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  967   0532   12 07 1C        	        CALL    RXDATA                  ;;
+  968   0535   40 01           	        JC      $+3                     ;;
+  969   0537   22              	        RET                             ;;
+  970   0538   E5 99           	        MOV     A,SBUF                  ;;
+  971   053A   FA              	        MOV     R2,A                    ;;
+  972   053B   12 07 1C        	        CALL    RXDATA                  ;;
+  973   053E   40 01           	        JC      $+3                     ;;
+  974   0540   22              	        RET                             ;;
+  975   0541   E5 99           	        MOV     A,SBUF                  ;;
+  976   0543   FB              	        MOV     R3,A                    ;;
+  977   0544   EA              	        MOV     A,R2                    ;;
+  978   0545   65 34           	        XRL     A,CHKSUM0               ;;
+  979   0547   70 46           	        JNZ     RX232_ERR1              ;;
+  980   0549   EB              	        MOV     A,R3                    ;;
+  981   054A   65 35           	        XRL     A,CHKSUM1               ;;
+  982   054C   70 41           	        JNZ     RX232_ERR1              ;;
+  983                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  984   054E   7F 00           	        MOV     R7,#0                   ;;
+  985                          	RX232_22:                               ;;
+  986   0550   90 59 20        	        MOV     DPTR,#RXBUF_ADDR        ;;
+  987   0553   EF              	        MOV     A,R7                    ;;
+  988   0554   C3              	        CLR     C                       ;;
+  989   0555   12 06 A8        	        CALL    ADDDPTR                 ;;
+  990   0558   E0              	        MOVX    A,@DPTR                 ;;
+  991   0559   F5 F0           	        MOV     B,A                     ;;
+  992   055B   90 58 12        	        MOV     DPTR,#PRG_00A_ADDR      ;;
+  993   055E   EF              	        MOV     A,R7                    ;;
+  994   055F   C3              	        CLR     C                       ;;
+  995   0560   12 06 A8        	        CALL    ADDDPTR                 ;;
+  996   0563   E5 F0           	        MOV     A,B                     ;;
+  997   0565   F0              	        MOVX    @DPTR,A                 ;;
+  998   0566   0F              	        INC     R7                      ;;
+  999   0567   EF              	        MOV     A,R7                    ;;
+ 1000   0568   64 24           	        XRL     A,#36                   ;;
+ 1001   056A   70 E4           	        JNZ     RX232_22                ;;
+ 1002                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1003   056C   75 30 18        	        MOV     EEADR0,#<SET_EADR+24    ;;
+ 1004   056F   75 31 01        	        MOV     EEADR1,#>SET_EADR+24    ;;
+ 1005   0572   90 58 12        	        MOV     DPTR,#PRG_00A_ADDR      ;;
+ 1006   0575   7F 24           	        MOV     R7,#36                  ;;
+ 1007   0577   12 06 85        	        CALL    SAVE_SET                ;;
+ 1008   057A   75 30 18        	        MOV     EEADR0,#<SET_EADR+24    ;;
+ 1009   057D   75 31 01        	        MOV     EEADR1,#>SET_EADR+24    ;;
+ 1010   0580   90 58 12        	        MOV     DPTR,#PRG_00A_ADDR      ;;
+ 1011   0583   7F 24           	        MOV     R7,#36                  ;;
+ 1012   0585   12 06 7D        	        CALL    LOAD_SET                ;;
+ 1013   0588   75 3C 01        	        MOV     TX232_MOD,#1
+ 1014   058B   75 3D 00        	        MOV     TX232_CNT,#0
+ 1015   058E   22              	        RET                             ;;
+ 1016                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   19
+
+
+
+
+ 1017                          	
+ 1018                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1019                          	RX232_ERR1:                             ;;
+ 1020   058F   C3              	        CLR     C                       ;;
+ 1021   0590   22              	        RET                             ;;
+ 1022                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1023                          	
+ 1024                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1025                          	RX232_30:                               ;;
+ 1026   0591   B4 03 FB        	        CJNE    A,#3,RX232_ERR1         ;;
+ 1027   0594   90 59 20        	        MOV     DPTR,#RXBUF_ADDR        ;;
+ 1028   0597   7F 00           	        MOV     R7,#0                   ;;
+ 1029                          	RX232_31:                               ;;
+ 1030   0599   12 07 1C        	        CALL    RXDATA                  ;;
+ 1031   059C   40 01           	        JC      $+3                     ;;
+ 1032   059E   22              	        RET                             ;;
+ 1033   059F   C3              	        CLR     C                       ;;
+ 1034   05A0   E5 99           	        MOV     A,SBUF                  ;;
+ 1035   05A2   F0              	        MOVX    @DPTR,A                 ;;
+ 1036   05A3   C3              	        CLR     C                       ;;
+ 1037   05A4   12 07 7C        	        CALL    ADD_CHKSUM              ;;
+ 1038   05A7   A3              	        INC     DPTR                    ;;
+ 1039   05A8   0F              	        INC     R7                      ;;
+ 1040   05A9   EF              	        MOV     A,R7                    ;;
+ 1041   05AA   64 42           	        XRL     A,#66                   ;;
+ 1042   05AC   70 EB           	        JNZ     RX232_31                ;;
+ 1043                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1044   05AE   12 07 1C        	        CALL    RXDATA                  ;;
+ 1045   05B1   40 01           	        JC      $+3                     ;;
+ 1046   05B3   22              	        RET                             ;;
+ 1047   05B4   E5 99           	        MOV     A,SBUF                  ;;
+ 1048   05B6   FA              	        MOV     R2,A                    ;;
+ 1049   05B7   12 07 1C        	        CALL    RXDATA                  ;;
+ 1050   05BA   40 01           	        JC      $+3                     ;;
+ 1051   05BC   22              	        RET                             ;;
+ 1052   05BD   E5 99           	        MOV     A,SBUF                  ;;
+ 1053   05BF   FB              	        MOV     R3,A                    ;;
+ 1054   05C0   EA              	        MOV     A,R2                    ;;
+ 1055   05C1   65 34           	        XRL     A,CHKSUM0               ;;
+ 1056   05C3   70 CA           	        JNZ     RX232_ERR1              ;;
+ 1057   05C5   EB              	        MOV     A,R3                    ;;
+ 1058   05C6   65 35           	        XRL     A,CHKSUM1               ;;
+ 1059   05C8   70 C5           	        JNZ     RX232_ERR1              ;;
+ 1060                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1061   05CA   7F 00           	        MOV     R7,#0                   ;;
+ 1062                          	RX232_32:                               ;;
+ 1063   05CC   90 59 20        	        MOV     DPTR,#RXBUF_ADDR        ;;
+ 1064   05CF   EF              	        MOV     A,R7                    ;;
+ 1065   05D0   C3              	        CLR     C                       ;;
+ 1066   05D1   12 06 A8        	        CALL    ADDDPTR                 ;;
+ 1067   05D4   E0              	        MOVX    A,@DPTR                 ;;
+ 1068   05D5   F5 F0           	        MOV     B,A                     ;;
+ 1069   05D7   90 58 36        	        MOV     DPTR,#VALU_BASE_ADDR    ;;
+ 1070   05DA   EF              	        MOV     A,R7                    ;;
+ 1071   05DB   C3              	        CLR     C                       ;;
+ 1072   05DC   12 06 A8        	        CALL    ADDDPTR                 ;;
+ 1073   05DF   E5 F0           	        MOV     A,B                     ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   20
+
+
+
+
+ 1074   05E1   F0              	        MOVX    @DPTR,A                 ;;
+ 1075   05E2   0F              	        INC     R7                      ;;
+ 1076   05E3   EF              	        MOV     A,R7                    ;;
+ 1077   05E4   64 3E           	        XRL     A,#62                   ;;
+ 1078   05E6   70 E4           	        JNZ     RX232_32                ;;
+ 1079                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1080   05E8   90 59 20        	        MOV     DPTR,#RXBUF_ADDR        ;;READ PULSE_CNT
+ 1081   05EB   EF              	        MOV     A,R7                    ;;
+ 1082   05EC   C3              	        CLR     C                       ;;
+ 1083   05ED   12 06 A8        	        CALL    ADDDPTR                 ;;
+ 1084   05F0   E0              	        MOVX    A,@DPTR                 ;;
+ 1085   05F1   F5 39           	        MOV     PULSE_CNT,A             ;;
+ 1086                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1087   05F3   0F              	        INC     R7                      ;;READ PULSE_MOD
+ 1088   05F4   90 59 20        	        MOV     DPTR,#RXBUF_ADDR        ;;
+ 1089   05F7   EF              	        MOV     A,R7                    ;;
+ 1090   05F8   C3              	        CLR     C                       ;;
+ 1091   05F9   12 06 A8        	        CALL    ADDDPTR                 ;;
+ 1092   05FC   E0              	        MOVX    A,@DPTR                 ;;
+ 1093   05FD   F5 38           	        MOV     PULSE_MOD,A             ;;
+ 1094                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1095   05FF   0F              	        INC     R7                      ;;READ PULSE_ONOFF
+ 1096   0600   90 59 20        	        MOV     DPTR,#RXBUF_ADDR        ;;
+ 1097   0603   EF              	        MOV     A,R7                    ;;
+ 1098   0604   C3              	        CLR     C                       ;;
+ 1099   0605   12 06 A8        	        CALL    ADDDPTR                 ;;
+ 1100   0608   E0              	        MOVX    A,@DPTR                 ;;
+ 1101   0609   F5 23           	        MOV     PULSE_ONOFF,A           ;;
+ 1102   060B   70 05           	        JNZ     RX232_33                ;;
+ 1103   060D   C2 02           	        CLR     PULSEON_F               ;;
+ 1104   060F   02 06 14        	        JMP     RX232_34                ;;
+ 1105                          	RX232_33:                               ;;
+ 1106   0612   D2 02           	        SETB    PULSEON_F               ;;
+ 1107                          	RX232_34:                               ;;
+ 1108                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1109   0614   0F              	        INC     R7                      ;;
+ 1110   0615   90 59 20        	        MOV     DPTR,#RXBUF_ADDR        ;;
+ 1111   0618   EF              	        MOV     A,R7                    ;;
+ 1112   0619   C3              	        CLR     C                       ;;
+ 1113   061A   12 06 A8        	        CALL    ADDDPTR                 ;;
+ 1114   061D   E0              	        MOVX    A,@DPTR                 ;;
+ 1115   061E   B4 0B 0D        	        CJNE    A,#11,RX232_35          ;;RYA RYB MODE
+ 1116   0621   C2 0C           	        CLR     RYA                     ;;
+ 1117   0623   D2 0D           	        SETB    RYB                     ;;
+ 1118   0625   90 BF FD        	        MOV     DPTR,#U16CS5_ADDR       ;;
+ 1119   0628   E5 21           	        MOV     A,U19OUT                ;;
+ 1120   062A   F0              	        MOVX    @DPTR,A                 ;;
+ 1121   062B   02 06 58        	        JMP     RX232_38                ;;
+ 1122                          	RX232_35:                               ;;
+ 1123   062E   B4 16 0D        	        CJNE    A,#22,RX232_36          ;;
+ 1124   0631   D2 0C           	        SETB    RYA                     ;;
+ 1125   0633   C2 0D           	        CLR     RYB                     ;;
+ 1126   0635   90 BF FD        	        MOV     DPTR,#U16CS5_ADDR       ;;
+ 1127   0638   E5 21           	        MOV     A,U19OUT                ;;
+ 1128   063A   F0              	        MOVX    @DPTR,A                 ;;
+ 1129   063B   02 06 58        	        JMP     RX232_38                ;;
+ 1130                          	RX232_36:                               ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   21
+
+
+
+
+ 1131   063E   B4 21 0D        	        CJNE    A,#33,RX232_37          ;;
+ 1132   0641   C2 0C           	        CLR     RYA                     ;;
+ 1133   0643   C2 0D           	        CLR     RYB                     ;;
+ 1134   0645   90 BF FD        	        MOV     DPTR,#U16CS5_ADDR       ;;
+ 1135   0648   E5 21           	        MOV     A,U19OUT                ;;
+ 1136   064A   F0              	        MOVX    @DPTR,A                 ;;
+ 1137   064B   02 06 58        	        JMP     RX232_38                ;;
+ 1138                          	RX232_37:                               ;;
+ 1139   064E   D2 0C           	        SETB    RYA                     ;;
+ 1140   0650   D2 0D           	        SETB    RYB                     ;;
+ 1141   0652   90 BF FD        	        MOV     DPTR,#U16CS5_ADDR       ;;
+ 1142   0655   E5 21           	        MOV     A,U19OUT                ;;
+ 1143   0657   F0              	        MOVX    @DPTR,A                 ;;
+ 1144                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1145                          	RX232_38:                               ;;
+ 1146   0658   75 30 3C        	        MOV     EEADR0,#<SET_EADR+60    ;;
+ 1147   065B   75 31 01        	        MOV     EEADR1,#>SET_EADR+60    ;;
+ 1148   065E   90 58 36        	        MOV     DPTR,#VALU_BASE_ADDR    ;;
+ 1149   0661   7F 3E           	        MOV     R7,#62                  ;;
+ 1150   0663   12 06 85        	        CALL    SAVE_SET                ;;
+ 1151   0666   75 30 3C        	        MOV     EEADR0,#<SET_EADR+60    ;;
+ 1152   0669   75 31 01        	        MOV     EEADR1,#>SET_EADR+60    ;;
+ 1153   066C   90 58 36        	        MOV     DPTR,#VALU_BASE_ADDR    ;;
+ 1154   066F   7F 3E           	        MOV     R7,#62                  ;;
+ 1155   0671   12 06 7D        	        CALL    LOAD_SET                ;;
+ 1156   0674   31 0F           	        CALL    LETPUSON                ;;
+ 1157   0676   75 3C 01        	        MOV     TX232_MOD,#1
+ 1158   0679   75 3D 00        	        MOV     TX232_CNT,#0
+ 1159   067C   22              	        RET                             ;;
+ 1160                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1161                          	
+ 1162                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1163                          	LOAD_SET:                       ;;
+ 1164   067D   12 08 FD        	        CALL    RBT64           ;;
+ 1165   0680   F0              	        MOVX    @DPTR,A         ;;
+ 1166   0681   A3              	        INC     DPTR            ;;
+ 1167   0682   DF F9           	        DJNZ    R7,LOAD_SET     ;;
+ 1168   0684   22              	        RET                     ;;
+ 1169                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1170                          	SAVE_SET:                       ;;
+ 1171   0685   12 08 FD        	        CALL    RBT64           ;;
+ 1172   0688   F8              	        MOV     R0,A            ;;
+ 1173   0689   E0              	        MOVX    A,@DPTR         ;;
+ 1174   068A   F5 F0           	        MOV     B,A             ;;
+ 1175   068C   A3              	        INC     DPTR            ;;
+ 1176   068D   68              	        XRL     A,R0            ;;
+ 1177   068E   70 03           	        JNZ     SAVE_SET2       ;;
+ 1178   0690   DF F3           	        DJNZ    R7,SAVE_SET     ;;
+ 1179   0692   22              	        RET                     ;;
+ 1180                          	SAVE_SET2:                      ;;
+ 1181   0693   E5 30           	        MOV     A,EEADR0        ;;
+ 1182   0695   C3              	        CLR     C               ;;
+ 1183   0696   94 01           	        SUBB    A,#1            ;;
+ 1184   0698   F5 30           	        MOV     EEADR0,A        ;;
+ 1185   069A   E5 31           	        MOV     A,EEADR1        ;;
+ 1186   069C   94 00           	        SUBB    A,#0            ;;
+ 1187   069E   F5 31           	        MOV     EEADR1,A        ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   22
+
+
+
+
+ 1188   06A0   E5 F0           	        MOV     A,B             ;;
+ 1189   06A2   12 09 39        	        CALL    WBT64           ;;
+ 1190   06A5   DF DE           	        DJNZ    R7,SAVE_SET     ;;
+ 1191   06A7   22              	        RET                     ;;
+ 1192                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1193                          	
+ 1194                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1195                          	ADDDPTR:                        ;;
+ 1196   06A8   25 82           	       ADD      A,DPL           ;;
+ 1197   06AA   F5 82           	       MOV      DPL,A           ;;
+ 1198   06AC   74 00           	       MOV      A,#0            ;;
+ 1199   06AE   35 83           	       ADDC     A,DPH           ;;
+ 1200   06B0   F5 83           	       MOV      DPH,A           ;;
+ 1201   06B2   22              	       RET                      ;;
+ 1202                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1203                          	
+ 1204   06B3                   	RELAYHAHA:
+ 1205   06B3   B2 0D           	        CPL     RYB
+ 1206   06B5   90 BF FD        	        MOV     DPTR,#U16CS5_ADDR
+ 1207   06B8   E5 21           	        MOV     A,U19OUT
+ 1208   06BA   F0              	        MOVX    @DPTR,A
+ 1209   06BB   22              	        RET
+ 1210                          	
+ 1211                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1212                          	RADIVSWROUT:                            ;;
+ 1213   06BC   90 59 20        	        MOV     DPTR,#RXBUF_ADDR        ;;
+ 1214   06BF   EF              	        MOV     A,R7                    ;;
+ 1215   06C0   C3              	        CLR     C                       ;;
+ 1216   06C1   D1 A8           	        CALL    ADDDPTR                 ;;
+ 1217   06C3   E0              	        MOVX    A,@DPTR                 ;;RADI_OUT
+ 1218   06C4   B4 0C 0B        	        CJNE    A,#12,RADI1             ;;
+ 1219   06C7   D2 0E           	        SETB    RADIOUT_F               ;;
+ 1220   06C9   90 BF FD        	        MOV     DPTR,#U16CS5_ADDR       ;;
+ 1221   06CC   E5 21           	        MOV     A,U19OUT                ;;
+ 1222   06CE   F0              	        MOVX    @DPTR,A                 ;;
+ 1223   06CF   02 06 DA        	        JMP     RADI2                   ;;
+ 1224                          	RADI1:                                  ;;
+ 1225   06D2   C2 0E           	        CLR     RADIOUT_F               ;;
+ 1226   06D4   90 BF FD        	        MOV     DPTR,#U16CS5_ADDR       ;;
+ 1227   06D7   E5 21           	        MOV     A,U19OUT                ;;
+ 1228   06D9   F0              	        MOVX    @DPTR,A                 ;;
+ 1229                          	RADI2:                                  ;;
+ 1230   06DA   0F              	        INC     R7                      ;;
+ 1231                          	       ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1232                          	VSWROUT:                                ;;
+ 1233   06DB   90 59 20        	        MOV     DPTR,#RXBUF_ADDR        ;;
+ 1234   06DE   EF              	        MOV     A,R7                    ;;
+ 1235   06DF   C3              	        CLR     C                       ;;
+ 1236   06E0   D1 A8           	        CALL    ADDDPTR                 ;;
+ 1237   06E2   E0              	        MOVX    A,@DPTR                 ;;
+ 1238   06E3   B4 21 0B        	        CJNE    A,#33,VSWROUT1          ;;
+ 1239   06E6   D2 0B           	        SETB    VSWROUT_F               ;;
+ 1240   06E8   90 BF FD        	        MOV     DPTR,#U16CS5_ADDR       ;;
+ 1241   06EB   E5 21           	        MOV     A,U19OUT                ;;
+ 1242   06ED   F0              	        MOVX    @DPTR,A                 ;;
+ 1243   06EE   02 06 F9        	        JMP     VSWROUT2                ;;
+ 1244                          	VSWROUT1:                               ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   23
+
+
+
+
+ 1245   06F1   C2 0B           	        CLR     VSWROUT_F               ;;
+ 1246   06F3   90 BF FD        	        MOV     DPTR,#U16CS5_ADDR       ;;
+ 1247   06F6   E5 21           	        MOV     A,U19OUT                ;;
+ 1248   06F8   F0              	        MOVX    @DPTR,A                 ;;
+ 1249                          	VSWROUT2:                               ;;
+ 1250   06F9   22              	        RET                             ;;
+ 1251                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1252                          	
+ 1253                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1254                          	TXDATA:                         ;;
+ 1255   06FA   75 32 00        	        MOV     TXTIME0,#0      ;;
+ 1256   06FD   75 33 00        	        MOV     TXTIME1,#0      ;;
+ 1257                          	TXDATA0:                        ;;
+ 1258   0700   20 99 15        	        JB      TI,TXDATA1      ;;
+ 1259   0703   74 01           	        MOV     A,#1            ;;
+ 1260   0705   25 32           	        ADD     A,TXTIME0       ;;
+ 1261   0707   F5 32           	        MOV     TXTIME0,A       ;;
+ 1262   0709   74 00           	        MOV     A,#0            ;;
+ 1263   070B   35 33           	        ADDC    A,TXTIME1       ;;
+ 1264   070D   F5 33           	        MOV     TXTIME1,A       ;;
+ 1265   070F   C3              	        CLR     C               ;;
+ 1266   0710   E5 33           	        MOV     A,TXTIME1       ;;
+ 1267   0712   94 64           	        SUBB    A,#100          ;;
+ 1268   0714   40 EA           	        JC      TXDATA0         ;;
+ 1269   0716   C3              	        CLR     C               ;;
+ 1270   0717   22              	        RET                     ;;
+ 1271                          	TXDATA1:                        ;;
+ 1272   0718   C2 99           	        CLR     TI              ;;
+ 1273   071A   D3              	        SETB    C               ;;
+ 1274   071B   22              	        RET                     ;;
+ 1275                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1276                          	
+ 1277                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1278                          	RXDATA:                         ;;
+ 1279   071C   75 32 00        	        MOV     TXTIME0,#0      ;;
+ 1280   071F   75 33 00        	        MOV     TXTIME1,#0      ;;
+ 1281                          	RXDATA0:                        ;;
+ 1282   0722   20 98 15        	        JB      RI,RXDATA1      ;;
+ 1283   0725   74 01           	        MOV     A,#1            ;;
+ 1284   0727   25 32           	        ADD     A,TXTIME0       ;;
+ 1285   0729   F5 32           	        MOV     TXTIME0,A       ;;
+ 1286   072B   74 00           	        MOV     A,#0            ;;
+ 1287   072D   35 33           	        ADDC    A,TXTIME1       ;;
+ 1288   072F   F5 33           	        MOV     TXTIME1,A       ;;
+ 1289   0731   C3              	        CLR     C               ;;
+ 1290   0732   E5 33           	        MOV     A,TXTIME1       ;;
+ 1291   0734   94 64           	        SUBB    A,#100          ;;
+ 1292   0736   40 EA           	        JC      RXDATA0         ;;
+ 1293   0738   C3              	        CLR     C               ;;
+ 1294   0739   22              	        RET                     ;;
+ 1295                          	RXDATA1:                        ;;
+ 1296   073A   C2 98           	        CLR     RI              ;;
+ 1297   073C   D3              	        SETB    C               ;;
+ 1298   073D   22              	        RET                     ;;
+ 1299                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1300                          	
+ 1301                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   24
+
+
+
+
+ 1302                          	LOADDATA:                               ;;
+ 1303   073E   75 30 00        	        MOV     EEADR0,#<SET_EADR       ;;
+ 1304   0741   75 31 01        	        MOV     EEADR1,#>SET_EADR       ;;
+ 1305   0744   90 59 00        	        MOV     DPTR,#AD1ZERO_ADDR      ;;
+ 1306   0747   7F 18           	        MOV     R7,#24                  ;;
+ 1307   0749   D1 7D           	        CALL    LOAD_SET                ;;
+ 1308   074B   75 30 18        	        MOV     EEADR0,#<SET_EADR+24    ;;
+ 1309   074E   75 31 01        	        MOV     EEADR1,#>SET_EADR+24    ;;
+ 1310   0751   90 58 12        	        MOV     DPTR,#PRG_00A_ADDR      ;;
+ 1311   0754   7F 24           	        MOV     R7,#36                  ;;
+ 1312   0756   D1 7D           	        CALL    LOAD_SET                ;;
+ 1313   0758   75 30 3C        	        MOV     EEADR0,#<SET_EADR+60    ;;
+ 1314   075B   75 31 01        	        MOV     EEADR1,#>SET_EADR+60    ;;
+ 1315   075E   90 58 36        	        MOV     DPTR,#VALU_BASE_ADDR    ;;
+ 1316   0761   7F 3E           	        MOV     R7,#62                  ;;
+ 1317   0763   D1 7D           	        CALL    LOAD_SET                ;;
+ 1318   0765   22              	        RET                             ;;
+ 1319                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1320                          	
+ 1321                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1322                          	TXADD_CHKSUM:                   ;;
+ 1323   0766   E5 40           	        MOV     A,TXR1          ;;
+ 1324   0768   25 3E           	        ADD     A,TXCHKSUM0     ;;
+ 1325   076A   F5 3E           	        MOV     TXCHKSUM0,A     ;;
+ 1326   076C   50 02           	        JNC     TXADD_CHKSUM1   ;;
+ 1327   076E   05 3F           	        INC     TXCHKSUM1       ;;
+ 1328                          	TXADD_CHKSUM1:                  ;;
+ 1329   0770   C3              	        CLR     C               ;;
+ 1330   0771   E5 41           	        MOV     A,TXR2          ;;
+ 1331   0773   25 3E           	        ADD     A,TXCHKSUM0     ;;
+ 1332   0775   F5 3E           	        MOV     TXCHKSUM0,A     ;;
+ 1333   0777   50 02           	        JNC     TXADD_CHKSUM2   ;;
+ 1334   0779   05 3F           	        INC     TXCHKSUM1       ;;
+ 1335                          	TXADD_CHKSUM2:                  ;;
+ 1336   077B   22              	        RET                     ;;
+ 1337                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1338                          	
+ 1339                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1340                          	ADD_CHKSUM:                     ;;
+ 1341   077C   25 34           	        ADD     A,CHKSUM0       ;;
+ 1342   077E   F5 34           	        MOV     CHKSUM0,A       ;;
+ 1343   0780   50 02           	        JNC     ADD_CHKSUM1     ;;
+ 1344   0782   05 35           	        INC     CHKSUM1         ;;
+ 1345                          	ADD_CHKSUM1:                    ;;
+ 1346   0784   22              	        RET                     ;;
+ 1347                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1348                          	
+ 1349                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1350                          	INPUTADA:                       ;;
+ 1351   0785   90 DF FE        	        MOV     DPTR,#DFFEH     ;;
+ 1352   0788   C2 B3           	        CLR     ADRC            ;;
+ 1353   078A   F0              	        MOVX    @DPTR,A         ;;
+ 1354   078B   C0 07           	        PUSH    7               ;;
+ 1355   078D   7F 14           	        MOV     R7,#20          ;;
+ 1356   078F   DF FE           	        DJNZ    R7,$            ;;
+ 1357   0791   D0 07           	        POP     7               ;;
+ 1358                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   25
+
+
+
+
+ 1359   0793   D2 B3           	        SETB    ADRC            ;;
+ 1360   0795   E0              	        MOVX    A,@DPTR         ;;
+ 1361   0796   C4              	        SWAP    A               ;;
+ 1362   0797   C0 E0           	        PUSH    A               ;;
+ 1363   0799   54 0F           	        ANL     A,#0FH          ;;
+ 1364   079B   FB              	        MOV     R3,A            ;;
+ 1365   079C   D0 E0           	        POP     A               ;;
+ 1366   079E   54 F0           	        ANL     A,#11110000B    ;;
+ 1367   07A0   FA              	        MOV     R2,A            ;;
+ 1368                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1369   07A1   90 DF FF        	        MOV     DPTR,#DFFFH     ;;
+ 1370   07A4   E0              	        MOVX    A,@DPTR         ;;
+ 1371   07A5   C4              	        SWAP    A               ;;
+ 1372   07A6   54 0F           	        ANL     A,#00001111B    ;;
+ 1373   07A8   4A              	        ORL     A,R2            ;;
+ 1374   07A9   FA              	        MOV     R2,A            ;;
+ 1375   07AA   C2 B3           	        CLR     ADRC            ;;
+ 1376   07AC   00              	        NOP                     ;;
+ 1377   07AD   22              	        RET                     ;;
+ 1378                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1379                          	
+ 1380                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1381                          	ADFILT:                         ;;
+ 1382   07AE   E5 36           	        MOV     A,AD_CNT        ;;
+ 1383   07B0   C4              	        SWAP    A               ;;
+ 1384   07B1   F8              	        MOV     R0,A            ;;
+ 1385   07B2   E5 90           	        MOV     A,P1            ;;
+ 1386   07B4   54 8F           	        ANL     A,#8FH          ;;
+ 1387   07B6   48              	        ORL     A,R0            ;;
+ 1388   07B7   F5 90           	        MOV     P1,A            ;;
+ 1389                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1390   07B9   F1 85           	        CALL    INPUTADA        ;;
+ 1391   07BB   F1 85           	        CALL    INPUTADA        ;;
+ 1392   07BD   8A 10           	        MOV     ADBUF0,R2       ;;
+ 1393   07BF   8B 11           	        MOV     ADBUF1,R3       ;;
+ 1394   07C1   F1 85           	        CALL    INPUTADA        ;;
+ 1395   07C3   8A 12           	        MOV     ADBUF2,R2       ;;
+ 1396   07C5   8B 13           	        MOV     ADBUF3,R3       ;;
+ 1397   07C7   F1 85           	        CALL    INPUTADA        ;;
+ 1398   07C9   8A 14           	        MOV     ADBUF4,R2       ;;
+ 1399   07CB   8B 15           	        MOV     ADBUF5,R3       ;;
+ 1400   07CD   F1 85           	        CALL    INPUTADA        ;;
+ 1401   07CF   8A 16           	        MOV     ADBUF6,R2       ;;
+ 1402   07D1   8B 17           	        MOV     ADBUF7,R3       ;;
+ 1403                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1404                          	ADFILT00:                       ;;
+ 1405   07D3   C3              	        CLR     C               ;;
+ 1406   07D4   E5 12           	        MOV     A,ADBUF2        ;;
+ 1407   07D6   95 10           	        SUBB    A,ADBUF0        ;;
+ 1408   07D8   E5 13           	        MOV     A,ADBUF3        ;;
+ 1409   07DA   95 11           	        SUBB    A,ADBUF1        ;;
+ 1410   07DC   50 0C           	        JNC     ADFILT1         ;;
+ 1411   07DE   E5 10           	        MOV     A,ADBUF0        ;;
+ 1412   07E0   C5 12           	        XCH     A,ADBUF2        ;;
+ 1413   07E2   C5 10           	        XCH     A,ADBUF0        ;;
+ 1414   07E4   E5 11           	        MOV     A,ADBUF1        ;;
+ 1415   07E6   C5 13           	        XCH     A,ADBUF3        ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   26
+
+
+
+
+ 1416   07E8   C5 11           	        XCH     A,ADBUF1        ;;
+ 1417                          	ADFILT1:                        ;;
+ 1418   07EA   C3              	        CLR     C               ;;
+ 1419   07EB   E5 14           	        MOV     A,ADBUF4        ;;
+ 1420   07ED   95 12           	        SUBB    A,ADBUF2        ;;
+ 1421   07EF   E5 15           	        MOV     A,ADBUF5        ;;
+ 1422   07F1   95 13           	        SUBB    A,ADBUF3        ;;
+ 1423   07F3   50 0C           	        JNC     ADFILT2         ;;
+ 1424   07F5   E5 12           	        MOV     A,ADBUF2        ;;
+ 1425   07F7   C5 14           	        XCH     A,ADBUF4        ;;
+ 1426   07F9   C5 12           	        XCH     A,ADBUF2        ;;
+ 1427   07FB   E5 13           	        MOV     A,ADBUF3        ;;
+ 1428   07FD   C5 15           	        XCH     A,ADBUF5        ;;
+ 1429   07FF   C5 13           	        XCH     A,ADBUF3        ;;
+ 1430                          	ADFILT2:                        ;;
+ 1431   0801   C3              	        CLR     C               ;;
+ 1432   0802   E5 16           	        MOV     A,ADBUF6        ;;
+ 1433   0804   95 14           	        SUBB    A,ADBUF4        ;;
+ 1434   0806   E5 17           	        MOV     A,ADBUF7        ;;
+ 1435   0808   95 15           	        SUBB    A,ADBUF5        ;;
+ 1436   080A   50 0C           	        JNC     ADFILT3         ;;
+ 1437   080C   E5 14           	        MOV     A,ADBUF4        ;;
+ 1438   080E   C5 16           	        XCH     A,ADBUF6        ;;
+ 1439   0810   C5 14           	        XCH     A,ADBUF4        ;;
+ 1440   0812   E5 15           	        MOV     A,ADBUF5        ;;
+ 1441   0814   C5 17           	        XCH     A,ADBUF7        ;;
+ 1442   0816   C5 15           	        XCH     A,ADBUF5        ;;
+ 1443                          	ADFILT3:                        ;;
+ 1444   0818   C3              	        CLR     C               ;;
+ 1445   0819   E5 14           	        MOV     A,ADBUF4        ;;
+ 1446   081B   95 12           	        SUBB    A,ADBUF2        ;;
+ 1447   081D   E5 15           	        MOV     A,ADBUF5        ;;
+ 1448   081F   95 13           	        SUBB    A,ADBUF3        ;;
+ 1449   0821   50 0C           	        JNC     ADFILT4         ;;
+ 1450   0823   E5 12           	        MOV     A,ADBUF2        ;;
+ 1451   0825   C5 14           	        XCH     A,ADBUF4        ;;
+ 1452   0827   C5 12           	        XCH     A,ADBUF2        ;;
+ 1453   0829   E5 13           	        MOV     A,ADBUF3        ;;
+ 1454   082B   C5 15           	        XCH     A,ADBUF5        ;;
+ 1455   082D   C5 13           	        XCH     A,ADBUF3        ;;
+ 1456                          	ADFILT4:                        ;;
+ 1457   082F   C3              	        CLR     C               ;;
+ 1458   0830   E5 12           	        MOV     A,ADBUF2        ;;
+ 1459   0832   95 10           	        SUBB    A,ADBUF0        ;;
+ 1460   0834   E5 13           	        MOV     A,ADBUF3        ;;
+ 1461   0836   95 11           	        SUBB    A,ADBUF1        ;;
+ 1462   0838   50 0C           	        JNC     ADFILT5         ;;
+ 1463   083A   E5 10           	        MOV     A,ADBUF0        ;;
+ 1464   083C   C5 12           	        XCH     A,ADBUF2        ;;
+ 1465   083E   C5 10           	        XCH     A,ADBUF0        ;;
+ 1466   0840   E5 11           	        MOV     A,ADBUF1        ;;
+ 1467   0842   C5 13           	        XCH     A,ADBUF3        ;;
+ 1468   0844   C5 11           	        XCH     A,ADBUF1        ;;
+ 1469                          	ADFILT5:                        ;;
+ 1470   0846   E5 12           	        MOV     A,ADBUF2        ;;
+ 1471   0848   25 14           	        ADD     A,ADBUF4        ;;
+ 1472   084A   FA              	        MOV     R2,A            ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   27
+
+
+
+
+ 1473   084B   E5 13           	        MOV     A,ADBUF3        ;;
+ 1474   084D   35 15           	        ADDC    A,ADBUF5        ;;
+ 1475   084F   FB              	        MOV     R3,A            ;;
+ 1476   0850   C3              	        CLR     C               ;;
+ 1477   0851   EB              	        MOV     A,R3            ;;
+ 1478   0852   13              	        RRC     A               ;;
+ 1479   0853   FB              	        MOV     R3,A            ;;
+ 1480   0854   EA              	        MOV     A,R2            ;;
+ 1481   0855   13              	        RRC     A               ;;
+ 1482   0856   FA              	        MOV     R2,A            ;;
+ 1483   0857   E5 36           	        MOV     A,AD_CNT        ;;
+ 1484   0859   C3              	        CLR     C               ;;
+ 1485   085A   33              	        RLC     A               ;;
+ 1486   085B   24 60           	        ADD     A,#AD1VALU0     ;;
+ 1487   085D   F8              	        MOV     R0,A            ;;
+ 1488   085E   EA              	        MOV     A,R2            ;;
+ 1489   085F   F6              	        MOV     @R0,A           ;;
+ 1490   0860   08              	        INC     R0              ;;
+ 1491   0861   EB              	        MOV     A,R3            ;;
+ 1492   0862   F6              	        MOV     @R0,A           ;;
+ 1493   0863   05 36           	        INC     AD_CNT          ;;
+ 1494   0865   E5 36           	        MOV     A,AD_CNT        ;;
+ 1495   0867   C3              	        CLR     C               ;;
+ 1496   0868   64 06           	        XRL     A,#6            ;;
+ 1497   086A   70 03           	        JNZ     ADFILT6         ;;
+ 1498   086C   75 36 00        	        MOV     AD_CNT,#0       ;;
+ 1499                          	ADFILT6:                        ;;
+ 1500   086F   22              	        RET                     ;;
+ 1501                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1502                          	
+ 1503                          	;DELAY PRG
+ 1504                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1505                          	DELAY:                          ;;
+ 1506   0870   7E 32           	        MOV     R6,#50          ;;
+ 1507                          	$1:                             ;;
+ 1508   0872   7F C8           	        MOV     R7,#200         ;;
+ 1509                          	$2:                             ;;
+ 1510   0874   DF FE           	        DJNZ    R7,$2           ;;
+ 1511   0876   DE FA           	        DJNZ    R6,$1           ;;
+ 1512   0878   DD F6           	        DJNZ    R5,DELAY        ;;
+ 1513   087A   22              	        RET                     ;;
+ 1514                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1515                          	
+ 1516                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1517                          	DLYMS:                          ;;
+ 1518   087B   74 01           	        MOV     A,#1            ;;
+ 1519                          	DLYMX:                          ;;
+ 1520   087D   C0 06           	        PUSH    6               ;;
+ 1521   087F   C0 07           	        PUSH    7               ;;
+ 1522   0881   FE              	        MOV     R6,A            ;;
+ 1523                          	DLY1:                           ;;
+ 1524   0882   7F FA           	        MOV     R7,#250         ;;
+ 1525                          	DLY2:                           ;;
+ 1526   0884   00              	        NOP                     ;;
+ 1527   0885   00              	        NOP                     ;;
+ 1528   0886   DF FC           	        DJNZ    R7,DLY2         ;;
+ 1529   0888   DE F8           	        DJNZ    R6,DLY1         ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   28
+
+
+
+
+ 1530   088A   D0 07           	        POP     7               ;;
+ 1531   088C   D0 06           	        POP     6               ;;
+ 1532   088E   22              	        RET                     ;;
+ 1533                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1534                          	
+ 1535                          	;USE R7,R6,R5
+ 1536                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1537                          	DLY01S:                         ;;
+ 1538   088F   7F 01           	        MOV     R7,#1           ;;
+ 1539   0891   02 08 97        	        JMP     DLY01X_0        ;;
+ 1540                          	DLY01X:                         ;;
+ 1541   0894   60 0D           	        JZ      DLY01X_RET      ;;
+ 1542   0896   FF              	        MOV     R7,A            ;;
+ 1543                          	DLY01X_0:                       ;;
+ 1544   0897   7E C8           	        MOV     R6,#200         ;;
+ 1545                          	DLY01X_1:                       ;;
+ 1546   0899   7D FA           	        MOV     R5,#250         ;;
+ 1547                          	DLY01X_2                        ;;
+ 1548   089B   00              	        NOP                     ;;<M24
+ 1549   089C   00              	        NOP                     ;;<M24
+ 1550   089D   DD FC           	        DJNZ    R5,DLY01X_2     ;;
+ 1551   089F   DE F8           	        DJNZ    R6,DLY01X_1     ;;
+ 1552   08A1   DF F4           	        DJNZ    R7,DLY01X_0     ;;
+ 1553                          	DLY01X_RET:                     ;;
+ 1554   08A3   22              	        RET                     ;;
+ 1555                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1556                          	
+ 1557                          	;EEPROM USE 24C64
+ 1558                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1559                          	BSTART:                         ;;
+ 1560   08A4   D2 93           	        SETB    SDA             ;;
+ 1561   08A6   C2 92           	        CLR     SCL             ;;
+ 1562   08A8   D2 92           	        SETB    SCL             ;;
+ 1563   08AA   00              	        NOP                     ;;
+ 1564   08AB   00              	        NOP                     ;;
+ 1565   08AC   C2 93           	        CLR     SDA             ;;
+ 1566   08AE   C2 92           	        CLR     SCL             ;;
+ 1567   08B0   22              	        RET                     ;;
+ 1568                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1569                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1570                          	BSTOP:                          ;;
+ 1571   08B1   C2 93           	        CLR     SDA             ;;
+ 1572   08B3   D2 92           	        SETB    SCL             ;;
+ 1573   08B5   00              	        NOP                     ;;
+ 1574   08B6   00              	        NOP                     ;;
+ 1575   08B7   D2 93           	        SETB    SDA             ;;
+ 1576   08B9   C2 92           	        CLR     SCL             ;;
+ 1577   08BB   22              	        RET                     ;;
+ 1578                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1579                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1580                          	BITOUT1:                        ;;
+ 1581   08BC   D2 93           	        SETB    SDA             ;;
+ 1582   08BE   D2 92           	        SETB    SCL             ;;
+ 1583   08C0   C2 92           	        CLR     SCL             ;;
+ 1584   08C2   22              	        RET                     ;;
+ 1585                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1586                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   29
+
+
+
+
+ 1587                          	BITOUT0:                        ;;
+ 1588   08C3   C2 93           	        CLR     SDA             ;;
+ 1589   08C5   D2 92           	        SETB    SCL             ;;
+ 1590   08C7   C2 92           	        CLR     SCL             ;;
+ 1591   08C9   22              	        RET                     ;;
+ 1592                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1593                          	
+ 1594                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1595                          	EETX:                           ;;
+ 1596   08CA   C0 01           	        PUSH    1               ;;
+ 1597   08CC   74 08           	        MOV     A,#8            ;;
+ 1598   08CE   F9              	        MOV     R1,A            ;;
+ 1599                          	EETXLP:                         ;;
+ 1600   08CF   C2 93           	        CLR     SDA             ;;
+ 1601   08D1   EA              	        MOV     A,R2            ;;
+ 1602   08D2   30 E7 02        	        JNB     ACC.7,$+5       ;;
+ 1603   08D5   D2 93           	        SETB    SDA             ;;
+ 1604   08D7   D2 92           	        SETB    SCL             ;;
+ 1605   08D9   C2 92           	        CLR     SCL             ;;
+ 1606   08DB   EA              	        MOV     A,R2            ;;
+ 1607   08DC   33              	        RLC     A               ;;
+ 1608   08DD   FA              	        MOV     R2,A            ;;
+ 1609   08DE   D9 EF           	        DJNZ    R1,EETXLP       ;;
+ 1610   08E0   D0 01           	        POP     1               ;;
+ 1611   08E2   22              	        RET                     ;;
+ 1612                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1613                          	
+ 1614                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1615                          	EERX:                           ;;
+ 1616   08E3   C0 01           	        PUSH    1               ;;
+ 1617   08E5   74 08           	        MOV     A,#8            ;;
+ 1618   08E7   F9              	        MOV     R1,A            ;;
+ 1619   08E8   78 00           	        MOV     R0,#0           ;;
+ 1620                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1621                          	EERXLP:                         ;;
+ 1622   08EA   D2 93           	        SETB    SDA             ;;
+ 1623   08EC   D2 92           	        SETB    SCL             ;;
+ 1624   08EE   E8              	        MOV     A,R0            ;;
+ 1625   08EF   23              	        RL      A               ;;
+ 1626   08F0   30 93 02        	        JNB     SDA,$+5         ;;
+ 1627   08F3   D2 E0           	        SETB    ACC.0           ;;
+ 1628   08F5   F8              	        MOV     R0,A            ;;
+ 1629   08F6   C2 92           	        CLR     SCL             ;;
+ 1630   08F8   D9 F0           	        DJNZ    R1,EERXLP       ;;
+ 1631   08FA   D0 01           	        POP     1               ;;
+ 1632   08FC   22              	        RET                     ;;
+ 1633                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1634                          	
+ 1635                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1636                          	RBT64:                          ;;
+ 1637   08FD   C0 00           	        PUSH    0               ;;
+ 1638   08FF   C0 01           	        PUSH    1               ;;
+ 1639   0901   C0 02           	        PUSH    2               ;;
+ 1640   0903   11 A4           	        CALL    BSTART          ;;
+ 1641   0905   74 A0           	        MOV     A,#10100000B    ;;
+ 1642   0907   FA              	        MOV     R2,A            ;;
+ 1643   0908   11 CA           	        CALL    EETX            ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   30
+
+
+
+
+ 1644   090A   11 C3           	        CALL    BITOUT0         ;;
+ 1645                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1646   090C   E5 31           	        MOV     A,EEADR1        ;;
+ 1647   090E   FA              	        MOV     R2,A            ;;
+ 1648   090F   11 CA           	        CALL    EETX            ;;
+ 1649   0911   11 C3           	        CALL    BITOUT0         ;;
+ 1650                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1651   0913   E5 30           	        MOV     A,EEADR0        ;;
+ 1652   0915   FA              	        MOV     R2,A            ;;
+ 1653   0916   11 CA           	        CALL    EETX            ;;
+ 1654   0918   11 C3           	        CALL    BITOUT0         ;;
+ 1655                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1656                          	RBT640:                         ;;
+ 1657   091A   11 A4           	        CALL    BSTART          ;;
+ 1658   091C   74 A1           	        MOV     A,#10100001B    ;;
+ 1659   091E   FA              	        MOV     R2,A            ;;
+ 1660   091F   11 CA           	        CALL    EETX            ;;
+ 1661   0921   11 C3           	        CALL    BITOUT0         ;;
+ 1662                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1663   0923   11 E3           	        CALL    EERX            ;;
+ 1664                          	RBT64_E:                        ;;
+ 1665   0925   11 BC           	        CALL    BITOUT1         ;;
+ 1666   0927   11 B1           	        CALL    BSTOP           ;;
+ 1667   0929   05 30           	        INC     EEADR0          ;;
+ 1668   092B   E5 30           	        MOV     A,EEADR0        ;;
+ 1669   092D   70 02           	        JNZ     $+4             ;;
+ 1670   092F   05 31           	        INC     EEADR1          ;;
+ 1671   0931   E8              	        MOV     A,R0            ;;
+ 1672   0932   D0 02           	        POP     2               ;;
+ 1673   0934   D0 01           	        POP     1               ;;
+ 1674   0936   D0 00           	        POP     0               ;;
+ 1675   0938   22              	        RET                     ;;
+ 1676                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1677                          	
+ 1678                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1679                          	WBT64:                          ;;
+ 1680   0939   C0 00           	        PUSH    0               ;;
+ 1681   093B   C0 01           	        PUSH    1               ;;
+ 1682   093D   C0 02           	        PUSH    2               ;;
+ 1683   093F   C2 91           	        CLR     EWP             ;;
+ 1684   0941   F8              	        MOV     R0,A            ;;
+ 1685   0942   11 A4           	        CALL    BSTART          ;;
+ 1686   0944   74 A0           	        MOV     A,#10100000B    ;;
+ 1687   0946   FA              	        MOV     R2,A            ;;
+ 1688   0947   11 CA           	        CALL    EETX            ;;
+ 1689   0949   11 C3           	        CALL    BITOUT0         ;;
+ 1690   094B   E5 31           	        MOV     A,EEADR1        ;;
+ 1691   094D   FA              	        MOV     R2,A            ;;
+ 1692   094E   11 CA           	        CALL    EETX            ;;
+ 1693   0950   11 C3           	        CALL    BITOUT0         ;;
+ 1694                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1695   0952   E5 30           	        MOV     A,EEADR0        ;;
+ 1696   0954   FA              	        MOV     R2,A            ;;
+ 1697   0955   11 CA           	        CALL    EETX            ;;
+ 1698   0957   11 C3           	        CALL    BITOUT0         ;;
+ 1699                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1700   0959   E8              	        MOV     A,R0            ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   31
+
+
+
+
+ 1701   095A   FA              	        MOV     R2,A            ;;
+ 1702   095B   11 CA           	        CALL    EETX            ;;
+ 1703   095D   11 C3           	        CALL    BITOUT0         ;;
+ 1704   095F   11 B1           	        CALL    BSTOP           ;;
+ 1705   0961   74 08           	        MOV     A,#8            ;;
+ 1706   0963   11 7D           	        CALL    DLYMX           ;;
+ 1707                          	        ;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1708   0965   D2 91           	        SETB    EWP             ;;
+ 1709   0967   05 30           	        INC     EEADR0          ;;
+ 1710   0969   E5 30           	        MOV     A,EEADR0        ;;
+ 1711   096B   70 02           	        JNZ     $+4             ;;
+ 1712   096D   05 31           	        INC     EEADR1          ;;
+ 1713   096F   D0 02           	        POP     2               ;;
+ 1714   0971   D0 01           	        POP     1               ;;
+ 1715   0973   D0 00           	        POP     0               ;;
+ 1716   0975   22              	        RET                     ;;
+ 1717                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1718                          	
+ 1719                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1720                          	BEEP:                           ;;
+ 1721   0976   C0 00           	        PUSH    0               ;;
+ 1722   0978   C0 01           	        PUSH    1               ;;
+ 1723   097A   79 FA           	        MOV     R1,#250         ;;
+ 1724                          	BEEP1:                          ;;
+ 1725   097C   78 78           	        MOV     R0,#120         ;;
+ 1726   097E   D8 FE           	        DJNZ    R0,$            ;;
+ 1727   0980   B2 97           	        CPL     BUZZER          ;;
+ 1728   0982   D9 F8           	        DJNZ    R1,BEEP1        ;;
+ 1729   0984   D0 01           	        POP     1               ;;
+ 1730   0986   D0 00           	        POP     0               ;;
+ 1731   0988   22              	        RET                     ;;
+ 1732                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1733                          	
+ 1734                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1735                          	; R2R1/R3=R2R1                  ;;
+ 1736                          	; R2R1%R3=R5R4                  ;;
+ 1737                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1738                          	D2D_1D:                         ;;
+ 1739   0989   C0 06           	        PUSH    6               ;;
+ 1740   098B   7C 00           	        MOV     R4,#0           ;;
+ 1741   098D   7D 00           	        MOV     R5,#0           ;;
+ 1742   098F   7E 10           	        MOV     R6,#16          ;;
+ 1743                          	D2D_1D1:                        ;;
+ 1744   0991   C3              	        CLR     C               ;;
+ 1745   0992   E9              	        MOV     A,R1            ;;
+ 1746   0993   33              	        RLC     A               ;;
+ 1747   0994   F9              	        MOV     R1,A            ;;
+ 1748   0995   EA              	        MOV     A,R2            ;;
+ 1749   0996   33              	        RLC     A               ;;
+ 1750   0997   FA              	        MOV     R2,A            ;;
+ 1751   0998   EC              	        MOV     A,R4            ;;
+ 1752   0999   33              	        RLC     A               ;;
+ 1753   099A   FC              	        MOV     R4,A            ;;
+ 1754   099B   ED              	        MOV     A,R5            ;;
+ 1755   099C   33              	        RLC     A               ;;
+ 1756   099D   FD              	        MOV     R5,A            ;;
+ 1757   099E   C3              	        CLR     C               ;;
+  Fri Mar  9 2007 10:47                                                                                                  Page   32
+
+
+
+
+ 1758   099F   EC              	        MOV     A,R4            ;;
+ 1759   09A0   9B              	        SUBB    A,R3            ;;
+ 1760   09A1   ED              	        MOV     A,R5            ;;
+ 1761   09A2   94 00           	        SUBB    A,#0            ;;
+ 1762   09A4   40 09           	        JC      D2D_1D2         ;;
+ 1763   09A6   EC              	        MOV     A,R4            ;;
+ 1764   09A7   9B              	        SUBB    A,R3            ;;
+ 1765   09A8   FC              	        MOV     R4,A            ;;
+ 1766   09A9   7D 00           	        MOV     R5,#0           ;;
+ 1767   09AB   74 01           	        MOV     A,#1            ;;
+ 1768   09AD   49              	        ORL     A,R1            ;;
+ 1769   09AE   F9              	        MOV     R1,A            ;;
+ 1770                          	D2D_1D2:                        ;;
+ 1771   09AF   DE E0           	        DJNZ    R6,D2D_1D1      ;;
+ 1772   09B1   D0 06           	        POP     6               ;;
+ 1773   09B3   22              	        RET                     ;;
+ 1774                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1775                          	
+ 1776                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1777                          	CLRRAM:                         ;;
+ 1778   09B4   78 00           	        MOV     R0,#0           ;;
+ 1779                          	CLRRAM1:                        ;;
+ 1780   09B6   74 00           	        MOV     A,#0            ;;
+ 1781   09B8   F6              	        MOV     @R0,A           ;;
+ 1782   09B9   08              	        INC     R0              ;;
+ 1783   09BA   E8              	        MOV     A,R0            ;;
+ 1784   09BB   94 6E           	        SUBB    A,#6EH          ;;
+ 1785   09BD   40 F7           	        JC      CLRRAM1         ;;
+ 1786   09BF   22              	        RET                     ;;
+ 1787                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1788                          	
+ 1789                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1790                          	INIT_RS232:                     ;;
+ 1791   09C0   C2 8E           	        CLR     TR1             ;;
+ 1792   09C2   75 98 D0        	        MOV     SCON,#D0H       ;;
+ 1793   09C5   75 89 20        	        MOV     TMOD,#20H       ;;
+ 1794   09C8   75 8D FD        	        MOV     TH1,#0FDH       ;;
+ 1795   09CB   C2 99           	        CLR     TI              ;;
+ 1796   09CD   C2 98           	        CLR     RI              ;;
+ 1797   09CF   D2 8E           	        SETB    TR1             ;;
+ 1798   09D1   22              	        RET                     ;;
+ 1799                          	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+ 1800   09D2                   	        END
+
+
+
+           Lines Assembled :  1800             Assembly Errors :  0
+
+
+

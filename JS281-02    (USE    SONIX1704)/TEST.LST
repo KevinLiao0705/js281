@@ -1,0 +1,495 @@
+     1  000000             CHIP	SN8P1704
+     2  000000             //{{SONIX_CODE_OPTION
+     3  000000             	.Code_Option	OSG		Enable
+     4  000000             	.Code_Option	High_Clk	RC
+     5  000000             	.Code_Option	High_Clk/2	Enable
+     6  000000             	.Code_Option	Security	Enable
+     7  000000             	.Code_Option	LVD		Enable
+     8  000000             	.Code_Option	Watch_Dog	Disable
+     9  000000             //}}SONIX_CODE_OPTION
+    10  000000             
+    11  000000             ;********************************************************************
+    12  000000             .DATA
+    13  E 00000000         ACCBUF	EQU	00H
+    14  E 00000002         CNT_BUF	EQU	02H
+    15  E 00000003         DEL_1	EQU	03H
+    16  E 00000004         DEL_2	EQU	04H
+    17  E 00000005         R0	EQU	05H
+    18  E 00000006         R1	EQU	06H
+    19  E 00000007         R2	EQU	07H
+    20  E 00000008         R3	EQU	08H
+    21  E 00000009         R4	EQU	09H
+    22  E 0000000A         RR_CNT	EQU	0AH
+    23  E 0000000B         AD_DATAHI0	EQU	0BH
+    24  E 0000000C         AD_DATALOW0	EQU	0CH
+    25  E 0000000D         LOAD_CNT	EQU	0DH
+    26  E 0000000E         RAM_CNT	EQU	0EH
+    27  E 0000000F         INT_CNT	EQU	0FH
+    28  E 00000010         ROTATE_LED	EQU	10H
+    29  E 00000011         DELAY_CNT	EQU	11H
+    30  000000             
+    31  E 00000012         D0_L	EQU	12H
+    32  E 00000013         D0_H	EQU	13H
+    33  E 00000014         D1_L	EQU	14H
+    34  E 00000015         D1_H	EQU	15H
+    35  E 00000016         D2_L	EQU	16H
+    36  E 00000017         D2_H	EQU	17H
+    37  000000             
+    38  E 00000020         AD_DATA_H0	EQU	20H
+    39  E 00000021         AD_DATA_L0	EQU	21H
+    40  E 00000022         AD_DATA_H1	EQU	22H
+    41  E 00000023         AD_DATA_L1	EQU	23H
+    42  E 00000024         AD_DATA_H2	EQU	24H
+    43  E 00000025         AD_DATA_L2	EQU	25H
+    44  E 00000026         AD_DATA_H3	EQU	26H
+    45  E 00000027         AD_DATA_L3	EQU	27H
+    46  000000             
+    47  E 00000028         L0	EQU	28H
+    48  E 00000029         L1	EQU	29H
+    49  E 0000002A         L2	EQU	2AH
+    50  E 0000002B         L3	EQU	2BH
+    51  E 0000002C         L4	EQU	2CH
+    52  E 0000002D         L5	EQU	2DH
+    53  000000             ;**********************************************************************
+    54  000000             .CODE
+    55  000000             	ORG	0
+    56  000000   8016(2)  	JMP	START_INT
+    57  000001             
+    58  000008             	ORG	08
+    59  000008   8010(2)  	JMP	MY_INT
+    60  000009             
+    61  000010             	ORG	10H
+    62  000010             ;*********************************************************************
+    63  000010             MY_INT:
+    64  000010   65C8(1)  	B0BCLR	FTC0IRQ
+    65  000011             
+    66  000011   0200(1)  	B0XCH	A,ACCBUF
+    67  000012   0400(1)  	PUSH
+    68  000013             
+    69  000013             
+    70  000013             
+    71  000013             INT_END:
+    72  000013   0500(1)  	POP
+    73  000014   0200(1)  	B0XCH	A,ACCBUF
+    74  000015   0F00(2)  	RETI
+    75  000016             ;*********************************************************************
+    76  000016             START_INT:
+    77  000016   2D7F(1)  	MOV	A,#07FH		;Initial stack pointer and
+    78  000017   2FDF(1)     	B0MOV	STKP,A		;disable global interrupt
+    79  000018   3600(1)      	B0MOV	PFLAG,#00H	;pflag = x,x,x,x,x,c,dc,z
+    80  000019   2D40(1)  	MOV  	A,#40H		;Clear watchdog timer and initial system mode
+    81  00001A   2FCA(1)  	B0MOV	OSCM,A
+    82  00001B             
+    83  00001B   C175(2)      	CALL 	ClRRAM		;Clear RAM
+    84  00001C             
+    85  00001C   65C9(1)  	B0BCLR	FTC0IEN		;To disable TC0 interrupt service
+    86  00001D   67DA(1)  	B0BCLR	FTC0ENB		;To disable TC0 timer
+    87  00001E   2D40(1)  	MOV	A,#040H
+    88  00001F   2FDA(1)  	B0MOV	TC0M,A		;To set TC0 clock=fcpu/64
+    89  000020   2DF0(1)  	MOV	A,#0F0H
+    90  000021   2FDB(1)  	B0MOV	TC0C,A		;To set TC0C initial value = 74H (To set TC0 interval = 10 ms)
+    91  000022   2FCD(1)  	B0MOV	TC0R,A		;To set TC0R auto-reload register
+    92  000023   6DC9(1)  	B0BSET	FTC0IEN		;To enable TC0 interrupt service
+    93  000024   65C8(1)  	B0BCLR	FTC0IRQ		;To clear TC0 interrupt request
+    94  000025   6FDA(1)  	B0BSET	FTC0ENB		;To enable TC0 timer
+    95  000026   6ADA(1)  	B0BSET	FALOAD0		;To enable TC0 auto-reload function
+    96  000027             
+    97  000027             ;    	B0BSET	FGIE		;Enable global interrupt
+    98  000027             
+    99  000027   2D00(1)  	MOV	A,#00000000B
+   100  000028   2FD1(1)  	B0MOV	P1,A
+   101  000029   2D07(1)  	MOV	A,#00000111B
+   102  00002A   2FC1(1)  	B0MOV	P1M,A
+   103  00002B   2D00(1)  	MOV	A,#00000000B
+   104  00002C   2FD4(1)  	B0MOV	P4,A
+   105  00002D   2D00(1)  	MOV	A,#00000000B
+   106  00002E   2FC4(1)  	B0MOV	P4M,A
+   107  00002F   2D00(1)  	MOV	A,#00000000B
+   108  000030   2FD5(1)  	B0MOV	P5,A
+   109  000031   2D1F(1)  	MOV	A,#00011111B
+   110  000032   2FC5(1)  	B0MOV	P5M,A
+   111  000033   2DD0(1)  	MOV	A,#0D0H
+   112  000034   2F0A(1)  	B0MOV	RR_CNT,A
+   113  000035             ;*********************************************************************
+   114  000035             START:
+   115  000035   6ECA(1)  	B0BSET	FWDRST				;Clear watchdog timer
+   116  000036   C0D3(2)  	CALL	GET_AD
+   117  000037   2D03(1)  	MOV	A,#3
+   118  000038   2F08(1)  	B0MOV	R3,A
+   119  000039   C0B4(2)  	CALL	L3D_1D
+   120  00003A   2D12(1)  	MOV	A,#12H
+   121  00003B   2F0D(1)  	B0MOV	LOAD_CNT,A
+   122  00003C   2D03(1)  	MOV	A,#3
+   123  00003D   2F0E(1)  	B0MOV	RAM_CNT,A
+   124  00003E   C085(2)  	CALL	LOAD_LEDST
+   125  00003F   C046(2)  	CALL	DISPLAY
+   126  000040   160A(1+S)  	INCMS	RR_CNT
+   127  000041   8035(2)  	JMP	START
+   128  000042   2D70(1)  	MOV	A,#070H
+   129  000043   2F0A(1)  	B0MOV	RR_CNT,A
+   130  000044   C069(2)  	CALL	LIGHT
+   131  000045   8035(2)  	JMP	START
+   132  000046             ;******************************************************************
+   133  000046             DISPLAY:
+   134  000046   2D28(1)  	MOV	A,#28H
+   135  000047   2F0F(1)  	B0MOV	INT_CNT,A
+   136  000048   2D04(1)  	MOV	A,#00000100B
+   137  000049   2F10(1)  	B0MOV	ROTATE_LED,A
+   138  00004A   2DD0(1)  	MOV	A,#0D0H
+   139  00004B   2F11(1)  	B0MOV	DELAY_CNT,A
+   140  00004C             DISPLAY_1:
+   141  00004C   2B84(1)  	CLR	Y
+   142  00004D   2E0F(1)  	B0MOV	A,INT_CNT
+   143  00004E   2F83(1)  	B0MOV	Z,A
+   144  00004F   2EE7(1)  	B0MOV	A,@YZ
+   145  000050   2FD5(1)  	B0MOV	P5,A
+   146  000051   160F(1+S)  	INCMS	INT_CNT
+   147  000052   2B84(1)  	CLR	Y
+   148  000053   2E0F(1)  	B0MOV	A,INT_CNT
+   149  000054   2F83(1)  	B0MOV	Z,A
+   150  000055   2EE7(1)  	B0MOV	A,@YZ
+   151  000056   2FD1(1)  	B0MOV	P1,A
+   152  000057   160F(1+S)  	INCMS	INT_CNT
+   153  000058   1E10(1)  	MOV	A,ROTATE_LED
+   154  000059   2FC4(1)  	B0MOV	P4M,A
+   155  00005A             
+   156  00005A             DISPLAY_2:
+   157  00005A   1611(1+S)  	INCMS	DELAY_CNT
+   158  00005B   805A(2)  	JMP	DISPLAY_2
+   159  00005C   2DA0(1)  	MOV	A,#0A0H
+   160  00005D   2F11(1)  	B0MOV	DELAY_CNT,A
+   161  00005E             
+   162  00005E   2D00(1)  	MOV	A,#00000000B
+   163  00005F   2FD4(1)  	B0MOV	P4,A
+   164  000060   0000(1)  	NOP
+   165  000061   0000(1)  	NOP
+   166  000062   2FC4(1)  	B0MOV	P4M,A
+   167  000063   0B10(1)  	RLCM	ROTATE_LED
+   168  000064   2E10(1)  	B0MOV	A,ROTATE_LED
+   169  000065   1D20(1)  	XOR	A,#00100000B
+   170  000066   7886(1+S)  	B0BTS1	FZ
+   171  000067   804C(2)  	JMP	DISPLAY_1
+   172  000068   0E00(2)  	RET
+   173  000069             ;**********************************************************
+   174  000069             LIGHT:
+   175  000069   2E12(1)  	B0MOV	A,D0_L
+   176  00006A   2F28(1)  	B0MOV	L0,A
+   177  00006B   2E13(1)  	B0MOV	A,D0_H
+   178  00006C   2F29(1)  	B0MOV	L1,A
+   179  00006D   2E14(1)  	B0MOV	A,D1_L
+   180  00006E   2F2A(1)  	B0MOV	L2,A
+   181  00006F   2E15(1)  	B0MOV	A,D1_H
+   182  000070   2F2B(1)  	B0MOV	L3,A
+   183  000071   602B(1)  	B0BCLR	L3.0
+   184  000072             
+   185  000072   6086(1)  	B0BCLR	FZ
+   186  000073   2E16(1)  	B0MOV	A,D2_L
+   187  000074   1D00(1)  	XOR	A,#00H
+   188  000075   7886(1+S)  	B0BTS1	FZ
+   189  000076   8080(2)  	JMP	LIGHT_1
+   190  000077   6086(1)  	B0BCLR	FZ
+   191  000078   2E17(1)  	B0MOV	A,D2_H
+   192  000079   1D03(1)  	XOR	A,#03H
+   193  00007A   7886(1+S)  	B0BTS1	FZ
+   194  00007B   8080(2)  	JMP	LIGHT_1
+   195  00007C   2DFF(1)  	MOV	A,#0FFH
+   196  00007D   2F2C(1)  	B0MOV	L4,A
+   197  00007E   2F2D(1)  	B0MOV	L5,A
+   198  00007F   8084(2)  	JMP	LIGHT_RET
+   199  000080             LIGHT_1:
+   200  000080   2E16(1)  	B0MOV	A,D2_L
+   201  000081   2F2C(1)  	B0MOV	L4,A
+   202  000082   2E17(1)  	B0MOV	A,D2_H
+   203  000083   2F2D(1)  	B0MOV	L5,A
+   204  000084             LIGHT_RET:
+   205  000084   0E00(2)  	RET
+   206  000085             ;************************************************************
+   207  000085             LOAD_LEDST:
+   208  000085   2B05(1)  	CLR	R0
+   209  000086   2B06(1)  	CLR	R1
+   210  000087   2B84(1)  	CLR	Y
+   211  000088   2E0D(1)  	B0MOV	A,LOAD_CNT
+   212  000089   2F83(1)  	B0MOV	Z,A
+   213  00008A   2EE7(1)  	B0MOV	A,@YZ
+   214  00008B   2A0F(1)  	AND	A,#0X0F
+   215  00008C   3400(1)  	B0MOV	Y,#LED_TBL$M
+   216  00008D   33AA(1)  	B0MOV	Z,#LED_TBL$L
+   217  00008E   0383(1)  	B0ADD	Z,A
+   218  00008F   0D00(2)  	MOVC
+   219  000090   0000(1)  	NOP
+   220  000091   2F05(1)  	B0MOV	R0,A
+   221  000092   7505(1+S)  	B0BTS0	R0.5
+   222  000093   6A06(1)  	B0BSET	R1.2
+   223  000094   7605(1+S)  	B0BTS0	R0.6
+   224  000095   6906(1)  	B0BSET	R1.1
+   225  000096   7705(1+S)  	B0BTS0	R0.7
+   226  000097   6806(1)  	B0BSET	R1.0
+   227  000098   2E05(1)  	B0MOV	A,R0
+   228  000099   2A1F(1)  	AND	A,#00011111B
+   229  00009A   2F05(1)  	B0MOV	R0,A	
+   230  00009B   2B84(1)  	CLR	Y
+   231  00009C   2E0D(1)  	B0MOV	A,LOAD_CNT
+   232  00009D   2F83(1)  	B0MOV	Z,A
+   233  00009E   2E05(1)  	B0MOV	A,R0
+   234  00009F   2FE7(1)  	B0MOV	@YZ,A
+   235  0000A0   160D(1+S)  	INCMS	LOAD_CNT
+   236  0000A1   2B84(1)  	CLR	Y
+   237  0000A2   2E0D(1)  	B0MOV	A,LOAD_CNT
+   238  0000A3   2F83(1)  	B0MOV	Z,A
+   239  0000A4   2E06(1)  	B0MOV	A,R1
+   240  0000A5   2FE7(1)  	B0MOV	@YZ,A
+   241  0000A6   160D(1+S)  	INCMS	LOAD_CNT
+   242  0000A7   260E(1+S)  	DECMS	RAM_CNT
+   243  0000A8   8085(2)  	JMP	LOAD_LEDST
+   244  0000A9   0E00(2)  	RET
+   245  0000AA             ;***********************************************************
+   246  0000AA             LED_TBL:
+   247  0000AA   00C0(1)  	DW	00C0H	;0
+   248  0000AB   00F9(1)  	DW	00F9H	;1
+   249  0000AC   00A4(1)  	DW	00A4H	;2
+   250  0000AD   00B0(1)  	dw	00B0H	;3
+   251  0000AE   0099(1)  	dw	0099H	;4
+   252  0000AF   0092(1)  	dw	0092H	;5
+   253  0000B0   0082(1)  	dw	0082H	;6
+   254  0000B1   00F8(1)  	dw	00F8H	;7
+   255  0000B2   0080(1)  	dw	0080H	;8
+   256  0000B3   0090(1)  	dw	0090H	;9
+   257  0000B4             ;*****************************************************************
+   258  0000B4             ;R2R1R0/10   R4=RESULT;
+   259  0000B4             ;****************************************************************
+   260  0000B4             L3D_1D:
+   261  0000B4   2D12(1)  	MOV	A,#12H
+   262  0000B5   2F0E(1)  	B0MOV	RAM_CNT,A
+   263  0000B6             L3D_1D_1:
+   264  0000B6   2D10(1)  	MOV	A,#16
+   265  0000B7   2F02(1)  	B0MOV	CNT_BUF,A
+   266  0000B8   2B07(1)  	CLR	R2
+   267  0000B9             L3D_1D_2:
+   268  0000B9   6286(1)  	B0BCLR	FC
+   269  0000BA   0B05(1)  	RLCM	R0
+   270  0000BB   0B06(1)  	RLCM	R1
+   271  0000BC   0B07(1)  	RLCM	R2
+   272  0000BD   2E07(1)  	B0MOV	A,R2
+   273  0000BE   6805(1)  	B0BSET	R0.0
+   274  0000BF   240A(1)  	SUB	A,#10
+   275  0000C0   7A86(1+S)  	B0BTS1	FC
+   276  0000C1   6005(1)  	B0BCLR	R0.0
+   277  0000C2   7005(1+S)  	B0BTS0	R0.0
+   278  0000C3   2F07(1)  	B0MOV	R2,A
+   279  0000C4   2602(1+S)  	DECMS	CNT_BUF
+   280  0000C5   80B9(2)  	JMP	L3D_1D_2
+   281  0000C6   2E07(1)  	B0MOV	A,R2
+   282  0000C7   2F09(1)  	B0MOV	R4,A
+   283  0000C8             
+   284  0000C8   2B84(1)  	CLR	Y
+   285  0000C9   2E0E(1)  	B0MOV	A,RAM_CNT
+   286  0000CA   2F83(1)  	B0MOV	Z,A
+   287  0000CB   2E09(1)  	B0MOV	A,R4
+   288  0000CC   2FE7(1)  	B0MOV	@YZ,A
+   289  0000CD   160E(1+S)  	INCMS	RAM_CNT
+   290  0000CE   160E(1+S)  	INCMS	RAM_CNT
+   291  0000CF             
+   292  0000CF   2608(1+S)  	DECMS	R3
+   293  0000D0   80B6(2)  	JMP	L3D_1D_1
+   294  0000D1             
+   295  0000D1   0000(1)  	NOP
+   296  0000D2   0E00(2)  	RET
+   297  0000D3             ;******************************************************************
+   298  0000D3             GET_AD:
+   299  0000D3   2D20(1)  	MOV	A,#20H
+   300  0000D4   2F02(1)  	B0MOV	CNT_BUF,A
+   301  0000D5   2D04(1)  	MOV	A,#04H
+   302  0000D6   2F0D(1)  	B0MOV	LOAD_CNT,A
+   303  0000D7   2D20(1)  	MOV	A,#20H		;12-bit, ADC clk = fhxosc/16
+   304  0000D8   2FB3(1)  	B0MOV	ADR,A
+   305  0000D9   2D90(1)  	MOV	A,#10010000B	;Enable ADC & select channel P4.0
+   306  0000DA   2FB1(1)  	B0MOV	ADM, A
+   307  0000DB             
+   308  0000DB             GET_AD1:
+   309  0000DB   2B05(1)  	CLR	R0
+   310  0000DC   2B06(1)  	CLR	R1
+   311  0000DD   2B07(1)  	CLR	R2
+   312  0000DE   6EB1(1)  	B0BSET	FADS
+   313  0000DF             GET_AD2:			;Waitting for conversion
+   314  0000DF   7DB1(1+S)  	B0BTS1	FEOC
+   315  0000E0   80DF(2)  	JMP	GET_AD2
+   316  0000E1   2D00(1)  	MOV	A,#00000000B
+   317  0000E2   2FD4(1)  	B0MOV	P4,A
+   318  0000E3   2D00(1)  	MOV	A,#00000000B
+   319  0000E4   2FC4(1)  	B0MOV	P4M,A
+   320  0000E5   2EB2(1)  	B0MOV	A, ADB
+   321  0000E6   2F06(1)  	B0MOV	R1,A
+   322  0000E7   2EB3(1)  	B0MOV	A, ADR
+   323  0000E8   2A0F(1)  	AND	A, #0FH
+   324  0000E9   2F05(1)  	B0MOV	R0,A
+   325  0000EA   6A86(1)  	B0BSET	FC
+   326  0000EB   0B06(1)  	RLCM	R1
+   327  0000EC   0B07(1)  	RLCM	R2
+   328  0000ED   7305(1+S)  	B0BTS0	R0.3
+   329  0000EE   6806(1)  	B0BSET	R1.0
+   330  0000EF   2E06(1)  	B0MOV	A,R1
+   331  0000F0   2F05(1)  	B0MOV	R0,A
+   332  0000F1   2E07(1)  	B0MOV	A,R2
+   333  0000F2   2F06(1)  	B0MOV	R1,A
+   334  0000F3             
+   335  0000F3   2B84(1)  	CLR	Y
+   336  0000F4   2E02(1)  	B0MOV	A,CNT_BUF
+   337  0000F5   2F83(1)  	B0MOV	Z,A
+   338  0000F6   2E06(1)  	B0MOV	A,R1
+   339  0000F7   2FE7(1)  	B0MOV	@YZ,A
+   340  0000F8   1602(1+S)  	INCMS	CNT_BUF
+   341  0000F9   2B84(1)  	CLR	Y
+   342  0000FA   2E02(1)  	B0MOV	A,CNT_BUF
+   343  0000FB   2F83(1)  	B0MOV	Z,A
+   344  0000FC   2E05(1)  	B0MOV	A,R0
+   345  0000FD   2FE7(1)  	B0MOV	@YZ,A
+   346  0000FE   1602(1+S)  	INCMS	CNT_BUF
+   347  0000FF             
+   348  0000FF   260D(1+S)  	DECMS	LOAD_CNT
+   349  000100   80DB(2)  	JMP	GET_AD1
+   350  000101             
+   351  000101   2E23(1)  	B0MOV	A,AD_DATA_L1
+   352  000102   2F05(1)  	B0MOV	R0,A
+   353  000103   2E22(1)  	B0MOV	A,AD_DATA_H1
+   354  000104   2F06(1)  	B0MOV	R1,A
+   355  000105   2E05(1)  	B0MOV	A,R0
+   356  000106   2221(1)  	SUB	A,AD_DATA_L0
+   357  000107   2E06(1)  	B0MOV	A,R1
+   358  000108   7A86(1+S)  	B0BTS1	FC
+   359  000109   1506(1+S)  	INCS	R1
+   360  00010A   2220(1)  	SUB	A,AD_DATA_H0
+   361  00010B   7A86(1+S)  	B0BTS1	FC
+   362  00010C   8119(2)  	JMP	COMP_AD0
+   363  00010D   2E21(1)  	B0MOV	A,AD_DATA_L0
+   364  00010E   2F05(1)  	B0MOV	R0,A
+   365  00010F   2E23(1)  	B0MOV	A,AD_DATA_L1
+   366  000110   2F21(1)  	B0MOV	AD_DATA_L0,A
+   367  000111   2E05(1)  	B0MOV	A,R0
+   368  000112   2F23(1)  	B0MOV	AD_DATA_L1,A
+   369  000113   2E20(1)  	B0MOV	A,AD_DATA_H0
+   370  000114   2F05(1)  	B0MOV	R0,A
+   371  000115   2E22(1)  	B0MOV	A,AD_DATA_H1
+   372  000116   2F20(1)  	B0MOV	AD_DATA_H0,A
+   373  000117   2E05(1)  	B0MOV	A,R0
+   374  000118   2F22(1)  	B0MOV	AD_DATA_H1,A
+   375  000119             COMP_AD0:
+   376  000119   2E27(1)  	B0MOV	A,AD_DATA_L3
+   377  00011A   2F05(1)  	B0MOV	R0,A
+   378  00011B   2E26(1)  	B0MOV	A,AD_DATA_H3
+   379  00011C   2F06(1)  	B0MOV	R1,A
+   380  00011D   2E05(1)  	B0MOV	A,R0
+   381  00011E   2225(1)  	SUB	A,AD_DATA_L2
+   382  00011F   2E06(1)  	B0MOV	A,R1
+   383  000120   7A86(1+S)  	B0BTS1	FC
+   384  000121   1506(1+S)  	INCS	R1
+   385  000122   2224(1)  	SUB	A,AD_DATA_H2
+   386  000123   7A86(1+S)  	B0BTS1	FC
+   387  000124   8131(2)  	JMP	COMP_AD1
+   388  000125   2E25(1)  	B0MOV	A,AD_DATA_L2
+   389  000126   2F05(1)  	B0MOV	R0,A
+   390  000127   2E27(1)  	B0MOV	A,AD_DATA_L3
+   391  000128   2F25(1)  	B0MOV	AD_DATA_L2,A
+   392  000129   2E05(1)  	B0MOV	A,R0
+   393  00012A   2F27(1)  	B0MOV	AD_DATA_L3,A
+   394  00012B   2E24(1)  	B0MOV	A,AD_DATA_H2
+   395  00012C   2F05(1)  	B0MOV	R0,A
+   396  00012D   2E26(1)  	B0MOV	A,AD_DATA_H3
+   397  00012E   2F24(1)  	B0MOV	AD_DATA_H2,A
+   398  00012F   2E05(1)  	B0MOV	A,R0
+   399  000130   2F26(1)  	B0MOV	AD_DATA_H3,A
+   400  000131             COMP_AD1:
+   401  000131   2E25(1)  	B0MOV	A,AD_DATA_L2
+   402  000132   2F05(1)  	B0MOV	R0,A
+   403  000133   2E24(1)  	B0MOV	A,AD_DATA_H2
+   404  000134   2F06(1)  	B0MOV	R1,A
+   405  000135   2E05(1)  	B0MOV	A,R0
+   406  000136   2221(1)  	SUB	A,AD_DATA_L0
+   407  000137   2E06(1)  	B0MOV	A,R1
+   408  000138   7A86(1+S)  	B0BTS1	FC
+   409  000139   1506(1+S)  	INCS	R1
+   410  00013A   2220(1)  	SUB	A,AD_DATA_H0
+   411  00013B   7A86(1+S)  	B0BTS1	FC
+   412  00013C   8149(2)  	JMP	COMP_AD2
+   413  00013D   2E21(1)  	B0MOV	A,AD_DATA_L0
+   414  00013E   2F05(1)  	B0MOV	R0,A
+   415  00013F   2E25(1)  	B0MOV	A,AD_DATA_L2
+   416  000140   2F21(1)  	B0MOV	AD_DATA_L0,A
+   417  000141   2E05(1)  	B0MOV	A,R0
+   418  000142   2F25(1)  	B0MOV	AD_DATA_L2,A
+   419  000143   2E20(1)  	B0MOV	A,AD_DATA_H0
+   420  000144   2F05(1)  	B0MOV	R0,A
+   421  000145   2E24(1)  	B0MOV	A,AD_DATA_H2
+   422  000146   2F20(1)  	B0MOV	AD_DATA_H0,A
+   423  000147   2E05(1)  	B0MOV	A,R0
+   424  000148   2F24(1)  	B0MOV	AD_DATA_H2,A
+   425  000149             COMP_AD2:
+   426  000149   2E27(1)  	B0MOV	A,AD_DATA_L3
+   427  00014A   2F05(1)  	B0MOV	R0,A
+   428  00014B   2E26(1)  	B0MOV	A,AD_DATA_H3
+   429  00014C   2F06(1)  	B0MOV	R1,A
+   430  00014D   2E05(1)  	B0MOV	A,R0
+   431  00014E   2223(1)  	SUB	A,AD_DATA_L1
+   432  00014F   2E06(1)  	B0MOV	A,R1
+   433  000150   7A86(1+S)  	B0BTS1	FC
+   434  000151   1506(1+S)  	INCS	R1
+   435  000152   2222(1)  	SUB	A,AD_DATA_H1
+   436  000153   7A86(1+S)  	B0BTS1	FC
+   437  000154   8161(2)  	JMP	COMP_AD3
+   438  000155   2E23(1)  	B0MOV	A,AD_DATA_L1
+   439  000156   2F05(1)  	B0MOV	R0,A
+   440  000157   2E27(1)  	B0MOV	A,AD_DATA_L3
+   441  000158   2F23(1)  	B0MOV	AD_DATA_L1,A
+   442  000159   2E05(1)  	B0MOV	A,R0
+   443  00015A   2F27(1)  	B0MOV	AD_DATA_L3,A
+   444  00015B   2E22(1)  	B0MOV	A,AD_DATA_H1
+   445  00015C   2F05(1)  	B0MOV	R0,A
+   446  00015D   2E26(1)  	B0MOV	A,AD_DATA_H3
+   447  00015E   2F22(1)  	B0MOV	AD_DATA_H1,A
+   448  00015F   2E05(1)  	B0MOV	A,R0
+   449  000160   2F26(1)  	B0MOV	AD_DATA_H3,A
+   450  000161             COMP_AD3:
+   451  000161   2B05(1)  	CLR	R0
+   452  000162   2B06(1)  	CLR	R1
+   453  000163   2B07(1)  	CLR	R2
+   454  000164   2E23(1)  	B0MOV	A,AD_DATA_L1
+   455  000165   2F05(1)  	B0MOV	R0,A
+   456  000166   2E22(1)  	B0MOV	A,AD_DATA_H1
+   457  000167   2F06(1)  	B0MOV	R1,A
+   458  000168   1E25(1)  	MOV	A,AD_DATA_L2
+   459  000169   1305(1)  	ADD	R0,A
+   460  00016A   7286(1+S)  	B0BTS0	FC
+   461  00016B   1606(1+S)  	INCMS	R1
+   462  00016C   2E24(1)  	B0MOV	A,AD_DATA_H2
+   463  00016D   1306(1)  	ADD	R1,A
+   464  00016E   7286(1+S)  	B0BTS0	FC
+   465  00016F   1607(1+S)  	INCMS	R2
+   466  000170             
+   467  000170   6286(1)  	B0BCLR	FC
+   468  000171   0907(1)  	RRCM	R2
+   469  000172   0906(1)  	RRCM	R1
+   470  000173   0905(1)  	RRCM	R0
+   471  000174             
+   472  000174   0E00(2)  	RET
+   473  000175             ;***********************************************************************
+   474  000175             ClRRAM:
+   475  000175   2B84(1)  	CLR	Y    		;Select bank 0 
+   476  000176   337F(1)  	B0MOV	Z,#0X7F		;Set @YZ address from 7fh
+   477  000177             ClRRAM10:
+   478  000177   2BE7(1)  	CLR	@YZ		;Clear @YZ content
+   479  000178   2683(1+S)  	DECMS	Z  		;z = z - 1 , skip next if z=0
+   480  000179   8177(2)  	JMP	ClRRAM10
+   481  00017A   2BE7(1)  	CLR 	@YZ		;Clear address 0x00
+   482  00017B   0E00(2)  	RET
+   483  00017C             ;**********************************************************************
+   484  00017C             DELAY:
+   485  00017C   2B03(1)  	CLR	DEL_1
+   486  00017D   2B04(1)  	CLR	DEL_2
+   487  00017E             DELAY1:
+   488  00017E   1603(1+S)  	INCMS	DEL_1
+   489  00017F   817E(2)  	JMP	DELAY1
+   490  000180   2B03(1)  	CLR	DEL_1
+   491  000181   1604(1+S)  	INCMS	DEL_2
+   492  000182   817E(2)  	JMP	DELAY1
+   493  000183   0E00(2)  	RET
+   494  000184             ;**********************************************************************
+   495  000184             	ENDP

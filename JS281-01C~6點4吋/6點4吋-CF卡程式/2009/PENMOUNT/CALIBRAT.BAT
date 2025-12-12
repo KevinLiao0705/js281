@@ -1,0 +1,6 @@
+@echo off
+rem Do calibration
+pmset /C -IC:\PENMOUNT\PMOUSE.CFG -OC:\PENMOUNT\PMOUSE.CFG
+:NEXT
+CALL PMINIT
+CLS

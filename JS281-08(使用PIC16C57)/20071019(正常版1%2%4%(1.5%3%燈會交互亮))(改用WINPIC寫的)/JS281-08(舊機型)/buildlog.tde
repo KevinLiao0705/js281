@@ -1,0 +1,22 @@
+Building: e:\winpic\js281-~1\hh.tpr
+ 
+==== NODE 1 ====
+w.asm PASSED to ROOT NODE
+ 
+==== NODE 0 ====
+Building Project....
+  Message[305] E:\WINPIC\JS281-~1\W.ASM 54 : Using default destination of 1 (file).
+  Message[305] E:\WINPIC\JS281-~1\W.ASM 65 : Using default destination of 1 (file).
+  Message[305] E:\WINPIC\JS281-~1\W.ASM 78 : Using default destination of 1 (file).
+  Message[305] E:\WINPIC\JS281-~1\W.ASM 81 : Using default destination of 1 (file).
+  Message[305] E:\WINPIC\JS281-~1\W.ASM 109 : Using default destination of 1 (file).
+  Message[305] E:\WINPIC\JS281-~1\W.ASM 136 : Using default destination of 1 (file).
+  Message[305] E:\WINPIC\JS281-~1\W.ASM 144 : Using default destination of 1 (file).
+  Message[305] E:\WINPIC\JS281-~1\W.ASM 203 : Using default destination of 1 (file).
+  Message[305] E:\WINPIC\JS281-~1\W.ASM 221 : Using default destination of 1 (file).
+  Message[305] E:\WINPIC\JS281-~1\W.ASM 243 : Using default destination of 1 (file).
+  Warning[220] E:\WINPIC\JS281-~1\W.ASM 253 : Address exceeds maximum range for this processor.
+  Warning[220] E:\WINPIC\JS281-~1\W.ASM 254 : Address exceeds maximum range for this processor.
+Loading SYMBOLs
+Project Build Complete
+Saving log to: e:\winpic\js281-~1\buildlog.tde

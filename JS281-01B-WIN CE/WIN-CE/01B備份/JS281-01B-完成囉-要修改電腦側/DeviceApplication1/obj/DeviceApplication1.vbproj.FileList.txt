@@ -1,0 +1,12 @@
+bin\Debug\DeviceApplication1.exe
+bin\Debug\DeviceApplication1.pdb
+bin\Debug\DeviceApplication1.xml
+obj\Debug\ResolveAssemblyReference.cache
+obj\Debug\DeviceApplication1.Resources.resources
+obj\Debug\DeviceApplication1.vbproj.GenerateResource.Cache
+obj\Debug\DeviceApplication1.exe
+obj\Debug\DeviceApplication1.xml
+obj\Debug\DeviceApplication1.pdb
+obj\Debug\DeviceApplication1.mainform.resources
+obj\Debug\DeviceApplication1.setrandompus.resources
+obj\Debug\DeviceApplication1.caculater.resources

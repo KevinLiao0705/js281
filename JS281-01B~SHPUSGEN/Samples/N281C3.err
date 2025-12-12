@@ -1,0 +1,48 @@
+C:\SXIDE\SAMPLES\N281C3.ASM(241) Line 241, Error 3, Pass 2: Symbol <PUSH_CNT0> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(241) Line 241, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(242) Line 242, Error 3, Pass 2: Symbol <PUSH_CNT1> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(242) Line 242, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(255) Line 255, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(256) Line 256, Error 3, Pass 2: Symbol <PUSLO> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(256) Line 256, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(258) Line 258, Error 3, Pass 2: Symbol <PUSH_CNT0> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(260) Line 260, Error 3, Pass 2: Symbol <PUSH_CNT1> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(262) Line 262, Error 3, Pass 2: Symbol <PUSLK0> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(262) Line 262, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(264) Line 264, Error 3, Pass 2: Symbol <PUSLK1> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(264) Line 264, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(266) Line 266, Error 3, Pass 2: Symbol <PULSK1> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(266) Line 266, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(272) Line 272, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(275) Line 275, Error 3, Pass 2: Symbol <COMP> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(275) Line 275, Warning 53, Pass 2: Applied non bitfield operator to a bitfield value
+C:\SXIDE\SAMPLES\N281C3.ASM(278) Line 278, Error 3, Pass 2: Symbol <PUSH_CNT0> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(278) Line 278, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(279) Line 279, Error 3, Pass 2: Symbol <PUSHK0> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(279) Line 279, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(282) Line 282, Error 3, Pass 2: Symbol <PUSH_CNT1> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(282) Line 282, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(283) Line 283, Error 3, Pass 2: Symbol <PUSHK1> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(283) Line 283, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(288) Line 288, Error 3, Pass 2: Symbol <PUSL_CNT0> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(288) Line 288, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(289) Line 289, Error 3, Pass 2: Symbol <PUSL_CNT1> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(289) Line 289, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(292) Line 292, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(294) Line 294, Error 3, Pass 2: Symbol <PUSL_CNT0> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(295) Line 295, Warning 53, Pass 2: Applied non bitfield operator to a bitfield value
+C:\SXIDE\SAMPLES\N281C3.ASM(296) Line 296, Error 3, Pass 2: Symbol <PUSL_CNT1> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(297) Line 297, Warning 53, Pass 2: Applied non bitfield operator to a bitfield value
+C:\SXIDE\SAMPLES\N281C3.ASM(298) Line 298, Error 3, Pass 2: Symbol <PUSL_CNT2> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(324) Line 324, Error 3, Pass 2: Symbol <PULS_CNT0> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(324) Line 324, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(326) Line 326, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(328) Line 328, Error 3, Pass 2: Symbol <PULS_CNT1> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(328) Line 328, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(329) Line 329, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(334) Line 334, Error 3, Pass 2: Symbol <PUSH_CNT0> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(334) Line 334, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(335) Line 335, Error 3, Pass 2: Symbol <PUSH_CNT1> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(335) Line 335, Error 1, Pass 2: Bad instruction statement
+C:\SXIDE\SAMPLES\N281C3.ASM(344) Line 344, Error 3, Pass 2: Symbol <PUSW_ERR> is not defined
+C:\SXIDE\SAMPLES\N281C3.ASM(344) Line 344, Error 1, Pass 2: Bad instruction statement

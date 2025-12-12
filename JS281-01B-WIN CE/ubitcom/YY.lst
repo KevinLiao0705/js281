@@ -1,0 +1,492 @@
+     1                  ;       FILE:   DEMO28.ASM
+     2                  ;       DATE:   2-14-2000
+     3                  
+     4                  ;       DEVICE  OLDREV  ; for old revision
+     5  07FA  0FFF              DEVICE  SX28AC, BANKS8,
+     6  07FA  0FFF              DEVICE  OSCHS3 , TURBO    ;;, WATCHDOG
+     7                          ID      'Demo28'
+     8  07FF  0A01              RESET   INI
+     9                  
+    10                  
+    11                  
+    12  =00000000       DIRT    EQU 0H
+    13  =00000003       PSW     EQU 3H
+    14                  
+    15                  ;PORTA
+    16                  ;V0     EQU 0
+    17                  ;A1     EQU 1
+    18                  ;A2     EQU 2
+    19                  ;ULSE   EQU 3
+    20                  
+    21                  ;PORTB
+    22  =00000000       D0      EQU 0
+    23  =00000001       D1      EQU 1
+    24  =00000002       D7      EQU 2
+    25  =00000003       D8      EQU 3
+    26  =00000004       D15     EQU 4
+    27  =00000005       ADDLD   EQU 5
+    28  =00000006       LRSEL   EQU 6
+    29                  ;       EQU 7
+    30                  
+    31                  ;PORTC
+    32  =00000000       DASELA  EQU 0
+    33  =00000001       DASELB  EQU 1
+    34  =00000002       DACLK   EQU 2
+    35  =00000003       DALD    EQU 3
+    36  =00000004       OUTCLK  EQU 4
+    37  =00000005       OUTEN   EQU 5
+    38                  ;RSEL   EQU 6
+    39                  ;       EQU 7
+    40                  
+    41                  
+    42                  
+    43                  
+    44                  
+    45                  
+    46                  ;FLAGA
+    47  =00000000       ENABLE_F EQU 0
+    48                  ;C1     EQU 1
+    49                  ;C2     EQU 2
+    50                  ;C3     EQU 3
+    51                  ;C4     EQU 4
+    52                  ;C5     EQU 5
+    53                  ;C6     EQU 6
+    54                  ;C7     EQU 7
+    55                  
+    56                  
+    57                  ; Define Symbols
+    58  =00000008       FLAGA   EQU     8
+    59  =00000009       DATAH   EQU     9
+    60  =0000000A       R5      EQU     0AH     ;
+    61  =0000000B       R0      EQU     0BH     ;
+    62  =0000000C       R1      EQU     0CH     ;
+    63  =0000000D       R2      EQU     0DH     ;
+    64  =0000000E       R3      EQU     0EH     ;
+    65  =0000000F       R4      EQU     0FH
+    66                  
+    67                  
+    68                  
+    69                  
+    70                  ;====================================================================
+    71                  ; Program Begin
+    72                  ;====================================================================
+    73                  
+    74  =00000000               ORG 0
+    75  0000  0A01              JMP INI
+    76                  
+    77                  ; Subroutine
+    78                  
+    79                  ;====================================================================
+    80                  ; Main Program
+    81                  ;====================================================================
+    82                  
+    83  =00000001       INI:
+    84  0001  0064              CLR FSR
+    85  0002  0068              CLR FLAGA
+    86  0003  005F              MOV M,#0FH              ;IO DIRECTION MOD
+    87  0004  0C0F              MOV W,#00001111B        ;0:OUTPUT 1:INPUT
+    88  0005  0005              MOV !RA,W
+    89  0006  0CFF              MOV W,#11111111B
+    90  0007  0006              MOV !RB,W
+    91  0008  0C3F              MOV W,#00111111B
+    92  0009  0027              MOV RC,W
+    93  000A  0C00              MOV W,#00000000B
+    94  000B  0007              MOV !RC,W
+    95                  
+    96  000C  005E              MOV M,#0EH              ;PULL HIGH MODE
+    97  000D  0C00              MOV W,#00000000B        ; 0: ENABLE 1:DISABLE
+    98  000E  0006              MOV !RB,W
+    99  000F  0C00              MOV W,#00000000B
+   100  0010  0007              MOV !RC,W
+   101  0011  0CF0              MOV W,#11110000B
+   102  0012  0005              MOV !RA,W
+   103                  
+   104  0013  005D              MOV M,#0DH              ;TTL/CMOS SELECT MODE
+   105  0014  0CFF              MOV W,#0FFH             ;0:CMOS 1:TTL
+   106  0015  0005              MOV !RA,W
+   107  0016  0006              MOV !RB,W
+   108  0017  0007              MOV !RC,W
+   109                  
+   110  0018  005C              MOV M,#0CH              ;SCHMITT SELECT MODE
+   111  0019  0CFF              MOV W,#0FFH             ;0:ENABLE 1:DISABLE
+   112  001A  0006              MOV !RB,W
+   113  001B  0007              MOV !RC,W
+   114                  
+   115  001C  005A              MOV M,#0AH              ;WAKEUP/INTERRUPT EDGE
+   116  001D  0CFF              MOV W,#11111111B        ;O:RISING 1:FALLING
+   117  001E  0006              MOV !RB,W
+   118                  
+   119  001F  0059              MOV M,#09H              ;WAKEUP/INTERRUPT FLAG
+   120  0020  0C00              MOV W,#00H
+   121  0021  0006              MOV !RB,W
+   122                  
+   123  0022  005B              MOV M,#0BH              ;WAKEUP/INTERRUPT ENABLE MODE
+   124  0023  0CFF              MOV W,#11111111B        ;0:ENABLE 1:DISABLE
+   125  0024  0006              MOV !RB,W
+   126                  
+   127                  
+   128  0025  0CCF              MOV     W,#0CFH
+   129  0026  0002              MOV     !OPTION,W       ;BIT7 0:01H ADDRESS W
+   130                                                  ;     1:01H ADDRESS RTCC
+   131                                                  ;BIT6 0 RTCC INTERRUPT ENABLE
+   132                                                  ;     1 RTCC INTERRUPT DISABLE
+   133                                                  ;BIT5 0:RTCC SOURCE SELECT INTERNAL OSC
+   134                                                  ;     1:RTCC SOURCE SELECT OUTSIDE PIN
+   135                                                  ;BIT4 RTCC EDGE SELECT 0;RISING 1:FALLING
+   136                                                  ;BIT3 PRESCALER ASSIGN
+   137                                                  ;     0:TO RTCC 1:TO WDT
+   138                                                  ;BIT012 PRESCAL DIVIDER RATIO
+   139                  
+   140                  
+   141  0027  05A7              SETB RC.OUTEN
+   142  0028  0587              SETB RC.OUTCLK
+   143  0029  0407              CLRB RC.DASELA
+   144  002A  0427              CLRB RC.DASELB
+   145  002B  0567              SETB RC.DALD
+   146  002C  0547              SETB RC.DACLK 
+   147  002D  0408              CLRB FLAGA.ENABLE_F
+   148  002E  0CFA              MOV W,#250
+   149  002F  0931              CALL DLYMX
+   150  0030  0A3E              JMP MAIN
+   151                  
+   152  =00000031       DLYMX:
+   153  0031  002D              MOV R2,W
+   154  =00000032       DLYMX3:
+   155  0032  0C64              MOV W,#100
+   156  0033  002C              MOV R1,W
+   157  =00000034       DLYMX2:
+   158  0034  0C08              MOV W,#8     ;1000 CYCLE
+   159  0035  002B              MOV R0,W
+   160  =00000036       DLYMX1:
+   161  0036  0004              CLR !WDT     ;1
+   162  0037  02EB              DECSZ R0     ;1
+   163  0038  0A36              JMP DLYMX1   ;3
+   164  0039  02EC              DECSZ R1
+   165  003A  0A34              JMP DLYMX2
+   166  003B  02ED              DECSZ R2
+   167  003C  0A32              JMP DLYMX3
+   168  003D  000C              RET
+   169                  
+   170  =0000003E       MAIN:
+   171  003E  0004              CLR !WDT
+   172  003F  05A7              SETB RC.OUTEN
+   173  0040  0587              SETB RC.OUTCLK
+   174  0041  0407              CLRB RC.DASELA
+   175  0042  0427              CLRB RC.DASELB
+   176  0043  0567              SETB RC.DALD
+   177  0044  0547              SETB RC.DACLK
+   178  =00000045       CHKLOW:
+   179  0045  0004              CLR !WDT
+   180  0046  06A6              SNB RB.ADDLD
+   181  0047  0A45              JMP CHKLOW
+   182  0048  06C6              SNB RB.LRSEL
+   183  0049  0A45              JMP CHKLOW
+   184  004A  06A6              SNB RB.ADDLD
+   185  004B  0A45              JMP CHKLOW
+   186  004C  06C6              SNB RB.LRSEL
+   187  004D  0A45              JMP CHKLOW
+   188  004E  06A6              SNB RB.ADDLD
+   189  004F  0A45              JMP CHKLOW
+   190  0050  06C6              SNB RB.LRSEL
+   191  0051  0A45              JMP CHKLOW
+   192  0052  06A6              SNB RB.ADDLD
+   193  0053  0A45              JMP CHKLOW
+   194  0054  06C6              SNB RB.LRSEL
+   195  0055  0A45              JMP CHKLOW
+   196  0056  06A6              SNB RB.ADDLD
+   197  0057  0A45              JMP CHKLOW
+   198  0058  06C6              SNB RB.LRSEL
+   199  0059  0A45              JMP CHKLOW
+   200  =0000005A       CHKHI:              
+   201  005A  06C6              SNB RB.LRSEL
+   202  005B  0B22              JMP CHKADD 
+   203  =0000005C       CHKHI1: 
+   204  005C  07A6              SB RB.ADDLD
+   205  005D  0A5A              JMP CHKHI
+   206  005E  0206              MOV W,RB
+   207  005F  002B              MOV R0,W
+   208  0060  0E13              AND W,#00010011B
+   209  0061  0F01              XOR W,#00000001B
+   210  0062  0743              SB PSW.2
+   211  0063  0A45              JMP CHKLOW
+   212                  ;B
+   213  0064  064B              SNB R0.2
+   214  0065  0527              SETB RC.DASELB
+   215  0066  066B              SNB R0.3
+   216  0067  0507              SETB RC.DASELA
+   217  0068  0708              SB FLAGA.ENABLE_F
+   218  0069  0A45              JMP CHKLOW
+   219  006A  0000              NOP
+   220  006B  0000              NOP
+   221  006C  0000              NOP
+   222  006D  0000              NOP
+   223                          ;;;;;;;;;;;;;;;;;;;;;;;
+   224                  ;C
+   225  006E  0467              CLRB RC.DALD
+   226  006F  0000              NOP
+   227  0070  0000              NOP
+   228  0071  0000              NOP
+   229  0072  0000              NOP
+   230  0073  0000              NOP
+   231  0074  0000              NOP
+   232  0075  0000              NOP
+   233  0076  0000              NOP
+   234  0077  0000              NOP
+   235                          ;;;;;;;;;;;;;;;;;;;;;;;
+   236                  ;D
+   237  0078  0567              SETB RC.DALD
+   238  0079  0000              NOP
+   239  007A  0000              NOP
+   240                  ;1
+   241  007B  0487              CLRB RC.OUTCLK
+   242  007C  04A7              CLRB RC.OUTEN
+   243  007D  0000              NOP
+   244  007E  0000              NOP
+   245  007F  0447              CLRB RC.DACLK
+   246  0080  0587              SETB RC.OUTCLK
+   247  0081  0000              NOP
+   248  0082  0000              NOP
+   249  0083  0000              NOP
+   250  0084  0547              SETB RC.DACLK
+   251                  ;2
+   252  0085  0487              CLRB RC.OUTCLK
+   253  0086  0000              NOP
+   254  0087  0000              NOP
+   255  0088  0000              NOP
+   256  0089  0447              CLRB RC.DACLK
+   257  008A  0587              SETB RC.OUTCLK
+   258  008B  0000              NOP
+   259  008C  0000              NOP
+   260  008D  0000              NOP
+   261  008E  0547              SETB RC.DACLK
+   262                  ;3
+   263  008F  0487              CLRB RC.OUTCLK
+   264  0090  0000              NOP
+   265  0091  0000              NOP
+   266  0092  0000              NOP
+   267  0093  0447              CLRB RC.DACLK
+   268  0094  0587              SETB RC.OUTCLK
+   269  0095  0000              NOP
+   270  0096  0000              NOP
+   271  0097  0000              NOP
+   272  0098  0547              SETB RC.DACLK
+   273                  ;4
+   274  0099  0487              CLRB RC.OUTCLK
+   275  009A  0000              NOP
+   276  009B  0000              NOP
+   277  009C  0000              NOP
+   278  009D  0447              CLRB RC.DACLK
+   279  009E  0587              SETB RC.OUTCLK
+   280  009F  0000              NOP
+   281  00A0  0000              NOP
+   282  00A1  0000              NOP
+   283  00A2  0547              SETB RC.DACLK
+   284                  ;5
+   285  00A3  0487              CLRB RC.OUTCLK
+   286  00A4  0000              NOP
+   287  00A5  0000              NOP
+   288  00A6  0000              NOP
+   289  00A7  0447              CLRB RC.DACLK
+   290  00A8  0587              SETB RC.OUTCLK
+   291  00A9  0000              NOP
+   292  00AA  0000              NOP
+   293  00AB  0000              NOP
+   294  00AC  0547              SETB RC.DACLK
+   295                  ;6
+   296  00AD  0487              CLRB RC.OUTCLK
+   297  00AE  0000              NOP
+   298  00AF  0000              NOP
+   299  00B0  0000              NOP
+   300  00B1  0447              CLRB RC.DACLK
+   301  00B2  0587              SETB RC.OUTCLK
+   302  00B3  0000              NOP
+   303  00B4  0000              NOP
+   304  00B5  0000              NOP
+   305  00B6  0547              SETB RC.DACLK
+   306                  ;7
+   307  00B7  0487              CLRB RC.OUTCLK
+   308  00B8  0000              NOP
+   309  00B9  0000              NOP
+   310  00BA  0000              NOP
+   311  00BB  0447              CLRB RC.DACLK
+   312  00BC  0587              SETB RC.OUTCLK
+   313  00BD  0000              NOP
+   314  00BE  0000              NOP
+   315  00BF  0000              NOP
+   316  00C0  0547              SETB RC.DACLK
+   317                  ;8
+   318  00C1  0487              CLRB RC.OUTCLK
+   319  00C2  0000              NOP
+   320  00C3  0000              NOP
+   321  00C4  0000              NOP
+   322  00C5  0447              CLRB RC.DACLK
+   323  00C6  0587              SETB RC.OUTCLK
+   324  00C7  0000              NOP
+   325  00C8  0000              NOP
+   326  00C9  0000              NOP
+   327  00CA  0547              SETB RC.DACLK
+   328                  ;9
+   329  00CB  0487              CLRB RC.OUTCLK
+   330  00CC  0000              NOP
+   331  00CD  0000              NOP
+   332  00CE  0000              NOP
+   333  00CF  0447              CLRB RC.DACLK
+   334  00D0  0587              SETB RC.OUTCLK
+   335  00D1  0000              NOP
+   336  00D2  0000              NOP
+   337  00D3  0000              NOP
+   338  00D4  0547              SETB RC.DACLK
+   339                  ;10
+   340  00D5  0487              CLRB RC.OUTCLK
+   341  00D6  0000              NOP
+   342  00D7  0000              NOP
+   343  00D8  0000              NOP
+   344  00D9  0447              CLRB RC.DACLK
+   345  00DA  0587              SETB RC.OUTCLK
+   346  00DB  0000              NOP
+   347  00DC  0000              NOP
+   348  00DD  0000              NOP
+   349  00DE  0547              SETB RC.DACLK
+   350                  ;11
+   351  00DF  0487              CLRB RC.OUTCLK
+   352  00E0  0000              NOP
+   353  00E1  0000              NOP
+   354  00E2  0000              NOP
+   355  00E3  0447              CLRB RC.DACLK
+   356  00E4  0587              SETB RC.OUTCLK
+   357  00E5  0000              NOP
+   358  00E6  0000              NOP
+   359  00E7  0000              NOP
+   360  00E8  0547              SETB RC.DACLK
+   361                  ;12
+   362  00E9  0487              CLRB RC.OUTCLK
+   363  00EA  0000              NOP
+   364  00EB  0000              NOP
+   365  00EC  0000              NOP
+   366  00ED  0447              CLRB RC.DACLK
+   367  00EE  0587              SETB RC.OUTCLK
+   368  00EF  0000              NOP
+   369  00F0  0000              NOP
+   370  00F1  0000              NOP
+   371  00F2  0547              SETB RC.DACLK
+   372                  ;13
+   373  00F3  0487              CLRB RC.OUTCLK
+   374  00F4  0000              NOP
+   375  00F5  0000              NOP
+   376  00F6  0000              NOP
+   377  00F7  0447              CLRB RC.DACLK
+   378  00F8  0587              SETB RC.OUTCLK
+   379  00F9  0000              NOP
+   380  00FA  0000              NOP
+   381  00FB  0000              NOP
+   382  00FC  0547              SETB RC.DACLK
+   383                  ;14
+   384  00FD  0487              CLRB RC.OUTCLK
+   385  00FE  0000              NOP
+   386  00FF  0000              NOP
+   387  0100  0000              NOP
+   388  0101  0447              CLRB RC.DACLK
+   389  0102  0587              SETB RC.OUTCLK
+   390  0103  0000              NOP
+   391  0104  0000              NOP
+   392  0105  0000              NOP
+   393  0106  0547              SETB RC.DACLK
+   394                  ;15
+   395  0107  0487              CLRB RC.OUTCLK
+   396  0108  0000              NOP
+   397  0109  0000              NOP
+   398  010A  0000              NOP
+   399  010B  0447              CLRB RC.DACLK
+   400  010C  0587              SETB RC.OUTCLK
+   401  010D  0000              NOP
+   402  010E  0000              NOP
+   403  010F  0000              NOP
+   404  0110  0547              SETB RC.DACLK
+   405                  ;16
+   406  0111  0487              CLRB RC.OUTCLK
+   407  0112  0000              NOP
+   408  0113  0000              NOP
+   409  0114  0000              NOP
+   410  0115  0447              CLRB RC.DACLK
+   411  0116  0587              SETB RC.OUTCLK
+   412  0117  0000              NOP
+   413  0118  0000              NOP
+   414  0119  0000              NOP
+   415  011A  0000              NOP
+   416                  ;;;;;;;;;;;;;;;;;;;;;;;
+   417  011B  0000              NOP
+   418  011C  0000              NOP
+   419  011D  0000              NOP
+   420  011E  0000              NOP
+   421  011F  0000              NOP
+   422  0120  05A7              SETB RC.OUTEN
+   423  0121  0A3E              JMP MAIN
+   424                  
+   425  =00000122       CHKADD:
+   426  0122  0206              MOV W,RB
+   427  0123  0E1F              AND W,#00011111B
+   428  0124  0F12              XOR W,#00010010B
+   429  0125  0643              SNB PSW.2
+   430  0126  0508              SETB FLAGA.ENABLE_F
+   431  0127  0743              SB PSW.2
+   432  0128  0408              CLRB FLAGA.ENABLE_F   
+   433  =00000129       CHKADD1:        
+   434  0129  06C6              SNB RB.LRSEL
+   435  012A  0B29              JMP CHKADD1
+   436  012B  0A5C              JMP CHKHI1
+   437                  
+   438                  
+   439                  
+   440                  
+   441                  
+   442                  
+   443                  
+   444                  
+   445                  
+   446                  
+   447                  
+   448                  
+   449                          END                     ; End of program
+
+Cross Reference
+38 symbols
+
+Symbol                  Type   Value      Line
+ADDLD                   DATA   00000005   0027
+CHKADD                  ADDR   00000122   0425
+CHKADD1                 ADDR   00000129   0433
+CHKHI                   ADDR   0000005A   0200
+CHKHI1                  ADDR   0000005C   0203
+CHKLOW                  ADDR   00000045   0178
+D0                      DATA   00000000   0022
+D1                      DATA   00000001   0023
+D15                     DATA   00000004   0026
+D7                      DATA   00000002   0024
+D8                      DATA   00000003   0025
+DACLK                   DATA   00000002   0034
+DALD                    DATA   00000003   0035
+DASELA                  DATA   00000000   0032
+DASELB                  DATA   00000001   0033
+DATAH                   DATA   00000009   0059
+DIRT                    DATA   00000000   0012
+DLYMX                   ADDR   00000031   0152
+DLYMX1                  ADDR   00000036   0160
+DLYMX2                  ADDR   00000034   0157
+DLYMX3                  ADDR   00000032   0154
+ENABLE_F                DATA   00000000   0047
+FLAGA                   DATA   00000008   0058
+FSR                     RESV   00000004   0084
+INI                     ADDR   00000001   0083
+LRSEL                   DATA   00000006   0028
+MAIN                    ADDR   0000003E   0170
+OUTCLK                  DATA   00000004   0036
+OUTEN                   DATA   00000005   0037
+PSW                     DATA   00000003   0013
+R0                      DATA   0000000B   0061
+R1                      DATA   0000000C   0062
+R2                      DATA   0000000D   0063
+R3                      DATA   0000000E   0064
+R4                      DATA   0000000F   0065
+R5                      DATA   0000000A   0060
+RB                      RESV   00000006   0180
+RC                      RESV   00000007   0092

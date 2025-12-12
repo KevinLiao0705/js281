@@ -1,0 +1,10 @@
+D:\VB\計算DUTY使用\WindowsApplication2\bin\Release\WindowsApplication2.exe
+D:\VB\計算DUTY使用\WindowsApplication2\bin\Release\WindowsApplication2.pdb
+D:\VB\計算DUTY使用\WindowsApplication2\bin\Release\WindowsApplication2.xml
+D:\VB\計算DUTY使用\WindowsApplication2\obj\Release\ResolveAssemblyReference.cache
+D:\VB\計算DUTY使用\WindowsApplication2\obj\Release\WindowsApplication2.Form1.resources
+D:\VB\計算DUTY使用\WindowsApplication2\obj\Release\WindowsApplication2.Resources.resources
+D:\VB\計算DUTY使用\WindowsApplication2\obj\Release\WindowsApplication2.vbproj.GenerateResource.Cache
+D:\VB\計算DUTY使用\WindowsApplication2\obj\Release\WindowsApplication2.exe
+D:\VB\計算DUTY使用\WindowsApplication2\obj\Release\WindowsApplication2.xml
+D:\VB\計算DUTY使用\WindowsApplication2\obj\Release\WindowsApplication2.pdb

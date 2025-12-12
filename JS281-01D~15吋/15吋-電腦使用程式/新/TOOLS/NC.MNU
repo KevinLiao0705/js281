@@ -1,0 +1,6 @@
+S: Scan for the viruses in \down
+     \scan\scan     c:\down
+C: Check free disk space and memory
+	\dos\chkdsk
+' This is a comment. Any line that starts with a single quote
+' is a comment line, and is ignored by the Commander.

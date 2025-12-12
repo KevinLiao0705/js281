@@ -1,0 +1,813 @@
+     1                  ;       FILE:   DEMO28.ASM
+     2                  ;       DATE:   2-14-2000
+     3                  
+     4                  ;       DEVICE  OLDREV  ; for old revision
+     5  07FA  0FFF              DEVICE  SX28AC, BANKS8,
+     6  07FA  0FFF              DEVICE  OSCHS3 , TURBO    ;;, WATCHDOG
+     7                          ID      'Demo28'
+     8  07FF  0A29              RESET   INI
+     9                  
+    10                  
+    11                  
+    12  =00000000       DIRT    EQU 0H
+    13                  
+    14  =00000003       PSW     EQU 3H
+    15                  ;PORTA
+    16  =00000000       JA0     EQU 0
+    17  =00000001       JA1     EQU 1
+    18  =00000002       JA2     EQU 2
+    19  =00000003       PULSE   EQU 3
+    20                  
+    21                  ;PORTB
+    22  =00000000       NC0     EQU 0
+    23  =00000001       NC1     EQU 1
+    24  =00000002       NC2     EQU 2
+    25  =00000003       NC3     EQU 3
+    26  =00000004       NC4     EQU 4
+    27  =00000005       NC5     EQU 5
+    28  =00000006       NC6     EQU 6
+    29  =00000007       NC7     EQU 7
+    30                  
+    31                  ;FLAGA
+    32  =00000000       COMM_F  EQU 0
+    33                  ;C1     EQU 1
+    34                  ;C2     EQU 2
+    35                  ;C3     EQU 3
+    36                  ;C4     EQU 4
+    37                  ;C5     EQU 5
+    38                  ;C6     EQU 6
+    39                  ;C7     EQU 7
+    40                  
+    41                  
+    42                  ; Define Symbols
+    43  =00000008       FLAGA   EQU     8
+    44  =00000009       DATAH   EQU     9
+    45  =0000000A       R5      EQU     0AH     ;
+    46  =0000000B       R0      EQU     0BH     ;
+    47  =0000000C       R1      EQU     0CH     ;
+    48  =0000000D       R2      EQU     0DH     ;
+    49  =0000000E       R3      EQU     0EH     ;
+    50  =0000000F       R4      EQU     0FH
+    51                  
+    52  =00000010       TESTF   EQU     10H     ;
+    53  =00000011       PULSH1  EQU     11H
+    54  =00000012       PULSH0  EQU     12H     ;
+    55  =00000013       PULSL2  EQU     13H     ;
+    56  =00000014       PULSL1  EQU     14H     ;
+    57  =00000015       PULSL0  EQU     15H     ;
+    58  =00000016       LOOP_CNT        EQU     16H     ;
+    59  =00000017       LOOP_LIM        EQU     17H     ;
+    60  =00000018       RAND_CNT        EQU     18H     ;
+    61  =00000019       RAND_LIM        EQU     19H     ;
+    62  =0000001A       PGM_CNT         EQU     1AH     ;
+    63  =0000001B       RANDK           EQU     1BH
+    64  =0000001C       TESTD           EQU     1CH
+    65                  
+    66  =00000030       PH00    EQU     30H
+    67  =00000031       PH01    EQU     31H
+    68  =00000032       PL00    EQU     32H
+    69  =00000033       PL01    EQU     33H
+    70  =00000034       PL02    EQU     34H
+    71                  
+    72  =00000035       PH10    EQU     35H
+    73  =00000036       PH11    EQU     36H
+    74  =00000037       PL10    EQU     37H
+    75  =00000038       PL11    EQU     38H
+    76  =00000039       PL12    EQU     39H
+    77                  
+    78  =0000003A       PH20    EQU     3AH
+    79  =0000003B       PH21    EQU     3BH
+    80  =0000003C       PL20    EQU     3CH
+    81  =0000003D       PL21    EQU     3DH
+    82  =0000003E       PL22    EQU     3EH
+    83                  
+    84                  
+    85                  
+    86                  
+    87  =00000050       PH30    EQU     50H
+    88  =00000051       PH31    EQU     51H
+    89  =00000052       PL30    EQU     52H
+    90  =00000053       PL31    EQU     53H
+    91  =00000054       PL32    EQU     54H
+    92                  
+    93  =00000055       PH40    EQU     55H
+    94  =00000056       PH41    EQU     56H
+    95  =00000057       PL40    EQU     57H
+    96  =00000058       PL41    EQU     58H
+    97  =00000059       PL42    EQU     59H
+    98                  
+    99  =0000005A       PH50    EQU     5AH
+   100  =0000005B       PH51    EQU     5BH
+   101  =0000005C       PL50    EQU     5CH
+   102  =0000005D       PL51    EQU     5DH
+   103  =0000005E       PL52    EQU     5EH
+   104                  
+   105  =00000070       PH60    EQU     70H
+   106  =00000071       PH61    EQU     71H
+   107  =00000072       PL60    EQU     72H
+   108  =00000073       PL61    EQU     73H
+   109  =00000074       PL62    EQU     74H
+   110                  
+   111  =00000076       RAND0_ADR       EQU 76H
+   112                  
+   113                  
+   114                  ;====================================================================
+   115                  ; Program Begin
+   116                  ;====================================================================
+   117                                             
+   118  =00000000               ORG 0
+   119  0000  0A29              JMP INI                           
+   120  =00000001               ORG 1
+   121  =00000001       INT_PRG:
+   122  0001  0000              NOP
+   123  0002  0000              NOP
+   124  0003  02B0              INC TESTF
+   125  0004  0059              MOV M,#09H              ;WAKEUP/INTERRUPT FLAG
+   126  0005  0C00              MOV W,#00H
+   127  0006  0006              MOV !RB,W
+   128  0007  0000              NOP
+   129  0008  0000              NOP
+   130  0009  0000              NOP
+   131  000A  000E              RETI
+   132                  
+   133                  ; Subroutine
+   134                  
+   135  =0000000B       DATAADR_TBL:
+   136  000B  01E2              ADD PC,W
+   137  000C  0831              RETW 31H
+   138  000D  0836              RETW 36H
+   139  000E  083B              RETW 3BH
+   140  000F  0850              RETW 50H
+   141  0010  0855              RETW 55H
+   142  0011  085A              RETW 5AH
+   143  0012  0870              RETW 70H
+   144                  
+   145  =00000013       CODEC_TBL:
+   146  0013  01E2              ADD PC,W
+   147  0014  0811              RETW 11H
+   148  0015  0812              RETW 12H
+   149  0016  0813              RETW 13H
+   150  0017  0814              RETW 14H
+   151  0018  0815              RETW 15H
+   152  0019  0816              RETW 16H
+   153  001A  0800              RETW 00H
+   154  001B  0800              RETW 00H
+   155                  
+   156                  
+   157                  
+   158                  
+   159                  
+   160                  
+   161                  
+   162                  
+   163                  
+   164                  
+   165                  
+   166                  
+   167                  
+   168                  
+   169                  
+   170                  
+   171                  
+   172                  
+   173  =0000001C       DLYMX:
+   174  001C  002D              MOV R2,W
+   175  =0000001D       DLYMX3:
+   176  001D  0C64              MOV W,#100
+   177  001E  002C              MOV R1,W
+   178  =0000001F       DLYMX2:
+   179  001F  0C08              MOV W,#8     ;1000 CYCLE
+   180  0020  002B              MOV R0,W
+   181  =00000021       DLYMX1:
+   182  0021  0004              CLR !WDT     ;1
+   183  0022  02EB              DECSZ R0     ;1
+   184  0023  0A21              JMP DLYMX1   ;3
+   185  0024  02EC              DECSZ R1
+   186  0025  0A1F              JMP DLYMX2
+   187  0026  02ED              DECSZ R2
+   188  0027  0A1D              JMP DLYMX3
+   189  0028  000C              RET
+   190                  
+   191                  
+   192                  ; Subroutine
+   193                  
+   194                  ;====================================================================
+   195                  ; Main Program
+   196                  ;====================================================================
+   197                  
+   198  =00000029       INI:
+   199  0029  0064              CLR FSR
+   200  002A  0068              CLR FLAGA
+   201  002B  0C0F              MOV W,#0FH              ;IO DIRECTION MOD
+   202  002C  0C03              MOV W,#00000011B        ;0:OUTPUT 1:INPUT
+   203  002D  0005              MOV !RA,W
+   204  002E  0CFF              MOV W,#11111111B
+   205  002F  0026              MOV RB,W
+   206  0030  0CFF              MOV W,#11111111B
+   207  0031  0006              MOV !RB,W
+   208  0032  0C00              MOV W,#00000000B
+   209  0033  0007              MOV !RC,W
+   210                  
+   211  0034  005E              MOV M,#0EH              ;PULL HIGH MODE
+   212  0035  0CFF              MOV W,#11111111B        ; 0: ENABLE 1:DISABLE
+   213  0036  0006              MOV !RB,W
+   214  0037  0CFF              MOV W,#11111111B
+   215  0038  0007              MOV !RC,W
+   216  0039  0CFF              MOV W,#11111111B
+   217  003A  0005              MOV !RA,W
+   218                  
+   219  003B  005D              MOV M,#0DH              ;TTL/CMOS SELECT MODE
+   220  003C  0CFF              MOV W,#0FFH             ;0:CMOS 1:TTL
+   221  003D  0005              MOV !RA,W
+   222  003E  0006              MOV !RB,W
+   223  003F  0007              MOV !RC,W
+   224                  
+   225  0040  005C              MOV M,#0CH              ;SCHMITT SELECT MODE
+   226  0041  0C00              MOV W,#00H              ;0:ENABLE 1:DISABLE
+   227  0042  0006              MOV !RB,W
+   228  0043  0007              MOV !RC,W
+   229                  
+   230  0044  005A              MOV M,#0AH              ;WAKEUP/INTERRUPT EDGE
+   231  0045  0CFF              MOV W,#11111111B        ;O:RISING 1:FALLING
+   232  0046  0006              MOV !RB,W
+   233                  
+   234  0047  0059              MOV M,#09H              ;WAKEUP/INTERRUPT FLAG
+   235  0048  0C00              MOV W,#00H
+   236  0049  0006              MOV !RB,W
+   237                  
+   238  004A  005B              MOV M,#0BH              ;WAKEUP/INTERRUPT ENABLE MODE
+   239  004B  0CFF              MOV W,#11111111B        ;0:ENABLE 1:DISABLE
+   240  004C  0006              MOV !RB,W
+   241                  
+   242                  
+   243  004D  0CC4              MOV     W,#0C4H
+   244  004E  0002              MOV     !OPTION,W       ;BIT7 0:01H ADDRESS W
+   245                                                  ;     1:01H ADDRESS RTCC
+   246                                                  ;BIT6 0 RTCC INTERRUPT ENABLE
+   247                                                  ;     1 RTCC INTERRUPT DISABLE
+   248                                                  ;BIT5 0:RTCC SOURCE SELECT INTERNAL OSC
+   249                                                  ;     1:RTCC SOURCE SELECT OUTSIDE PIN
+   250                                                  ;BIT4 RTCC EDGE SELECT 0;RISING 1:FALLING
+   251                                                  ;BIT3 PRESCALER ASSIGN
+   252                                                  ;     0:TO RTCC 1:TO WDT
+   253                                                  ;BIT012 PRESCAL DIVIDER RATIO
+   254                  
+   255  004F  0545              SETB RA.JA2
+   256  0050  0565              SETB RA.PULSE
+   257  0051  0408              CLRB FLAGA.COMM_F
+   258  0052  0ABB              JMP CHK_START
+   259  =00000053       DLY10US:
+   260  0053  0C0A              MOV W,#10
+   261  0054  002B              MOV R0,W
+   262  =00000055       DLY10US1:
+   263  0055  02EB              DECSZ R0
+   264  0056  0A55              JMP DLY10US1
+   265  0057  000C              RET
+   266                  
+   267                  
+   268  =00000058       DLY_CODE:
+   269  0058  0C4E              MOV W,#78           ;(X*5+4+2+4)*0.02+26 US
+   270  0059  002A              MOV R5,W            ;(X*5+4+2+3)*0.02=
+   271  =0000005A       DLY_CODE1:
+   272  005A  0000              NOP
+   273  005B  0000              NOP
+   274  005C  02EA              DECSZ R5
+   275  005D  0A5A              JMP DLY_CODE1
+   276  005E  0000              NOP
+   277  005F  000C              RET
+   278                  
+   279                  
+   280                  
+   281                  
+   282                  
+   283                  
+   284                  
+   285                  
+   286                  
+   287                  
+   288                  
+   289                  
+   290                  
+   291  =00000060       WAIT_COMM:
+   292  0060  0953              CALL DLY10US
+   293  0061  0625              SNB RA.JA1
+   294  0062  0A60              JMP WAIT_COMM
+   295  0063  0953              CALL DLY10US
+   296  0064  0625              SNB RA.JA1
+   297  0065  0A60              JMP WAIT_COMM
+   298  0066  0445              CLRB RA.JA2
+   299                  
+   300  =00000067       COMM_PRG:
+   301  0067  0445              CLRB RA.JA2
+   302  0068  0C30              MOV W,#30H
+   303  0069  0024              MOV FSR,W
+   304  006A  0C4C              MOV W,#76
+   305  006B  002C              MOV R1,W
+   306  =0000006C       COMM1:
+   307  006C  0625              SNB RA.JA1
+   308  006D  0ABB              JMP CHK_START
+   309  006E  0605              SNB RA.JA0
+   310  006F  0A6C              JMP COMM1
+   311  0070  0206              MOV W,RB
+   312  0071  0020              MOV DIRT,W
+   313  0072  02A4              INC FSR
+   314  0073  0584              SETB FSR.4
+   315  =00000074       COMM2:
+   316  0074  0625              SNB RA.JA1
+   317  0075  0ABB              JMP CHK_START
+   318  0076  0953              CALL DLY10US
+   319  0077  0705              SB RA.JA0
+   320  0078  0A74              JMP COMM2
+   321  0079  0953              CALL DLY10US
+   322  007A  02EC              DECSZ R1
+   323  007B  0A6C              JMP COMM1
+   324                  
+   325  007C  0C30              MOV W,#30H
+   326  007D  0024              MOV FSR,W
+   327  007E  006D              CLR R2
+   328  007F  006E              CLR R3
+   329  0080  0C4A              MOV W,#74
+   330  0081  002C              MOV R1,W
+   331  =00000082       COMM3:
+   332  0082  0200              MOV W,DIRT
+   333  0083  01ED              ADD R2,W
+   334  0084  0603              SNB PSW.0
+   335  0085  02AE              INC R3
+   336  0086  02A4              INC FSR
+   337  0087  0584              SETB FSR.4
+   338  0088  02EC              DECSZ R1
+   339  0089  0A82              JMP COMM3
+   340  008A  020D              MOV W,R2
+   341  008B  0180              XOR W,DIRT
+   342  008C  0743              SB PSW.2
+   343  008D  0A96              JMP COMM_ERR
+   344  008E  02A4              INC FSR
+   345  008F  0584              SETB FSR.4
+   346  0090  020E              MOV W,R3
+   347  0091  0180              XOR W,DIRT
+   348  0092  0743              SB PSW.2
+   349  0093  0A96              JMP COMM_ERR
+   350  0094  0545              SETB RA.JA2
+   351  0095  0A9D              JMP INIT_COMM
+   352  =00000096       COMM_ERR:
+   353  0096  0953              CALL DLY10US
+   354  0097  0725              SB RA.JA1
+   355  0098  0A96              JMP COMM_ERR
+   356  0099  0953              CALL DLY10US
+   357  009A  0725              SB RA.JA1
+   358  009B  0A96              JMP COMM_ERR
+   359  009C  0ABB              JMP CHK_START
+   360                  
+   361  =0000009D       INIT_COMM:
+   362  009D  0C30              MOV FSR,#30H
+        009E  0024
+   363  009F  0200              MOV W,DIRT
+   364  00A0  0064              CLR FSR
+   365  00A1  003A              MOV PGM_CNT,W
+   366  00A2  006B              CLR R0
+   367  00A3  0C12              MOV W,#18
+   368  00A4  002C              MOV R1,W
+   369  00A5  0C77              MOV W,#77H
+   370  00A6  0024              MOV FSR,W
+   371  =000000A7       INIT_COMM1:
+   372  00A7  0200              MOV W,DIRT
+   373  00A8  0643              SNB PSW.2
+   374  00A9  0AB1              JMP INIT_COMM2
+   375  00AA  02AB              INC R0
+   376  00AB  02A4              INC FSR
+   377  00AC  0584              SETB FSR.4
+   378  00AD  02A4              INC FSR
+   379  00AE  0584              SETB FSR.4
+   380  00AF  02EC              DECSZ R1
+   381  00B0  0AA7              JMP INIT_COMM1
+   382  =000000B1       INIT_COMM2:
+   383  00B1  0064              CLR FSR
+   384  00B2  020B              MOV W,R0
+   385  00B3  0039              MOV RAND_LIM,W
+   386  00B4  0508              SETB FLAGA.COMM_F
+   387  =000000B5       INIT_COMM3:
+   388  00B5  0953              CALL DLY10US
+   389  00B6  0725              SB RA.JA1
+   390  00B7  0AB5              JMP INIT_COMM3
+   391  00B8  0953              CALL DLY10US
+   392  00B9  0725              SB RA.JA1
+   393  00BA  0AB5              JMP INIT_COMM3
+   394                  
+   395  =000000BB       CHK_START:            
+   396  00BB  0C00              MOV W,#0
+   397  00BC  0027              MOV RC,W
+   398  00BD  0545              SETB RA.JA2
+   399  00BE  0565              SETB RA.PULSE
+   400  00BF  0953              CALL DLY10US
+   401  00C0  0725              SB RA.JA1
+   402  00C1  0A67              JMP COMM_PRG
+   403  00C2  0953              CALL DLY10US
+   404  00C3  0725              SB RA.JA1
+   405  00C4  0A67              JMP COMM_PRG
+   406  00C5  0708              SB FLAGA.COMM_F       ;if data is trans in
+   407  00C6  0ABB              JMP CHK_START
+   408  00C7  0206              MOV W,RB
+   409  00C8  0F49              XOR W,#49H
+   410  00C9  0743              SB PSW.2
+   411  00CA  0ABB              JMP CHK_START
+   412  00CB  0064              CLR FSR
+   413  00CC  0CFA              MOV W,#250
+   414  00CD  0036              MOV LOOP_CNT,W
+   415  00CE  0038              MOV RAND_CNT,W
+   416  00CF  0077              CLR LOOP_LIM
+   417                  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+   418  =000000D0       PUSGEN:                         ;;
+   419  00D0  0000              NOP
+   420  00D1  0725              SB RA.JA1               ;;
+   421  00D2  0ABB              JMP CHK_START           ;;
+   422  00D3  0206              MOV W,RB                ;;
+   423  00D4  0F49              XOR W,#49H              ;;
+   424  00D5  0743              SB PSW.2                ;;
+   425  00D6  0ABB              JMP CHK_START           ;;
+   426                  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+   427  00D7  0C08              MOV W,#8                ;;
+   428  00D8  009A              MOV W,PGM_CNT-W         ;;
+   429  00D9  0603              SNB 03.0                ;;
+   430  00DA  007A              CLR PGM_CNT             ;;
+   431                          ;;;;;;;;;;;;;;;;;;;;;;;;;;
+   432  00DB  0C07              MOV W,#7                ;;
+   433  00DC  019A              XOR W,PGM_CNT           ;;
+   434  00DD  0643              SNB STATUS.2            ;;
+   435  00DE  0B20              JMP PUSRAND             ;;
+   436                          ;;;;;;;;;;;;;;;;;;;;;;;;;;
+   437  00DF  0000              NOP                     ;;9
+   438  00E0  0000              NOP                     ;;
+   439                          ;;;;;;;;;;;;;;;;;;;;;;;;;;
+   440  00E1  0000              NOP                     ;;1
+   441  00E2  0000              NOP                     ;;
+   442  00E3  0000              NOP                     ;;
+   443  00E4  0000              NOP                     ;;
+   444  00E5  0000              NOP                     ;;
+   445  00E6  0000              NOP                     ;;
+   446  00E7  0000              NOP                     ;;
+   447  00E8  0000              NOP                     ;;
+   448  00E9  0000              NOP                     ;;
+   449  00EA  0000              NOP                     ;;
+   450  00EB  0000              NOP                     ;;
+   451  00EC  0000              NOP                     ;;
+   452  00ED  0000              NOP                     ;;
+   453  00EE  0000              NOP                     ;;
+   454  00EF  0000              NOP                     ;;
+   455  00F0  0000              NOP                     ;;
+   456  00F1  0000              NOP                     ;;
+   457  00F2  0000              NOP                     ;;
+   458  00F3  0000              NOP                     ;;
+   459  00F4  0000              NOP                     ;;
+   460  00F5  0000              NOP                     ;;
+   461  00F6  0000              NOP                     ;;
+   462  00F7  0000              NOP                     ;;
+   463  00F8  0000              NOP                     ;;
+   464  00F9  0000              NOP                     ;;
+   465  00FA  0000              NOP                     ;;
+   466  00FB  0000              NOP                     ;;
+   467  00FC  0000              NOP                     ;;
+   468  00FD  0000              NOP                     ;;
+   469  00FE  0000              NOP                     ;;
+   470  00FF  0000              NOP                     ;;
+   471  0100  0000              NOP                     ;;
+   472  0101  021A              MOV W,PGM_CNT           ;;
+   473  0102  003B              MOV RANDK,W             ;;
+   474                          ;;;;;;;;;;;;;;;;;;;;;;;;;;31
+   475  =00000103       PUSGEN1:                        ;;
+   476  0103  090B              CALL DATAADR_TBL        ;;
+   477  0104  0024              MOV FSR,W               ;;
+   478  0105  0200              MOV W,DIRT              ;;
+   479  0106  002B              MOV R0,W                ;;
+   480  0107  02A4              INC FSR                 ;;
+   481  0108  0200              MOV W,DIRT              ;;
+   482  0109  002C              MOV R1,W                ;;
+   483  010A  02A4              INC FSR                 ;;
+   484  010B  0200              MOV W,DIRT              ;;
+   485  010C  002D              MOV R2,W                ;;
+   486  010D  02A4              INC FSR                 ;;
+   487  010E  0200              MOV W,DIRT              ;;
+   488  010F  002E              MOV R3,W                ;;
+   489  0110  02A4              INC FSR                 ;;
+   490  0111  0200              MOV W,DIRT              ;;
+   491  0112  002F              MOV R4,W                ;;
+   492  0113  02A4              INC FSR                 ;;
+   493                          ;;;;;;;;;;;;;;;;;;;;;;;;;;
+   494  0114  0018              BANK 0                  ;;
+   495  0115  020B              MOV W,R0                ;;
+   496  0116  0032              MOV PULSH0,W            ;;
+   497  0117  020C              MOV W,R1                ;;
+   498  0118  0031              MOV PULSH1,W            ;;
+   499  0119  020D              MOV W,R2                ;;
+   500  011A  0035              MOV PULSL0,W            ;;
+   501  011B  020E              MOV W,R3                ;;
+   502  011C  0034              MOV PULSL1,W            ;;
+   503  011D  020F              MOV W,R4                ;;
+   504  011E  0033              MOV PULSL2,W            ;;
+   505  011F  0B56              JMP PUSGEN2             ;;
+   506                  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+   507                  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+   508  =00000120       PUSRAND:                                ;;
+   509  0120  02B6              INC LOOP_CNT                    ;;
+   510  0121  0217              MOV W,LOOP_LIM                  ;;
+   511  0122  0096              MOV W,LOOP_CNT-W                ;;
+   512  0123  0703              SB PSW.0                        ;;
+   513  0124  0B40              JMP PUSRAND2                    ;;7
+   514                          ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+   515  0125  0076              CLR LOOP_CNT                    ;;6
+   516  0126  02B8              INC RAND_CNT                    ;;
+   517  0127  0219              MOV W,RAND_LIM                  ;;
+   518  0128  0098              MOV W,RAND_CNT-W                ;;
+   519  0129  0603              SNB PSW.0                       ;;
+   520  012A  0078              CLR RAND_CNT                    ;;11
+   521                          ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+   522  012B  0C76              MOV W,#RAND0_ADR                ;;
+   523  012C  01D8              ADD W,RAND_CNT
+   524  012D  01D8              ADD W,RAND_CNT                  ;;
+   525  012E  0024              MOV FSR,W                       ;;
+   526  012F  002B              MOV R0,W                        ;;
+   527  0130  0200              MOV W,DIRT                      ;;
+   528  0131  0064              CLR FSR                         ;;
+   529  0132  003B              MOV RANDK,W                       ;;20
+   530                          ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+   531  0133  020B              MOV W,R0                        ;;
+   532  0134  0024              MOV FSR,W                       ;;
+   533  0135  02A4              INC FSR                         ;;
+   534  0136  0584              SETB FSR.4                      ;;
+   535  0137  0200              MOV W,DIRT                      ;;
+   536  0138  0064              CLR FSR                         ;;
+   537  0139  0037              MOV LOOP_LIM,W                     ;;
+   538  013A  0C06              MOV W,#6                        ;;
+   539  013B  009B              MOV W,RANDK-W                   ;;
+   540  013C  0603              SNB PSW.0                       ;;
+   541  013D  007B              CLR RANDK                       ;;27
+   542                          ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+   543  013E  021B              MOV W,RANDK                     ;;
+   544  013F  0B03              JMP PUSGEN1                     ;;31
+   545  =00000140       PUSRAND2:                               ;;
+   546  0140  0000              NOP                             ;;8
+   547  0141  0000              NOP                             ;;
+   548  0142  0000              NOP                             ;;
+   549  0143  0000              NOP                             ;;
+   550  0144  0000              NOP                             ;;
+   551  0145  0000              NOP                             ;;
+   552  0146  0000              NOP                             ;;
+   553  0147  0000              NOP                             ;;
+   554  0148  0000              NOP                             ;;
+   555  0149  0000              NOP                             ;;
+   556  014A  0000              NOP                             ;;
+   557  014B  0000              NOP                             ;;
+   558  014C  0000              NOP                             ;;
+   559  014D  0000              NOP                             ;;
+   560  014E  0000              NOP                             ;;
+   561  014F  0000              NOP                             ;;
+   562  0150  0000              NOP                             ;;
+   563  0151  0000              NOP                             ;;
+   564  0152  0000              NOP                             ;;
+   565  0153  0000              NOP                             ;;
+   566  0154  021B              MOV W,RANDK                     ;;
+   567  0155  0B03              JMP PUSGEN1                     ;;
+   568                  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+   569                  
+   570                  
+   571                  
+   572                  
+   573                  
+   574                  
+   575                  
+   576                  
+   577  =00000156       PUSGEN2:
+   578                  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+   579  0156  0211              MOV W,PULSH1            ;;1
+   580  0157  002C              MOV R1,W                ;;1
+   581  0158  0212              MOV W,PULSH0            ;;1
+   582  0159  002B              MOV R0,W                ;;1
+   583  015A  020C              MOV W,R1                ;;1
+   584  015B  0643              SNB STATUS.2            ;;1
+   585  015C  0B64              JMP PUSGEN2B            ;;1 9
+   586  015D  0000              NOP                     ;;1
+   587  015E  0000              NOP                     ;;1
+   588                  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+   589  =0000015F       PUSGEN2A:                       ;;
+   590  015F  021B              MOV W,RANDK             ;;
+   591  0160  0913              CALL CODEC_TBL          ;;++4
+   592  0161  0027              MOV RC,W                ;;
+   593  0162  0958              CALL DLY_CODE           ;;
+   594  0163  0B69              JMP PUSGENH1            ;;
+   595  =00000164       PUSGEN2B:                       ;;
+   596  0164  021B              MOV W,RANDK             ;;
+   597  0165  0913              CALL CODEC_TBL          ;;++4
+   598  0166  0027              MOV RC,W                ;;
+   599  0167  0958              CALL DLY_CODE           ;;
+   600  0168  0B73              JMP PUSGENH3            ;;
+   601                  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+   602  =00000169       PUSGENH1:                       ;;
+   603  0169  0465              CLRB RA.PULSE           ;;1
+   604  016A  0C63              MOV W,#99               ;;
+   605  016B  002B              MOV R0,W                ;;
+   606  =0000016C       PUSGENH2:                       ;;
+   607  016C  0004              CLR !WDT                ;;
+   608  016D  02EB              DECSZ R0                ;;
+   609  016E  0B6C              JMP PUSGENH2            ;;
+   610  016F  02EC              DECSZ R1                ;;
+   611  0170  0B69              JMP PUSGENH1            ;;
+   612  0171  0212              MOV W,PULSH0            ;;
+   613  0172  002B              MOV R0,W                ;;
+   614                  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+   615  =00000173       PUSGENH3:                       ;;
+   616  0173  0465              CLRB RA.PULSE           ;;
+   617  0174  0000              NOP                     ;;
+   618  =00000175       PUSGENH4:                       ;;
+   619  0175  0004              CLR !WDT                ;;1
+   620  0176  02EB              DECSZ R0                ;;1
+   621  0177  0B75              JMP PUSGENH4            ;;3
+   622  =00000178       PUSGENL1:                       ;;
+   623                  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+   624  0178  0565              SETB RA.PULSE           ;;
+   625  0179  0565              SETB RA.PULSE
+   626  017A  0213              MOV W,PULSL2            ;;
+   627  017B  002D              MOV R2,W                ;;
+   628  017C  0214              MOV W,PULSL1            ;;
+   629  017D  002C              MOV R1,W                ;;5
+   630                          ;;;;;;;;;;;;;;;;;;;;;;;;;;
+   631  017E  020D              MOV W,R2                ;;
+   632  017F  010C              OR W,R1                 ;;
+   633  0180  0743              SB STATUS.2             ;;
+   634  0181  0B88              JMP PUSGEN1A            ;;
+   635  0182  0000              NOP                     ;;
+   636  0183  0000              NOP                     ;;
+   637  0184  0000              NOP                     ;;
+   638  0185  0000              NOP                     ;;
+   639  0186  0000              NOP                     ;;
+   640  0187  0BA1              JMP PUSGENL4            ;;17
+   641  =00000188       PUSGEN1A:                       ;;
+   642  0188  020C              MOV W,R1                ;;12
+   643  0189  0743              SB STATUS.2             ;;
+   644  018A  02AD              INC R2                  ;;
+   645  018B  0B92              JMP PUSGENL2B           ;;
+   646                  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+   647  =0000018C       PUSGENL2:                       ;;
+   648  018C  0000              NOP                     ;;
+   649  018D  0000              NOP                     ;;
+   650  =0000018E       PUSGENL2A:                      ;;
+   651  018E  0000              NOP                     ;;
+   652  018F  0000              NOP                     ;;
+   653  0190  0000              NOP                     ;;
+   654  0191  0000              NOP                     ;;
+   655  =00000192       PUSGENL2B:                      ;;
+   656  0192  0C62              MOV W,#98               ;;
+   657  0193  002B              MOV R0,W                ;;
+   658  =00000194       PUSGENL3:                       ;;
+   659  0194  0004              CLR !WDT                ;;
+   660  0195  02EB              DECSZ R0                ;;
+   661  0196  0B94              JMP PUSGENL3            ;;
+   662  0197  02EC              DECSZ R1                ;;
+   663  0198  0B8C              JMP PUSGENL2            ;;
+   664  0199  02ED              DECSZ R2                ;;
+   665  019A  0B8E              JMP PUSGENL2A           ;;
+   666  019B  0000              NOP                     ;;
+   667  019C  0000              NOP                     ;;
+   668  019D  0000              NOP                     ;;
+   669  019E  0000              NOP                     ;;
+   670  019F  0000              NOP                     ;;
+   671  01A0  0000              NOP                     ;;
+   672                          ;;;;;;;;;;;;;;;;;;;;;;;;;;
+   673  =000001A1       PUSGENL4:                       ;;
+   674  01A1  0215              MOV W,PULSL0            ;;
+   675  01A2  002B              MOV R0,W                ;;
+   676  =000001A3       PUSGENL5:                       ;;
+   677  01A3  0004              CLR !WDT                ;;
+   678  01A4  02EB              DECSZ R0                ;;
+   679  01A5  0BA3              JMP PUSGENL5            ;;
+   680                  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+   681  01A6  0AD0              JMP PUSGEN
+   682                  
+   683                  
+   684                  
+   685                  
+   686                          END                     ; End of program
+
+Cross Reference
+121 symbols
+
+Symbol                  Type   Value      Line
+CHK_START               ADDR   000000BB   0395
+CODEC_TBL               ADDR   00000013   0145
+COMM1                   ADDR   0000006C   0306
+COMM2                   ADDR   00000074   0315
+COMM3                   ADDR   00000082   0331
+COMM_ERR                ADDR   00000096   0352
+COMM_F                  DATA   00000000   0032
+COMM_PRG                ADDR   00000067   0300
+DATAADR_TBL             ADDR   0000000B   0135
+DATAH                   DATA   00000009   0044
+DIRT                    DATA   00000000   0012
+DLY10US                 ADDR   00000053   0259
+DLY10US1                ADDR   00000055   0262
+DLY_CODE                ADDR   00000058   0268
+DLY_CODE1               ADDR   0000005A   0271
+DLYMX                   ADDR   0000001C   0173
+DLYMX1                  ADDR   00000021   0181
+DLYMX2                  ADDR   0000001F   0178
+DLYMX3                  ADDR   0000001D   0175
+FLAGA                   DATA   00000008   0043
+FSR                     RESV   00000004   0199
+INI                     ADDR   00000029   0198
+INIT_COMM               ADDR   0000009D   0361
+INIT_COMM1              ADDR   000000A7   0371
+INIT_COMM2              ADDR   000000B1   0382
+INIT_COMM3              ADDR   000000B5   0387
+INT_PRG                 ADDR   00000001   0121
+JA0                     DATA   00000000   0016
+JA1                     DATA   00000001   0017
+JA2                     DATA   00000002   0018
+LOOP_CNT                DATA   00000016   0058
+LOOP_LIM                DATA   00000017   0059
+NC0                     DATA   00000000   0022
+NC1                     DATA   00000001   0023
+NC2                     DATA   00000002   0024
+NC3                     DATA   00000003   0025
+NC4                     DATA   00000004   0026
+NC5                     DATA   00000005   0027
+NC6                     DATA   00000006   0028
+NC7                     DATA   00000007   0029
+PC                      RESV   00000002   0136
+PGM_CNT                 DATA   0000001A   0062
+PH00                    DATA   00000030   0066
+PH01                    DATA   00000031   0067
+PH10                    DATA   00000035   0072
+PH11                    DATA   00000036   0073
+PH20                    DATA   0000003A   0078
+PH21                    DATA   0000003B   0079
+PH30                    DATA   00000050   0087
+PH31                    DATA   00000051   0088
+PH40                    DATA   00000055   0093
+PH41                    DATA   00000056   0094
+PH50                    DATA   0000005A   0099
+PH51                    DATA   0000005B   0100
+PH60                    DATA   00000070   0105
+PH61                    DATA   00000071   0106
+PL00                    DATA   00000032   0068
+PL01                    DATA   00000033   0069
+PL02                    DATA   00000034   0070
+PL10                    DATA   00000037   0074
+PL11                    DATA   00000038   0075
+PL12                    DATA   00000039   0076
+PL20                    DATA   0000003C   0080
+PL21                    DATA   0000003D   0081
+PL22                    DATA   0000003E   0082
+PL30                    DATA   00000052   0089
+PL31                    DATA   00000053   0090
+PL32                    DATA   00000054   0091
+PL40                    DATA   00000057   0095
+PL41                    DATA   00000058   0096
+PL42                    DATA   00000059   0097
+PL50                    DATA   0000005C   0101
+PL51                    DATA   0000005D   0102
+PL52                    DATA   0000005E   0103
+PL60                    DATA   00000072   0107
+PL61                    DATA   00000073   0108
+PL62                    DATA   00000074   0109
+PSW                     DATA   00000003   0014
+PULSE                   DATA   00000003   0019
+PULSH0                  DATA   00000012   0054
+PULSH1                  DATA   00000011   0053
+PULSL0                  DATA   00000015   0057
+PULSL1                  DATA   00000014   0056
+PULSL2                  DATA   00000013   0055
+PUSGEN                  ADDR   000000D0   0418
+PUSGEN1                 ADDR   00000103   0475
+PUSGEN1A                ADDR   00000188   0641
+PUSGEN2                 ADDR   00000156   0577
+PUSGEN2A                ADDR   0000015F   0589
+PUSGEN2B                ADDR   00000164   0595
+PUSGENH1                ADDR   00000169   0602
+PUSGENH2                ADDR   0000016C   0606
+PUSGENH3                ADDR   00000173   0615
+PUSGENH4                ADDR   00000175   0618
+PUSGENL1                ADDR   00000178   0622
+PUSGENL2                ADDR   0000018C   0647
+PUSGENL2A               ADDR   0000018E   0650
+PUSGENL2B               ADDR   00000192   0655
+PUSGENL3                ADDR   00000194   0658
+PUSGENL4                ADDR   000001A1   0673
+PUSGENL5                ADDR   000001A3   0676
+PUSRAND                 ADDR   00000120   0508
+PUSRAND2                ADDR   00000140   0545
+R0                      DATA   0000000B   0046
+R1                      DATA   0000000C   0047
+R2                      DATA   0000000D   0048
+R3                      DATA   0000000E   0049
+R4                      DATA   0000000F   0050
+R5                      DATA   0000000A   0045
+RA                      RESV   00000005   0255
+RAND0_ADR               DATA   00000076   0111
+RAND_CNT                DATA   00000018   0060
+RAND_LIM                DATA   00000019   0061
+RANDK                   DATA   0000001B   0063
+RB                      RESV   00000006   0205
+RC                      RESV   00000007   0397
+STATUS                  RESV   00000003   0434
+TESTD                   DATA   0000001C   0064
+TESTF                   DATA   00000010   0052
+W                       RESV   00000000   0428
+WAIT_COMM               ADDR   00000060   0291

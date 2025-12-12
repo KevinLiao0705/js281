@@ -1,0 +1,54 @@
+Building: d:\winpic\js308\hh.tpr
+ 
+==== NODE 1 ====
+w.asm PASSED to ROOT NODE
+ 
+==== NODE 0 ====
+Building Project....
+  Message[305] D:\WINPIC\JS308\W.ASM 73 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 83 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 96 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 111 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 124 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 127 : Using default destination of 1 (file).
+  Message[306] D:\WINPIC\JS308\W.ASM 177 : Crossing page boundary -- ensure page bits are set.
+  Message[305] D:\WINPIC\JS308\W.ASM 212 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 221 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 230 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 239 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 248 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 257 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 266 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 285 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 294 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 303 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 312 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 321 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 330 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 339 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 358 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 367 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 376 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 385 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 394 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 403 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 412 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 444 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 465 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 486 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 509 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 536 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 548 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 580 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 595 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 615 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 630 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 650 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 665 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 761 : Using default destination of 1 (file).
+  Message[305] D:\WINPIC\JS308\W.ASM 763 : Using default destination of 1 (file).
+  Warning[220] D:\WINPIC\JS308\W.ASM 773 : Address exceeds maximum range for this processor.
+  Warning[220] D:\WINPIC\JS308\W.ASM 774 : Address exceeds maximum range for this processor.
+Loading SYMBOLs
+Project Build Complete
+Saving log to: d:\winpic\js308\buildlog.tde

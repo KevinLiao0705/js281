@@ -1,0 +1,1078 @@
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00001       LIST P=16C57,R=DEC
+                    00002 ;;  DEVICE PIC16C57,HS_OSC,WDT_ON,PROTECT_ON,20MhZ
+                    00003 
+  00000000          00004 DIRT            EQU             0
+  00000001          00005 TCC                     EQU             1
+  00000002          00006 PC                      EQU             2
+  00000003          00007 PSW                     EQU             3
+  00000004          00008 FSR                     EQU             4
+                    00009 
+  00000005          00010 PORTA           EQU             5
+  00000006          00011 PORTB           EQU             6
+  00000007          00012 PORTC           EQU             7
+                    00013 
+                    00014 ;PORTA
+  00000000          00015 LED_1           EQU             0  ;0
+  00000001          00016 LED_2           EQU             1  ;1  ;NORMAL HIGH ,LOW ERROR
+  00000002          00017 LED_3           EQU             2  ;1
+  00000003          00018 LED_4           EQU             3  ;0
+                    00019 
+                    00020 ;PORTB
+  00000000          00021 SW_1            EQU             0
+  00000001          00022 SW_2            EQU             1  ;1
+  00000002          00023 SW_3            EQU             2  ;10
+  00000003          00024 SW_4            EQU             3  ;10
+                    00025 ;INP_CHK        EQU             4  ;0
+  00000005          00026 PUS                     EQU             5  ;0
+  00000006          00027 REMOT           EQU             6  ;10
+  00000007          00028 LOC                     EQU             7  ;0
+                    00029 
+                    00030 ;PORTC
+  00000000          00031 DT0                     EQU             0  ;1
+  00000001          00032 DT1                     EQU             1  ;10
+  00000002          00033 DT2                     EQU             2  ;10
+  00000003          00034 DT3                     EQU             3  ;0
+  00000004          00035 DT4                     EQU             4  ;0
+  00000005          00036 DT5                     EQU             5  ;10
+  00000006          00037 DT6                     EQU             6  ;0
+  00000007          00038 CHSEL           EQU             7  ;1
+                    00039 
+                    00040 ;PSW
+  00000000          00041 C                       EQU             0
+  00000002          00042 Z                       EQU             2
+  00000002          00043 PP                      EQU             2
+                    00044 
+                    00045 ;FLAGA
+  00000000          00046 PUSH_F          EQU             0
+  00000001          00047 KEYBO_F         EQU             1
+  00000002          00048 MODE5H_F        EQU             2
+  00000003          00049 MODE5L_F        EQU             3
+  00000004          00050 MODE6H_F        EQU             4
+  00000005          00051 MODE6L_F        EQU             5
+  00000006          00052 MODE7H_F        EQU             6
+  00000007          00053 MODE7L_F        EQU             7
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE  2
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00054 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  00000008          00055 FLAGA           EQU             08H
+  00000009          00056 DUTY            EQU             09H
+  0000000A          00057 MODE            EQU             0AH
+  0000000B          00058 NOSW_CNT        EQU             0BH
+  0000000C          00059 MODE_CNT        EQU             0CH
+  0000000D          00060 KEY_BUF         EQU             0DH
+  0000000E          00061 R0                      EQU             0EH
+  0000000F          00062 R1                      EQU             0FH
+                    00063 
+  00000010          00064 SWTIME          EQU             10H
+  00000011          00065 LED_CNT         EQU             11H
+                    00066 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+0000                00067                 ORG             0
+0000 0A32           00068                 GOTO    INIT
+                    00069 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+                    00070 
+                    00071 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+0001                00072 DUTY_TBL                                                ;;
+Message[305]: Using default destination of 1 (file).
+0001 01E2           00073         ADDWF   PC                                      ;;
+0002 0B1D           00074         GOTO    DUTY0                           ;;
+0003 0B2D           00075         GOTO    DUTY1                           ;;
+0004 0B3E           00076         GOTO    DUTY2                           ;;
+0005 0B4F           00077         GOTO    DUTY3                           ;;
+0006 0B62           00078         GOTO    DUTY4                           ;;
+                    00079 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+                    00080 
+                    00081 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+0007                00082 MODE_TBL                                                ;;根據抓到的MODE來跳轉什麼MODE
+Message[305]: Using default destination of 1 (file).
+0007 01E2           00083         ADDWF   PC                                      ;;
+0008 0A4C           00084         GOTO    MODE0                           ;;
+0009 0A4F           00085         GOTO    MODE1                           ;;
+000A 0A52           00086         GOTO    MODE2                           ;;
+000B 0A55           00087         GOTO    MODE3                           ;;
+000C 0A58           00088         GOTO    MODE4                           ;;
+000D 0A5B           00089         GOTO    MODE5                           ;;
+000E 0A9B           00090         GOTO    MODE6                           ;;
+000F 0ADB           00091         GOTO    MODE7                           ;;
+                    00092 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+                    00093 
+                    00094 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+0010                00095 CODE_TBL                                                ;;
+Message[305]: Using default destination of 1 (file).
+0010 01E2           00096         ADDWF   PC                                      ;;
+0011 0800           00097         RETLW   0                                       ;;
+0012 0801           00098         RETLW   1                                       ;;
+0013 0802           00099         RETLW   2                                       ;;
+0014 0803           00100         RETLW   3                                       ;;
+0015 0804           00101         RETLW   4                                       ;;
+                    00102 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+                    00103 
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE  3
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00104 ;;(W+1)US IN(20MHZ)
+                    00105 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+0016                00106 DLYUX                                                   ;;
+0016 002E           00107         MOVWF   R0                                      ;;
+0017                00108 DLYUX1                                                  ;;
+0017 0004           00109         CLRWDT                                          ;;
+0018 0000           00110         NOP                                                     ;;
+Message[305]: Using default destination of 1 (file).
+0019 02EE           00111         DECFSZ  R0                                      ;;
+001A 0A17           00112         GOTO    DLYUX1                          ;;
+001B 0000           00113         NOP                                                     ;;
+001C 0800           00114         RETLW   0                                       ;;
+                    00115 ;;(100X+1)uS                                    ;;
+001D                00116 DLY100X                                                 ;;
+001D 002F           00117         MOVWF   R1                                      ;;
+001E                00118 DLY100X0                                                ;;
+001E 0C63           00119         MOVLW   99                                      ;;
+001F 002E           00120         MOVWF   R0                                      ;;
+0020                00121 DLY100X1                                                ;;
+0020 0004           00122         CLRWDT                                          ;;
+0021 0000           00123         NOP                                                     ;;
+Message[305]: Using default destination of 1 (file).
+0022 02EE           00124         DECFSZ  R0                                      ;;
+0023 0A20           00125         GOTO    DLY100X1                        ;;
+0024 0000           00126         NOP                                                     ;;
+Message[305]: Using default destination of 1 (file).
+0025 02EF           00127         DECFSZ  R1                                      ;;
+0026 0A1E           00128         GOTO    DLY100X0                        ;;
+0027 0000           00129         NOP                                                     ;;
+0028 0800           00130         RETLW   0                                       ;;
+                    00131 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+                    00132 
+                    00133 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+0029                00134 CODEOUT                                                 ;;
+0029 0209           00135         MOVF    DUTY,W                          ;;
+002A 0910           00136         CALL    CODE_TBL                        ;;
+002B 0000           00137         NOP                                                     ;;
+002C 0027           00138         MOVWF   PORTC                           ;;
+002D 0C08           00139         MOVLW   8                                       ;;
+002E 0916           00140         CALL    DLYUX                           ;;
+002F 0000           00141         NOP                                                     ;;
+0030 0000           00142         NOP                                                     ;;
+0031 0800           00143         RETLW   0                                       ;;
+                    00144 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+                    00145 
+                    00146 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+0032                00147 INIT                            ;;
+0032 0004           00148         CLRWDT                                          ;;清除看門狗
+0033 0C00           00149         MOVLW   00000000B                       ;;
+0034 0025           00150         MOVWF   PORTA                           ;;設PORTA的值
+0035 0C00           00151         MOVLW   00000000B                       ;;
+0036 0005           00152         TRIS    PORTA                           ;;設PORTA的IN  OUT
+0037 0C1F           00153         MOVLW   00011111B                       ;;
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE  4
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0038 0026           00154         MOVWF   PORTB                           ;;
+0039 0C1F           00155         MOVLW   00011111B                       ;;
+003A 0006           00156         TRIS    PORTB                           ;;
+003B 0C80           00157         MOVLW   10000000B                       ;;
+003C 0027           00158         MOVWF   PORTC                           ;;
+003D 0007           00159         TRIS    PORTC                           ;;
+003E 0064           00160         CLRF    FSR                                     ;;
+                    00161         ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+003F 0C0F           00162         MOVLW   00001111B                       ;;
+0040 0002           00163         OPTION                                          ;;設定OPTION暫存器  1:128  使用WDT
+0041 0CFA           00164         MOVLW   250                                     ;;DELAY參數
+0042 091D           00165         CALL    DLY100X                         ;;
+0043                00166 INIT_RAM                                                ;;
+0043 0068           00167         CLRF    FLAGA                           ;;
+0044 006A           00168         CLRF    MODE                            ;;
+                    00169 ;       CLRF    COUNT                           ;;
+0045 006A           00170         CLRF    MODE                            ;;
+                    00171 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+                    00172 
+                    00173 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+0046                00174 MAIN                                                    ;;
+0046 05A3           00175         BSF             PSW,5                           ;;設為PAGE1(200H~3FFH)
+0047 04C3           00176         BCF             PSW,6                           ;;
+Message[306]: Crossing page boundary -- ensure page bits are set.
+0048 0909           00177         CALL    CHKSW                           ;;
+0049 04A3           00178         BCF             PSW,5                           ;;=1就回到PAGE0
+004A 020A           00179         MOVF    MODE,W                          ;;
+004B 0A07           00180         GOTO    MODE_TBL                        ;;根據抓到的MODE來跳轉什麼MODE
+                    00181         ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+004C                00182 MODE0                                                   ;;一般都執行MODE0
+004C 0C00           00183         MOVLW   0                                       ;;
+004D 0029           00184         MOVWF   DUTY                            ;;
+004E 0A01           00185         GOTO    DUTY_TBL                        ;;
+                    00186         ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+004F                00187 MODE1                                                   ;;
+004F 0C01           00188         MOVLW   1                                       ;;
+0050 0029           00189         MOVWF   DUTY                            ;;
+0051 0A01           00190         GOTO    DUTY_TBL                        ;;
+                    00191         ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+0052                00192 MODE2                                                   ;;
+0052 0C02           00193         MOVLW   2                                       ;;
+0053 0029           00194         MOVWF   DUTY                            ;;
+0054 0A01           00195         GOTO    DUTY_TBL                        ;;
+                    00196         ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+0055                00197 MODE3                                                   ;;
+0055 0C03           00198         MOVLW   3                                       ;;
+0056 0029           00199         MOVWF   DUTY                            ;;
+0057 0A01           00200         GOTO    DUTY_TBL                        ;;
+                    00201         ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+0058                00202 MODE4                                                   ;;
+0058 0C04           00203         MOVLW   4                                       ;;
+0059 0029           00204         MOVWF   DUTY                            ;;
+005A 0A01           00205         GOTO    DUTY_TBL                        ;;
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE  5
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00206         ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+005B                00207 MODE5                                                   ;;
+005B 0C0F           00208         MOVLW   15                                      ;;
+005C 008C           00209         SUBWF   MODE_CNT,W                      ;;
+005D 0603           00210         BTFSC   PSW,C                           ;;
+005E 0A63           00211         GOTO    MODE5_0                         ;;
+Message[305]: Using default destination of 1 (file).
+005F 02AC           00212         INCF    MODE_CNT                        ;;
+0060 0C01           00213         MOVLW   1                                       ;;
+0061 0029           00214         MOVWF   DUTY                            ;;
+0062 0A01           00215         GOTO    DUTY_TBL                        ;;
+0063                00216 MODE5_0                                                 ;;
+0063 0C10           00217         MOVLW   16                                      ;;
+0064 008C           00218         SUBWF   MODE_CNT,W                      ;;
+0065 0603           00219         BTFSC   PSW,C                           ;;
+0066 0A6B           00220         GOTO    MODE5_1                         ;;
+Message[305]: Using default destination of 1 (file).
+0067 02AC           00221         INCF    MODE_CNT                        ;;
+0068 0C02           00222         MOVLW   2                                       ;;
+0069 0029           00223         MOVWF   DUTY                            ;;
+006A 0A01           00224         GOTO    DUTY_TBL                        ;;
+006B                00225 MODE5_1                                                 ;;
+006B 0C1A           00226         MOVLW   26                                      ;;
+006C 008C           00227         SUBWF   MODE_CNT,W                      ;;
+006D 0603           00228         BTFSC   PSW,C                           ;;
+006E 0A73           00229         GOTO    MODE5_2                         ;;
+Message[305]: Using default destination of 1 (file).
+006F 02AC           00230         INCF    MODE_CNT                        ;;
+0070 0C01           00231         MOVLW   1                                       ;;
+0071 0029           00232         MOVWF   DUTY                            ;;
+0072 0A01           00233         GOTO    DUTY_TBL                        ;;
+0073                00234 MODE5_2                                                 ;;
+0073 0C1B           00235         MOVLW   27                                      ;;
+0074 008C           00236         SUBWF   MODE_CNT,W                      ;;
+0075 0603           00237         BTFSC   PSW,C                           ;;
+0076 0A7B           00238         GOTO    MODE5_3                         ;;
+Message[305]: Using default destination of 1 (file).
+0077 02AC           00239         INCF    MODE_CNT                        ;;
+0078 0C04           00240         MOVLW   4                                       ;;
+0079 0029           00241         MOVWF   DUTY                            ;;
+007A 0A01           00242         GOTO    DUTY_TBL                        ;;
+007B                00243 MODE5_3                                                 ;;
+007B 0C28           00244         MOVLW   40                                      ;;
+007C 008C           00245         SUBWF   MODE_CNT,W                      ;;
+007D 0603           00246         BTFSC   PSW,C                           ;;
+007E 0A83           00247         GOTO    MODE5_4                         ;;
+Message[305]: Using default destination of 1 (file).
+007F 02AC           00248         INCF    MODE_CNT                        ;;
+0080 0C01           00249         MOVLW   1                                       ;;
+0081 0029           00250         MOVWF   DUTY                            ;;
+0082 0A01           00251         GOTO    DUTY_TBL                        ;;
+0083                00252 MODE5_4                                                 ;;
+0083 0C29           00253         MOVLW   41                                      ;;
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE  6
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0084 008C           00254         SUBWF   MODE_CNT,W                      ;;
+0085 0603           00255         BTFSC   PSW,C                           ;;
+0086 0A8B           00256         GOTO    MODE5_5                         ;;
+Message[305]: Using default destination of 1 (file).
+0087 02AC           00257         INCF    MODE_CNT                        ;;
+0088 0C03           00258         MOVLW   3                                       ;;
+0089 0029           00259         MOVWF   DUTY                            ;;
+008A 0A01           00260         GOTO    DUTY_TBL                        ;;
+008B                00261 MODE5_5                                                 ;;
+008B 0C53           00262         MOVLW   83                                      ;;
+008C 008C           00263         SUBWF   MODE_CNT,W                      ;;
+008D 0603           00264         BTFSC   PSW,C                           ;;
+008E 0A93           00265         GOTO    MODE5_6                         ;;
+Message[305]: Using default destination of 1 (file).
+008F 02AC           00266         INCF    MODE_CNT                        ;;
+0090 0C01           00267         MOVLW   1                                       ;;
+0091 0029           00268         MOVWF   DUTY                            ;;
+0092 0A01           00269         GOTO    DUTY_TBL                        ;;
+0093                00270 MODE5_6                                                 ;;
+0093 0C54           00271         MOVLW   84                                      ;;
+0094 008C           00272         SUBWF   MODE_CNT,W                      ;;
+0095 0603           00273         BTFSC   PSW,C                           ;;
+0096 0B1B           00274         GOTO    MODE_RET                        ;;
+0097 006C           00275         CLRF    MODE_CNT                        ;;
+0098 0C02           00276         MOVLW   2                                       ;;
+0099 0029           00277         MOVWF   DUTY                            ;;
+009A 0A01           00278         GOTO    DUTY_TBL                        ;;
+                    00279         ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+009B                00280 MODE6                                                   ;;
+009B 0C0F           00281         MOVLW   15                                      ;;
+009C 008C           00282         SUBWF   MODE_CNT,W                      ;;
+009D 0603           00283         BTFSC   PSW,C                           ;;
+009E 0AA3           00284         GOTO    MODE6_0                         ;;
+Message[305]: Using default destination of 1 (file).
+009F 02AC           00285         INCF    MODE_CNT                        ;;
+00A0 0C01           00286         MOVLW   1                                       ;;
+00A1 0029           00287         MOVWF   DUTY                            ;;
+00A2 0A01           00288         GOTO    DUTY_TBL                        ;;
+00A3                00289 MODE6_0                                                 ;;
+00A3 0C11           00290         MOVLW   17                                      ;;
+00A4 008C           00291         SUBWF   MODE_CNT,W                      ;;
+00A5 0603           00292         BTFSC   PSW,C                           ;;
+00A6 0AAB           00293         GOTO    MODE6_1                         ;;
+Message[305]: Using default destination of 1 (file).
+00A7 02AC           00294         INCF    MODE_CNT                        ;;
+00A8 0C02           00295         MOVLW   2                                       ;;
+00A9 0029           00296         MOVWF   DUTY                            ;;
+00AA 0A01           00297         GOTO    DUTY_TBL                        ;;
+00AB                00298 MODE6_1                                                 ;;
+00AB 0C1E           00299         MOVLW   30                                      ;;
+00AC 008C           00300         SUBWF   MODE_CNT,W                      ;;
+00AD 0603           00301         BTFSC   PSW,C                           ;;
+00AE 0AB3           00302         GOTO    MODE6_2                         ;;
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE  7
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+Message[305]: Using default destination of 1 (file).
+00AF 02AC           00303         INCF    MODE_CNT                        ;;
+00B0 0C01           00304         MOVLW   1                                       ;;
+00B1 0029           00305         MOVWF   DUTY                            ;;
+00B2 0A01           00306         GOTO    DUTY_TBL                        ;;
+00B3                00307 MODE6_2                                                 ;;
+00B3 0C22           00308         MOVLW   34                                      ;;
+00B4 008C           00309         SUBWF   MODE_CNT,W                      ;;
+00B5 0603           00310         BTFSC   PSW,C                           ;;
+00B6 0ABB           00311         GOTO    MODE6_3                         ;;
+Message[305]: Using default destination of 1 (file).
+00B7 02AC           00312         INCF    MODE_CNT                        ;;
+00B8 0C04           00313         MOVLW   4                                       ;;
+00B9 0029           00314         MOVWF   DUTY                            ;;
+00BA 0A01           00315         GOTO    DUTY_TBL                        ;;
+00BB                00316 MODE6_3                                                 ;;
+00BB 0C2D           00317         MOVLW   45                                      ;;
+00BC 008C           00318         SUBWF   MODE_CNT,W                      ;;
+00BD 0603           00319         BTFSC   PSW,C                           ;;
+00BE 0AC3           00320         GOTO    MODE6_4                         ;;
+Message[305]: Using default destination of 1 (file).
+00BF 02AC           00321         INCF    MODE_CNT                        ;;
+00C0 0C01           00322         MOVLW   1                                       ;;
+00C1 0029           00323         MOVWF   DUTY                            ;;
+00C2 0A01           00324         GOTO    DUTY_TBL                        ;;
+00C3                00325 MODE6_4                                                 ;;
+00C3 0C31           00326         MOVLW   49                                      ;;
+00C4 008C           00327         SUBWF   MODE_CNT,W                      ;;
+00C5 0603           00328         BTFSC   PSW,C                           ;;
+00C6 0ACB           00329         GOTO    MODE6_5                         ;;
+Message[305]: Using default destination of 1 (file).
+00C7 02AC           00330         INCF    MODE_CNT                        ;;
+00C8 0C03           00331         MOVLW   3                                       ;;
+00C9 0029           00332         MOVWF   DUTY                            ;;
+00CA 0A01           00333         GOTO    DUTY_TBL                        ;;
+00CB                00334 MODE6_5                                                 ;;
+00CB 0C42           00335         MOVLW   66                                      ;;
+00CC 008C           00336         SUBWF   MODE_CNT,W                      ;;
+00CD 0603           00337         BTFSC   PSW,C                           ;;
+00CE 0AD3           00338         GOTO    MODE6_6                         ;;
+Message[305]: Using default destination of 1 (file).
+00CF 02AC           00339         INCF    MODE_CNT                        ;;
+00D0 0C01           00340         MOVLW   1                                       ;;
+00D1 0029           00341         MOVWF   DUTY                            ;;
+00D2 0A01           00342         GOTO    DUTY_TBL                        ;;
+00D3                00343 MODE6_6                                                 ;;
+00D3 0C44           00344         MOVLW   68                                      ;;
+00D4 008C           00345         SUBWF   MODE_CNT,W                      ;;
+00D5 0603           00346         BTFSC   PSW,C                           ;;
+00D6 0B1B           00347         GOTO    MODE_RET                        ;;
+00D7 006C           00348         CLRF    MODE_CNT                        ;;
+00D8 0C02           00349         MOVLW   2                                       ;;
+00D9 0029           00350         MOVWF   DUTY                            ;;
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE  8
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+00DA 0A01           00351         GOTO    DUTY_TBL                        ;;
+                    00352         ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+00DB                00353 MODE7                                                   ;;
+00DB 0C02           00354         MOVLW   2                                       ;;
+00DC 008C           00355         SUBWF   MODE_CNT,W                      ;;
+00DD 0603           00356         BTFSC   PSW,C                           ;;
+00DE 0AE3           00357         GOTO    MODE7_0                         ;;
+Message[305]: Using default destination of 1 (file).
+00DF 02AC           00358         INCF    MODE_CNT                        ;;
+00E0 0C01           00359         MOVLW   1                                       ;;
+00E1 0029           00360         MOVWF   DUTY                            ;;
+00E2 0A01           00361         GOTO    DUTY_TBL                        ;;
+00E3                00362 MODE7_0                                                 ;;
+00E3 0C0A           00363         MOVLW   10                                      ;;
+00E4 008C           00364         SUBWF   MODE_CNT,W                      ;;
+00E5 0603           00365         BTFSC   PSW,C                           ;;
+00E6 0AEB           00366         GOTO    MODE7_1                         ;;
+Message[305]: Using default destination of 1 (file).
+00E7 02AC           00367         INCF    MODE_CNT                        ;;
+00E8 0C02           00368         MOVLW   2                                       ;;
+00E9 0029           00369         MOVWF   DUTY                            ;;
+00EA 0A01           00370         GOTO    DUTY_TBL                        ;;
+00EB                00371 MODE7_1                                                 ;;
+00EB 0C0D           00372         MOVLW   13                                      ;;
+00EC 008C           00373         SUBWF   MODE_CNT,W                      ;;
+00ED 0603           00374         BTFSC   PSW,C                           ;;
+00EE 0AF3           00375         GOTO    MODE7_2                         ;;
+Message[305]: Using default destination of 1 (file).
+00EF 02AC           00376         INCF    MODE_CNT                        ;;
+00F0 0C01           00377         MOVLW   1                                       ;;
+00F1 0029           00378         MOVWF   DUTY                            ;;
+00F2 0A01           00379         GOTO    DUTY_TBL                        ;;
+00F3                00380 MODE7_2                                                 ;;
+00F3 0C19           00381         MOVLW   25                                      ;;
+00F4 008C           00382         SUBWF   MODE_CNT,W                      ;;
+00F5 0603           00383         BTFSC   PSW,C                           ;;
+00F6 0AFB           00384         GOTO    MODE7_3                         ;;
+Message[305]: Using default destination of 1 (file).
+00F7 02AC           00385         INCF    MODE_CNT                        ;;
+00F8 0C04           00386         MOVLW   4                                       ;;
+00F9 0029           00387         MOVWF   DUTY                            ;;
+00FA 0A01           00388         GOTO    DUTY_TBL                        ;;
+00FB                00389 MODE7_3                                                 ;;
+00FB 0C1E           00390         MOVLW   30                                      ;;
+00FC 008C           00391         SUBWF   MODE_CNT,W                      ;;
+00FD 0603           00392         BTFSC   PSW,C                           ;;
+00FE 0B03           00393         GOTO    MODE7_4                         ;;
+Message[305]: Using default destination of 1 (file).
+00FF 02AC           00394         INCF    MODE_CNT                        ;;
+0100 0C01           00395         MOVLW   1                                       ;;
+0101 0029           00396         MOVWF   DUTY                            ;;
+0102 0A01           00397         GOTO    DUTY_TBL                        ;;
+0103                00398 MODE7_4                                                 ;;
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE  9
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0103 0C28           00399         MOVLW   40                                      ;;
+0104 008C           00400         SUBWF   MODE_CNT,W                      ;;
+0105 0603           00401         BTFSC   PSW,C                           ;;
+0106 0B0B           00402         GOTO    MODE7_5                         ;;
+Message[305]: Using default destination of 1 (file).
+0107 02AC           00403         INCF    MODE_CNT                        ;;
+0108 0C03           00404         MOVLW   3                                       ;;
+0109 0029           00405         MOVWF   DUTY                            ;;
+010A 0A01           00406         GOTO    DUTY_TBL                        ;;
+010B                00407 MODE7_5                                                 ;;
+010B 0C30           00408         MOVLW   48                                      ;;
+010C 008C           00409         SUBWF   MODE_CNT,W                      ;;
+010D 0603           00410         BTFSC   PSW,C                           ;;
+010E 0B13           00411         GOTO    MODE7_6                         ;;
+Message[305]: Using default destination of 1 (file).
+010F 02AC           00412         INCF    MODE_CNT                        ;;
+0110 0C01           00413         MOVLW   1                                       ;;
+0111 0029           00414         MOVWF   DUTY                            ;;
+0112 0A01           00415         GOTO    DUTY_TBL                        ;;
+0113                00416 MODE7_6                                                 ;;
+0113 0C34           00417         MOVLW   52                                      ;;
+0114 008C           00418         SUBWF   MODE_CNT,W                      ;;
+0115 0603           00419         BTFSC   PSW,C                           ;;
+0116 0B1B           00420         GOTO    MODE_RET                        ;;
+0117 006C           00421         CLRF    MODE_CNT                        ;;
+0118 0C02           00422         MOVLW   2                                       ;;
+0119 0029           00423         MOVWF   DUTY                            ;;
+011A 0A01           00424         GOTO    DUTY_TBL                        ;;
+                    00425 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+011B                00426 MODE_RET                                                ;;
+011B 006C           00427         CLRF    MODE_CNT                        ;;
+011C 0A46           00428         GOTO    MAIN                            ;;
+                    00429 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+                    00430 
+                    00431 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+011D                00432 DUTY0                                                   ;;
+011D 0929           00433         CALL    CODEOUT                         ;;
+011E 04A6           00434         BCF             PORTB,PUS                       ;;
+011F 0000           00435         NOP                                                     ;;
+0120 0C03           00436         MOVLW   3                                       ;;
+0121 0916           00437         CALL    DLYUX                           ;;
+0122 04A6           00438         BCF             PORTB,PUS                       ;;
+0123 0C04           00439         MOVLW   4                                       ;;
+0124 091D           00440         CALL    DLY100X                         ;;
+0125 0C27           00441         MOVLW   39                                      ;;
+0126 0916           00442         CALL    DLYUX                           ;;
+0127 0C09           00443         MOVLW   9                                       ;;
+Message[305]: Using default destination of 1 (file).
+0128 01F0           00444         ADDWF   SWTIME                          ;;
+0129 0603           00445         BTFSC   PSW,C                           ;;
+012A 0528           00446         BSF             FLAGA,KEYBO_F           ;;
+012B 0000           00447         NOP                                                     ;;
+012C 0A46           00448         GOTO    MAIN                            ;;
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE 10
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00449 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+                    00450 
+                    00451 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+012D                00452 DUTY1                                                   ;;H 4.6uS L 455.4uS A 460uS
+012D 0929           00453         CALL    CODEOUT                         ;;12
+012E 05A6           00454         BSF             PORTB,PUS                       ;;
+012F 0000           00455         NOP                                                     ;;
+0130 0C03           00456         MOVLW   3                                       ;;
+0131 0916           00457         CALL    DLYUX                           ;;
+0132 04A6           00458         BCF             PORTB,PUS                       ;;
+0133 0C04           00459         MOVLW   4                                       ;;
+0134 091D           00460         CALL    DLY100X                         ;;
+0135 0C1E           00461         MOVLW   30                                      ;;
+0136 0916           00462         CALL    DLYUX                           ;;
+0137 0000           00463         NOP                                                     ;;
+0138 0C0A           00464         MOVLW   10                                      ;;
+Message[305]: Using default destination of 1 (file).
+0139 01F0           00465         ADDWF   SWTIME                          ;;
+013A 0603           00466         BTFSC   PSW,C                           ;;
+013B 0528           00467         BSF             FLAGA,KEYBO_F           ;;
+013C 0000           00468         NOP                                                     ;;
+013D 0A46           00469         GOTO    MAIN                            ;;
+                    00470 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+                    00471 
+                    00472 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+013E                00473 DUTY2                                                   ;;H 14.8 L 725.2  A 740
+013E 0929           00474         CALL    CODEOUT                         ;;
+013F 05A6           00475         BSF             PORTB,PUS                       ;;
+0140 0C0D           00476         MOVLW   13                                      ;;
+0141 0916           00477         CALL    DLYUX                           ;;
+0142 0000           00478         NOP                                                     ;;
+0143 0000           00479         NOP                                                     ;;
+0144 04A6           00480         BCF             PORTB,PUS                       ;;
+0145 0C06           00481         MOVLW   6                                       ;;
+0146 091D           00482         CALL    DLY100X                         ;;
+0147 0C64           00483         MOVLW   100                                     ;;
+0148 0916           00484         CALL    DLYUX                           ;;
+0149 0C10           00485         MOVLW   16                                      ;;
+Message[305]: Using default destination of 1 (file).
+014A 01F0           00486         ADDWF   SWTIME                          ;;
+014B 0603           00487         BTFSC   PSW,C                           ;;
+014C 0528           00488         BSF             FLAGA,KEYBO_F           ;;
+014D 0000           00489         NOP                                                     ;;
+014E 0A46           00490         GOTO    MAIN                            ;;
+                    00491 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+                    00492 
+                    00493 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+014F                00494 DUTY3                                                   ;;H 27.6 L 892.4  A920
+014F 0929           00495         CALL    CODEOUT ;12                     ;;
+0150 05A6           00496         BSF             PORTB,PUS                       ;;
+0151 0C1A           00497         MOVLW   26                                      ;;
+0152 0916           00498         CALL    DLYUX                           ;;
+0153 0000           00499         NOP                                                     ;;
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE 11
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0154 04A6           00500         BCF             PORTB,PUS                       ;;
+0155 0C08           00501         MOVLW   8                                       ;;
+0156 091D           00502         CALL    DLY100X                         ;;
+0157 0C43           00503         MOVLW   67                                      ;;
+0158 0916           00504         CALL    DLYUX                           ;;
+0159 0000           00505         NOP                                                     ;;
+015A 0000           00506         NOP                                                     ;;
+015B 0000           00507         NOP                                                     ;;
+015C 0C12           00508         MOVLW   18                                      ;;
+Message[305]: Using default destination of 1 (file).
+015D 01F0           00509         ADDWF   SWTIME                          ;;
+015E 0603           00510         BTFSC   PSW,C                           ;;
+015F 0528           00511         BSF             FLAGA,KEYBO_F           ;;
+0160 0000           00512         NOP                                                     ;;
+0161 0A46           00513         GOTO    MAIN                            ;;
+                    00514 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+                    00515 
+                    00516 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+0162                00517 DUTY4                                                   ;;H 258 L 6192     A6450
+0162 0929           00518         CALL    CODEOUT                         ;;
+0163 05A6           00519         BSF             PORTB,PUS                       ;;
+0164 0C37           00520         MOVLW   55                                      ;;
+0165 0916           00521         CALL    DLYUX                           ;;
+0166 0CC8           00522         MOVLW   200                                     ;;
+0167 0916           00523         CALL    DLYUX                           ;;
+0168 0000           00524         NOP                                                     ;;
+0169 0000           00525         NOP                                                     ;;
+016A 04A6           00526         BCF             PORTB,PUS                       ;;
+016B 0C3D           00527         MOVLW   61                                      ;;
+016C 091D           00528         CALL    DLY100X                         ;;
+016D 0C47           00529         MOVLW   71                                      ;;
+016E 0916           00530         CALL    DLYUX                           ;;
+016F 0000           00531         NOP                                                     ;;
+0170 0000           00532         NOP                                                     ;;
+0171 0000           00533         NOP                                                     ;;
+0172 0000           00534         NOP                                                     ;;
+0173 0C82           00535         MOVLW   130                                     ;;
+Message[305]: Using default destination of 1 (file).
+0174 01F0           00536         ADDWF   SWTIME                          ;;
+0175 0603           00537         BTFSC   PSW,C                           ;;
+0176 0528           00538         BSF             FLAGA,KEYBO_F           ;;
+0177 0000           00539         NOP                                                     ;;
+0178 0A46           00540         GOTO    MAIN                            ;;
+                    00541 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+                    00542 
+0200                00543         ORG             200H
+                    00544 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+                    00545 
+                    00546 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+0200                00547 MODE_LED                                                ;;決定哪個LED的燈亮
+Message[305]: Using default destination of 1 (file).
+0200 01E2           00548         ADDWF   PC                                      ;;
+0201 0800           00549         RETLW   0                                       ;;0
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE 12
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0202 0801           00550         RETLW   1                                       ;;1
+0203 0802           00551         RETLW   2                                       ;;2
+0204 0804           00552         RETLW   4                                       ;;3
+0205 0808           00553         RETLW   8                                       ;;4
+0206 0803           00554         RETLW   3                                       ;;5
+0207 0806           00555         RETLW   6                                       ;;6
+0208 080C           00556         RETLW   12                                      ;;7
+                    00557 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+                    00558 
+                    00559 ;;20 STEP
+                    00560 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+0209                00561 CHKSW                                                   ;;
+0209 0628           00562         BTFSC   FLAGA,KEYBO_F           ;;如果KEYBO_F=1  跳到CHKSW0
+020A 0A7D           00563         GOTO    CHKSW0                          ;;
+020B 0C05           00564         MOVLW   5                                       ;;
+020C 008A           00565         SUBWF   MODE,W                          ;;
+020D 0603           00566         BTFSC   PSW,C                           ;;
+020E 0A13           00567         GOTO    CHKSW_MODE5                     ;;
+020F 020A           00568         MOVF    MODE,W                          ;;=0  取MODE值到W
+0210 0900           00569         CALL    MODE_LED                        ;;依照MODE抓值到PORTA點燈
+0211 0025           00570         MOVWF   PORTA                           ;;
+0212 0A74           00571         GOTO    CHKSW_MODE_RET          ;;
+0213                00572 CHKSW_MODE5                                             ;;
+0213 0C05           00573         MOVLW   5                                       ;;
+0214 018A           00574         XORWF   MODE,W                          ;;
+0215 0743           00575         BTFSS   PSW,Z                           ;;
+0216 0A33           00576         GOTO    CHKSW_MODE6                     ;;
+0217                00577 CHKSW_MODE5_H                                   ;;
+0217 0748           00578         BTFSS   FLAGA,MODE5H_F          ;;
+0218 0A25           00579         GOTO    CHKSW_MODE5_L           ;;
+Message[305]: Using default destination of 1 (file).
+0219 02B1           00580         INCF    LED_CNT                         ;;
+021A 0CFF           00581         MOVLW   255                                     ;;
+021B 0191           00582         XORWF   LED_CNT,W                       ;;
+021C 0743           00583         BTFSS   PSW,Z                           ;;
+021D 0A74           00584         GOTO    CHKSW_MODE_RET          ;;
+021E 0071           00585         CLRF    LED_CNT                         ;;
+021F 0448           00586         BCF             FLAGA,MODE5H_F          ;;
+0220 0568           00587         BSF             FLAGA,MODE5L_F          ;;
+0221 0C01           00588         MOVLW   1                                       ;;
+0222 0900           00589         CALL    MODE_LED                        ;;
+0223 0025           00590         MOVWF   PORTA                           ;;
+0224 0A74           00591         GOTO    CHKSW_MODE_RET          ;;
+0225                00592 CHKSW_MODE5_L                                   ;;
+0225 0768           00593         BTFSS   FLAGA,MODE5L_F          ;;
+0226 0A17           00594         GOTO    CHKSW_MODE5_H           ;;
+Message[305]: Using default destination of 1 (file).
+0227 02B1           00595         INCF    LED_CNT                         ;;
+0228 0CFF           00596         MOVLW   255                                     ;;
+0229 0191           00597         XORWF   LED_CNT,W                       ;;
+022A 0743           00598         BTFSS   PSW,Z                           ;;
+022B 0A74           00599         GOTO    CHKSW_MODE_RET          ;;
+022C 0071           00600         CLRF    LED_CNT                         ;;
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE 13
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+022D 0548           00601         BSF             FLAGA,MODE5H_F          ;;
+022E 0468           00602         BCF             FLAGA,MODE5L_F          ;;
+022F 0C02           00603         MOVLW   2                                       ;;
+0230 0900           00604         CALL    MODE_LED                        ;;
+0231 0025           00605         MOVWF   PORTA                           ;;
+0232 0A74           00606         GOTO    CHKSW_MODE_RET          ;;
+0233                00607 CHKSW_MODE6                                             ;;
+0233 0C06           00608         MOVLW   6                                       ;;
+0234 018A           00609         XORWF   MODE,W                          ;;
+0235 0743           00610         BTFSS   PSW,Z                           ;;
+0236 0A53           00611         GOTO    CHKSW_MODE7                     ;;
+0237                00612 CHKSW_MODE6_H                                   ;;
+0237 0788           00613         BTFSS   FLAGA,MODE6H_F          ;;
+0238 0A45           00614         GOTO    CHKSW_MODE6_L           ;;
+Message[305]: Using default destination of 1 (file).
+0239 02B1           00615         INCF    LED_CNT                         ;;
+023A 0C96           00616         MOVLW   150                                     ;;
+023B 0191           00617         XORWF   LED_CNT,W                       ;;
+023C 0743           00618         BTFSS   PSW,Z                           ;;
+023D 0A74           00619         GOTO    CHKSW_MODE_RET          ;;
+023E 0071           00620         CLRF    LED_CNT                         ;;
+023F 0488           00621         BCF             FLAGA,MODE6H_F          ;;
+0240 05A8           00622         BSF             FLAGA,MODE6L_F          ;;
+0241 0C02           00623         MOVLW   2                                       ;;
+0242 0900           00624         CALL    MODE_LED                        ;;
+0243 0025           00625         MOVWF   PORTA                           ;;
+0244 0A74           00626         GOTO    CHKSW_MODE_RET          ;;
+0245                00627 CHKSW_MODE6_L                                   ;;
+0245 07A8           00628         BTFSS   FLAGA,MODE6L_F          ;;
+0246 0A37           00629         GOTO    CHKSW_MODE6_H           ;;
+Message[305]: Using default destination of 1 (file).
+0247 02B1           00630         INCF    LED_CNT                         ;;
+0248 0C96           00631         MOVLW   150                                     ;;
+0249 0191           00632         XORWF   LED_CNT,W                       ;;
+024A 0743           00633         BTFSS   PSW,Z                           ;;
+024B 0A74           00634         GOTO    CHKSW_MODE_RET          ;;
+024C 0071           00635         CLRF    LED_CNT                         ;;
+024D 0588           00636         BSF             FLAGA,MODE6H_F          ;;
+024E 04A8           00637         BCF             FLAGA,MODE6L_F          ;;
+024F 0C03           00638         MOVLW   3                                       ;;
+0250 0900           00639         CALL    MODE_LED                        ;;
+0251 0025           00640         MOVWF   PORTA                           ;;
+0252 0A74           00641         GOTO    CHKSW_MODE_RET          ;;
+0253                00642 CHKSW_MODE7                                             ;;
+0253 0C07           00643         MOVLW   7                                       ;;
+0254 018A           00644         XORWF   MODE,W                          ;;
+0255 0743           00645         BTFSS   PSW,Z                           ;;
+0256 0A73           00646         GOTO    CHKSW_MODE_RETX         ;;
+0257                00647 CHKSW_MODE7_H                                   ;;
+0257 07C8           00648         BTFSS   FLAGA,MODE7H_F          ;;
+0258 0A65           00649         GOTO    CHKSW_MODE7_L           ;;
+Message[305]: Using default destination of 1 (file).
+0259 02B1           00650         INCF    LED_CNT                         ;;
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE 14
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+025A 0C32           00651         MOVLW   50                                      ;;
+025B 0191           00652         XORWF   LED_CNT,W                       ;;
+025C 0743           00653         BTFSS   PSW,Z                           ;;
+025D 0A74           00654         GOTO    CHKSW_MODE_RET          ;;
+025E 0071           00655         CLRF    LED_CNT                         ;;
+025F 04C8           00656         BCF             FLAGA,MODE7H_F          ;;
+0260 05E8           00657         BSF             FLAGA,MODE7L_F          ;;
+0261 0C03           00658         MOVLW   3                                       ;;
+0262 0900           00659         CALL    MODE_LED                        ;;
+0263 0025           00660         MOVWF   PORTA                           ;;
+0264 0A74           00661         GOTO    CHKSW_MODE_RET          ;;
+0265                00662 CHKSW_MODE7_L                                   ;;
+0265 07E8           00663         BTFSS   FLAGA,MODE7L_F          ;;
+0266 0A57           00664         GOTO    CHKSW_MODE7_H           ;;
+Message[305]: Using default destination of 1 (file).
+0267 02B1           00665         INCF    LED_CNT                         ;;
+0268 0C32           00666         MOVLW   50                                      ;;
+0269 0191           00667         XORWF   LED_CNT,W                       ;;
+026A 0743           00668         BTFSS   PSW,Z                           ;;
+026B 0A74           00669         GOTO    CHKSW_MODE_RET          ;;
+026C 0071           00670         CLRF    LED_CNT                         ;;
+026D 05C8           00671         BSF             FLAGA,MODE7H_F          ;;
+026E 04E8           00672         BCF             FLAGA,MODE7L_F          ;;
+026F 0C04           00673         MOVLW   4                                       ;;
+0270 0900           00674         CALL    MODE_LED                        ;;
+0271 0025           00675         MOVWF   PORTA                           ;;
+0272 0A74           00676         GOTO    CHKSW_MODE_RET          ;;
+0273                00677 CHKSW_MODE_RETX                                 ;;
+0273 006A           00678         CLRF    MODE                            ;;
+0274                00679 CHKSW_MODE_RET                                  ;;
+0274 07E7           00680         BTFSS   PORTC,CHSEL                     ;;檢查CHSEL來點REMOT跟LOC的燈
+0275 04C6           00681         BCF             PORTB,REMOT                     ;;
+0276 06E7           00682         BTFSC   PORTC,CHSEL                     ;;
+0277 05C6           00683         BSF             PORTB,REMOT                     ;;
+0278 07E7           00684         BTFSS   PORTC,CHSEL                     ;;
+0279 05E6           00685         BSF             PORTB,LOC                       ;;
+027A 06E7           00686         BTFSC   PORTC,CHSEL                     ;;
+027B 04E6           00687         BCF             PORTB,LOC                       ;;
+027C 0800           00688         RETLW   0                                       ;;
+027D                00689 CHKSW0                                                  ;;
+027D 0428           00690         BCF             FLAGA,KEYBO_F           ;;把KEYBO_F清為0
+027E 0206           00691         MOVF    PORTB,W                         ;;抓按鍵值來檢查
+027F 0FFF           00692         XORLW   0FFH                            ;;
+0280 0E0F           00693         ANDLW   0FH                                     ;;
+0281 002E           00694         MOVWF   R0                                      ;;抓完的值丟到R0
+0282 0643           00695         BTFSC   PSW,Z                           ;;檢查Z旗標0就跳到YESSW
+0283 0ABE           00696         GOTO    NOSW                            ;;1就跳到NOSW
+0284 020E           00697         MOVF    R0,W                            ;;
+0285 018D           00698         XORWF   KEY_BUF,W                       ;;
+0286 0643           00699         BTFSC   PSW,Z                           ;;
+0287 0A8B           00700         GOTO    YESSW                           ;;
+0288 020E           00701         MOVF    R0,W                            ;;
+0289 002D           00702         MOVWF   KEY_BUF                         ;;
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE 15
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+028A 0800           00703         RETLW   0                                       ;;
+028B                00704 YESSW                                                   ;;
+028B 0000           00705         NOP                                                     ;;
+028C 0000           00706         NOP                                                     ;;
+028D 0000           00707         NOP                                                     ;;
+028E 0000           00708         NOP                                                     ;;
+028F 006B           00709         CLRF    NOSW_CNT                        ;;把"沒按鍵計數器"清為0(NOSW_CNT)
+0290 0608           00710         BTFSC   FLAGA,PUSH_F            ;;如果PUSH_F=0就把他設為1
+0291 0800           00711         RETLW   0                                       ;;=1就跳出(已經有按鍵正在處理)
+0292 0508           00712         BSF             FLAGA,PUSH_F            ;;
+0293 020A           00713         MOVF    MODE,W                          ;;
+0294 002F           00714         MOVWF   R1                                      ;;把之前的MODE存入R1
+0295 060E           00715         BTFSC   R0,0                            ;;檢查剛剛抓到的按鍵來決定MODE1~4
+0296 0C01           00716         MOVLW   1                                       ;;
+0297 062E           00717         BTFSC   R0,1                            ;;
+0298 0C02           00718         MOVLW   2                                       ;;
+0299 064E           00719         BTFSC   R0,2                            ;;
+029A 0C03           00720         MOVLW   3                                       ;;
+029B 066E           00721         BTFSC   R0,3                            ;;
+029C 0C04           00722         MOVLW   4                                       ;;
+029D 002A           00723         MOVWF   MODE                            ;;存新的MODE到MODE
+029E                00724 CHK_MODE5                                               ;;
+029E 0C03           00725         MOVLW   3                                       ;;
+029F 018E           00726         XORWF   R0,W                            ;;
+02A0 0743           00727         BTFSS   PSW,Z                           ;;
+02A1 0AA7           00728         GOTO    CHK_MODE6                       ;;
+02A2 0C05           00729         MOVLW   5                                       ;;
+02A3 002A           00730         MOVWF   MODE                            ;;
+02A4 0548           00731         BSF             FLAGA,MODE5H_F          ;;
+02A5 006C           00732         CLRF    MODE_CNT                        ;;
+02A6 0AB9           00733         GOTO    CHK_MODE_RET            ;;
+02A7                00734 CHK_MODE6                                               ;;
+02A7 0C06           00735         MOVLW   6                                       ;;
+02A8 018E           00736         XORWF   R0,W                            ;;
+02A9 0743           00737         BTFSS   PSW,Z                           ;;
+02AA 0AB0           00738         GOTO    CHK_MODE7                       ;;
+02AB 0C06           00739         MOVLW   6                                       ;;
+02AC 002A           00740         MOVWF   MODE                            ;;
+02AD 0588           00741         BSF             FLAGA,MODE6H_F          ;;
+02AE 006C           00742         CLRF    MODE_CNT                        ;;
+02AF 0AB9           00743         GOTO    CHK_MODE_RET            ;;
+02B0                00744 CHK_MODE7                                               ;;
+02B0 0C0C           00745         MOVLW   12                                      ;;
+02B1 018E           00746         XORWF   R0,W                            ;;
+02B2 0743           00747         BTFSS   PSW,Z                           ;;
+02B3 0AB9           00748         GOTO    CHK_MODE_RET            ;;
+02B4 0C07           00749         MOVLW   7                                       ;;
+02B5 002A           00750         MOVWF   MODE                            ;;
+02B6 05C8           00751         BSF             FLAGA,MODE7H_F          ;;
+02B7 006C           00752         CLRF    MODE_CNT                        ;;
+02B8 0AB9           00753         GOTO    CHK_MODE_RET            ;;
+02B9                00754 CHK_MODE_RET                                    ;;
+02B9 020A           00755         MOVF    MODE,W                          ;;
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE 16
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+02BA 018F           00756         XORWF   R1,W                            ;;跟之前的MODE作檢查(是不是一樣)
+02BB 0643           00757         BTFSC   PSW,Z                           ;;
+02BC 006A           00758         CLRF    MODE                            ;;MODE一樣就清除剛剛抓的MODE
+02BD 0800           00759         RETLW   0                                       ;;
+02BE                00760 NOSW                                                    ;;
+Message[305]: Using default destination of 1 (file).
+02BE 02AB           00761         INCF    NOSW_CNT                        ;;檢查按鍵25次以後
+02BF 0C05           00762         MOVLW   5                                       ;;如果都沒有按鍵被按下
+Message[305]: Using default destination of 1 (file).
+02C0 00AB           00763         SUBWF   NOSW_CNT                        ;;會自動把PUSH_F清為0
+02C1 0603           00764         BTFSC   PSW,C                           ;;(也是防彈跳)
+02C2 0408           00765         BCF             FLAGA,PUSH_F            ;;
+02C3 0800           00766         RETLW   0                                       ;;
+                    00767 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+                    00768 
+                    00769 
+07FF                00770         ORG             7FFH
+                    00771 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+07FF 0000           00772         NOP
+Warning[220]: Address exceeds maximum range for this processor.
+0800 0000           00773         NOP
+Warning[220]: Address exceeds maximum range for this processor.
+0801 0A32           00774         GOTO    INIT
+                    00775 
+                    00776         END
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE 17
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+C                                 00000000
+CHKSW                             00000209
+CHKSW0                            0000027D
+CHKSW_MODE5                       00000213
+CHKSW_MODE5_H                     00000217
+CHKSW_MODE5_L                     00000225
+CHKSW_MODE6                       00000233
+CHKSW_MODE6_H                     00000237
+CHKSW_MODE6_L                     00000245
+CHKSW_MODE7                       00000253
+CHKSW_MODE7_H                     00000257
+CHKSW_MODE7_L                     00000265
+CHKSW_MODE_RET                    00000274
+CHKSW_MODE_RETX                   00000273
+CHK_MODE5                         0000029E
+CHK_MODE6                         000002A7
+CHK_MODE7                         000002B0
+CHK_MODE_RET                      000002B9
+CHSEL                             00000007
+CODEOUT                           00000029
+CODE_TBL                          00000010
+DIRT                              00000000
+DLY100X                           0000001D
+DLY100X0                          0000001E
+DLY100X1                          00000020
+DLYUX                             00000016
+DLYUX1                            00000017
+DT0                               00000000
+DT1                               00000001
+DT2                               00000002
+DT3                               00000003
+DT4                               00000004
+DT5                               00000005
+DT6                               00000006
+DUTY                              00000009
+DUTY0                             0000011D
+DUTY1                             0000012D
+DUTY2                             0000013E
+DUTY3                             0000014F
+DUTY4                             00000162
+DUTY_TBL                          00000001
+FLAGA                             00000008
+FSR                               00000004
+INIT                              00000032
+INIT_RAM                          00000043
+KEYBO_F                           00000001
+KEY_BUF                           0000000D
+LED_1                             00000000
+LED_2                             00000001
+LED_3                             00000002
+LED_4                             00000003
+LED_CNT                           00000011
+LOC                               00000007
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE 18
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+MAIN                              00000046
+MODE                              0000000A
+MODE0                             0000004C
+MODE1                             0000004F
+MODE2                             00000052
+MODE3                             00000055
+MODE4                             00000058
+MODE5                             0000005B
+MODE5H_F                          00000002
+MODE5L_F                          00000003
+MODE5_0                           00000063
+MODE5_1                           0000006B
+MODE5_2                           00000073
+MODE5_3                           0000007B
+MODE5_4                           00000083
+MODE5_5                           0000008B
+MODE5_6                           00000093
+MODE6                             0000009B
+MODE6H_F                          00000004
+MODE6L_F                          00000005
+MODE6_0                           000000A3
+MODE6_1                           000000AB
+MODE6_2                           000000B3
+MODE6_3                           000000BB
+MODE6_4                           000000C3
+MODE6_5                           000000CB
+MODE6_6                           000000D3
+MODE7                             000000DB
+MODE7H_F                          00000006
+MODE7L_F                          00000007
+MODE7_0                           000000E3
+MODE7_1                           000000EB
+MODE7_2                           000000F3
+MODE7_3                           000000FB
+MODE7_4                           00000103
+MODE7_5                           0000010B
+MODE7_6                           00000113
+MODE_CNT                          0000000C
+MODE_LED                          00000200
+MODE_RET                          0000011B
+MODE_TBL                          00000007
+NOSW                              000002BE
+NOSW_CNT                          0000000B
+PC                                00000002
+PORTA                             00000005
+PORTB                             00000006
+PORTC                             00000007
+PP                                00000002
+PSW                               00000003
+PUS                               00000005
+PUSH_F                            00000000
+R0                                0000000E
+R1                                0000000F
+MPASM 02.01 Released                W.ASM   8-24-2009  10:06:12         PAGE 19
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+REMOT                             00000006
+SWTIME                            00000010
+SW_1                              00000000
+SW_2                              00000001
+SW_3                              00000002
+SW_4                              00000003
+TCC                               00000001
+YESSW                             0000028B
+Z                                 00000002
+__16C57                           00000001
+
+
+MEMORY USAGE MAP ('X' = Used,  '-' = Unused)
+
+0000 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0040 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0080 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+00C0 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0100 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0140 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXX-------
+0200 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0240 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0280 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+02C0 : XXXX------------ ---------------- ---------------- ----------------
+07C0 : ---------------- ---------------- ---------------- ---------------X
+0800 : XX-------------- ---------------- ---------------- ----------------
+
+All other memory blocks unused.
+
+Program Memory Words Used:   574
+Program Memory Words Free:  1474
+
+
+Errors   :     0
+Warnings :     2 reported,     0 suppressed
+Messages :    42 reported,     0 suppressed
+
+

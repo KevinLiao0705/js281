@@ -1,0 +1,3 @@
+D:\VB\計算DUTY使用\WindowsApplication2\obj\Debug\WindowsApplication2.exe
+D:\VB\計算DUTY使用\WindowsApplication2\obj\Debug\WindowsApplication2.xml
+D:\VB\計算DUTY使用\WindowsApplication2\obj\Debug\WindowsApplication2.pdb

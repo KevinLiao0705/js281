@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type='text/xsl' href='_UpgradeReport_Files/UpgradeReport.xslt'?><UpgradeLog>
+<Properties><Property Name="Solution" Value="WindowsApplication2">
+</Property><Property Name="方案檔" Value="D:\VB\計算DUTY使用\WindowsApplication2.sln">
+</Property><Property Name="使用者選項檔" Value="D:\VB\計算DUTY使用\WindowsApplication2.suo">
+</Property><Property Name="Date" Value="2009年8月21日">
+</Property><Property Name="Time" Value="下午 13:12">
+</Property></Properties><Event ErrorLevel="0" Project="" Source="WindowsApplication2.sln" Description="檔案已成功備份為 D:\VB\計算DUTY使用\Backup\WindowsApplication2.sln">
+</Event><Event ErrorLevel="0" Project="" Source="WindowsApplication2.suo" Description="檔案已成功備份為 D:\VB\計算DUTY使用\Backup\WindowsApplication2.suo">
+</Event><Event ErrorLevel="0" Project="WindowsApplication2" Source="WindowsApplication2\WindowsApplication2.vbproj" Description="專案檔已成功備份為 D:\VB\計算DUTY使用\Backup\WindowsApplication2\WindowsApplication2.vbproj">
+</Event><Event ErrorLevel="0" Project="WindowsApplication2" Source="WindowsApplication2\Form1.vb" Description="檔案已成功備份為 D:\VB\計算DUTY使用\Backup\WindowsApplication2\Form1.vb">
+</Event><Event ErrorLevel="0" Project="WindowsApplication2" Source="WindowsApplication2\Form1.Designer.vb" Description="檔案已成功備份為 D:\VB\計算DUTY使用\Backup\WindowsApplication2\Form1.Designer.vb">
+</Event><Event ErrorLevel="0" Project="WindowsApplication2" Source="WindowsApplication2\My Project\AssemblyInfo.vb" Description="檔案已成功備份為 D:\VB\計算DUTY使用\Backup\WindowsApplication2\My Project\AssemblyInfo.vb">
+</Event><Event ErrorLevel="0" Project="WindowsApplication2" Source="WindowsApplication2\My Project\Application.Designer.vb" Description="檔案已成功備份為 D:\VB\計算DUTY使用\Backup\WindowsApplication2\My Project\Application.Designer.vb">
+</Event><Event ErrorLevel="0" Project="WindowsApplication2" Source="WindowsApplication2\My Project\Resources.Designer.vb" Description="檔案已成功備份為 D:\VB\計算DUTY使用\Backup\WindowsApplication2\My Project\Resources.Designer.vb">
+</Event><Event ErrorLevel="0" Project="WindowsApplication2" Source="WindowsApplication2\My Project\Settings.Designer.vb" Description="檔案已成功備份為 D:\VB\計算DUTY使用\Backup\WindowsApplication2\My Project\Settings.Designer.vb">
+</Event><Event ErrorLevel="0" Project="WindowsApplication2" Source="WindowsApplication2\My Project\Application.myapp" Description="檔案已成功備份為 D:\VB\計算DUTY使用\Backup\WindowsApplication2\My Project\Application.myapp">
+</Event><Event ErrorLevel="0" Project="WindowsApplication2" Source="WindowsApplication2\My Project\Settings.settings" Description="檔案已成功備份為 D:\VB\計算DUTY使用\Backup\WindowsApplication2\My Project\Settings.settings">
+</Event><Event ErrorLevel="0" Project="WindowsApplication2" Source="WindowsApplication2\Form1.resx" Description="檔案已成功備份為 D:\VB\計算DUTY使用\Backup\WindowsApplication2\Form1.resx">
+</Event><Event ErrorLevel="0" Project="WindowsApplication2" Source="WindowsApplication2\My Project\Resources.resx" Description="檔案已成功備份為 D:\VB\計算DUTY使用\Backup\WindowsApplication2\My Project\Resources.resx">
+</Event><Event ErrorLevel="0" Project="WindowsApplication2" Source="WindowsApplication2\WindowsApplication2.vbproj" Description="專案轉換成功">
+</Event><Event ErrorLevel="3" Project="WindowsApplication2" Source="WindowsApplication2\WindowsApplication2.vbproj" Description="Converted">
+</Event><Event ErrorLevel="0" Project="" Source="WindowsApplication2.sln" Description="方案轉換成功">
+</Event><Event ErrorLevel="3" Project="" Source="WindowsApplication2.sln" Description="Converted">
+</Event><Event ErrorLevel="0" Project="WindowsApplication2" Source="WindowsApplication2\WindowsApplication2.vbproj" Description="掃描完成: 專案檔不需要升級。">
+</Event></UpgradeLog>
